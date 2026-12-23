@@ -4,14 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070b20">
+  <meta name="theme-color" content="#080d25">
+  <meta name="description" content="AMANAK ONLINE - تعلم كيف تحمي نفسك وبياناتك على الإنترنت.">
   <title>AMANAK ONLINE | أمانك أونلاين</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
@@ -23,12 +24,14 @@
       <span>AMANAK<span class="logo-highlight">.</span></span>
     </a>
 
-    <ul class="nav-links">
-      <li><a href="#home">الرئيسية</a></li>
-      <li><a href="#about">عن المشروع</a></li>
-      <li><a href="#services">خدماتنا</a></li>
-      <li><a href="#tips">نصائح الأمان</a></li>
-      <li><a href="#quiz">اختبر نفسك</a></li>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+      <li><a href="#about" data-ar="عن المشروع" data-en="About">عن المشروع</a></li>
+      <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+      <li><a href="#tips" data-ar="نصائح الأمان" data-en="Safety Tips">نصائح الأمان</a></li>
+      <li><a href="#quiz" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a></li>
     </ul>
 
     <button class="language-btn" id="languageBtn">EN</button>
@@ -47,24 +50,33 @@
       <span class="hero-label">✦ YOUR DIGITAL SAFETY MATTERS</span>
 
       <h1>
-        عالمك الرقمي يستحق
-        <span>حماية أقوى</span>
+        <span data-ar="عالمك الرقمي يستحق" data-en="Your Digital World Deserves">عالمك الرقمي يستحق</span>
+        <span class="gradient-text" data-ar="حماية أقوى" data-en="Stronger Protection">حماية أقوى</span>
       </h1>
 
-      <p>
-        اكتشف كيف تحمي بياناتك وحساباتك وخصوصيتك
-        من المخاطر الرقمية، وتصفح الإنترنت بوعي وأمان.
+      <p data-ar="اكتشف كيف تحمي بياناتك وحساباتك وخصوصيتك من المخاطر الرقمية، وتصفح الإنترنت بوعي وأمان."
+         data-en="Discover how to protect your data, accounts and privacy from digital threats. Browse the internet safely and confidently.">
+        اكتشف كيف تحمي بياناتك وحساباتك وخصوصيتك من المخاطر الرقمية، وتصفح الإنترنت بوعي وأمان.
       </p>
 
       <div class="hero-buttons">
-        <a href="#services" class="btn btn-primary">اكتشف خدماتنا ←</a>
-        <a href="#quiz" class="btn btn-outline">اختبر معلوماتك</a>
+        <a href="#services" class="btn btn-primary" data-ar="اكتشف خدماتنا ←" data-en="Explore Services →">اكتشف خدماتنا ←</a>
+        <a href="#quiz" class="btn btn-outline" data-ar="اختبر معلوماتك" data-en="Test Your Knowledge">اختبر معلوماتك</a>
       </div>
 
       <div class="hero-stats">
-        <div><strong>100%</strong><small>وعي رقمي</small></div>
-        <div><strong>24/7</strong><small>كن آمنًا دائمًا</small></div>
-        <div><strong>🛡️</strong><small>حماية وخصوصية</small></div>
+        <div>
+          <strong>100%</strong>
+          <small data-ar="وعي رقمي" data-en="Digital Awareness">وعي رقمي</small>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <small data-ar="كن آمنًا دائمًا" data-en="Stay Protected">كن آمنًا دائمًا</small>
+        </div>
+        <div>
+          <strong>🛡️</strong>
+          <small data-ar="حماية وخصوصية" data-en="Safety & Privacy">حماية وخصوصية</small>
+        </div>
       </div>
     </div>
 
@@ -80,16 +92,19 @@
 
       <div class="floating-card float-top">
         <span>🔒</span>
-        <div><b>حماية الخصوصية</b><small>Privacy Protection</small></div>
+        <div>
+          <b data-ar="حماية الخصوصية" data-en="Privacy Protection">حماية الخصوصية</b>
+          <small>Privacy Protection</small>
+        </div>
       </div>
 
       <div class="floating-card float-bottom">
         <span>✓</span>
-        <div><b>حسابك بأمان</b><small>Account Secured</small></div>
+        <div>
+          <b data-ar="حسابك بأمان" data-en="Account Secured">حسابك بأمان</b>
+          <small>Account Secured</small>
+        </div>
       </div>
-
-      <div class="visual-dot dot-one"></div>
-      <div class="visual-dot dot-two"></div>
     </div>
 
   </div>
@@ -97,32 +112,41 @@
 
 <section class="about section" id="about">
   <div class="container">
+
     <div class="section-heading">
       <span>ABOUT US</span>
-      <h2>ما هو أمانك أونلاين؟</h2>
-      <p>منصة تعليمية تفاعلية لنشر الوعي الرقمي وحماية المستخدمين.</p>
+      <h2 data-ar="ما هو أمانك أونلاين؟" data-en="What is AMANAK ONLINE?">ما هو أمانك أونلاين؟</h2>
+      <p data-ar="منصة تعليمية تفاعلية لنشر الوعي الرقمي وحماية المستخدمين."
+         data-en="An interactive educational platform promoting digital awareness and user safety.">
+        منصة تعليمية تفاعلية لنشر الوعي الرقمي وحماية المستخدمين.
+      </p>
     </div>
 
     <div class="about-box">
       <div class="about-icon">💻</div>
       <div>
-        <h3>معرفة تحميك.. ووعي يصنع الفرق</h3>
-        <p>
-          نقدم معلومات مبسطة وتجارب تفاعلية تساعدك على التعرف
-          على المخاطر الإلكترونية واتخاذ القرارات الصحيحة لحماية نفسك.
+        <h3 data-ar="معرفة تحميك.. ووعي يصنع الفرق" data-en="Knowledge Protects You. Awareness Makes a Difference.">معرفة تحميك.. ووعي يصنع الفرق</h3>
+        <p data-ar="نقدم معلومات مبسطة وتجارب تفاعلية تساعدك على التعرف على المخاطر الإلكترونية واتخاذ القرارات الصحيحة لحماية نفسك."
+           data-en="We provide simple information and interactive experiences to help you identify online threats and make safer decisions.">
+          نقدم معلومات مبسطة وتجارب تفاعلية تساعدك على التعرف على المخاطر الإلكترونية واتخاذ القرارات الصحيحة لحماية نفسك.
         </p>
       </div>
       <div class="about-decoration">01</div>
     </div>
+
   </div>
 </section>
 
 <section class="services section" id="services">
   <div class="container">
+
     <div class="section-heading">
       <span>OUR SERVICES</span>
-      <h2>اكتشف عالم الأمان الرقمي</h2>
-      <p>تعلم المهارات الأساسية لحماية نفسك على الإنترنت.</p>
+      <h2 data-ar="اكتشف عالم الأمان الرقمي" data-en="Explore Digital Safety">اكتشف عالم الأمان الرقمي</h2>
+      <p data-ar="تعلم المهارات الأساسية لحماية نفسك على الإنترنت."
+         data-en="Learn essential skills to protect yourself online.">
+        تعلم المهارات الأساسية لحماية نفسك على الإنترنت.
+      </p>
     </div>
 
     <div class="services-grid">
@@ -130,33 +154,45 @@
       <article class="service-card">
         <div class="service-icon icon-purple">🎣</div>
         <span class="card-number">01</span>
-        <h3>كشف الاحتيال الإلكتروني</h3>
-        <p>تعلم كيف تتعرف على الرسائل والروابط الاحتيالية وتتجنب الوقوع في الفخ.</p>
-        <a href="#tips">اعرف المزيد <span>←</span></a>
+        <h3 data-ar="كشف الاحتيال الإلكتروني" data-en="Phishing Detection">كشف الاحتيال الإلكتروني</h3>
+        <p data-ar="تعلم كيف تتعرف على الرسائل والروابط الاحتيالية وتتجنب الوقوع في الفخ."
+           data-en="Learn how to identify scam messages and suspicious links.">
+          تعلم كيف تتعرف على الرسائل والروابط الاحتيالية وتتجنب الوقوع في الفخ.
+        </p>
+        <a href="#tips" data-ar="اعرف المزيد ←" data-en="Learn More →">اعرف المزيد ←</a>
       </article>
 
       <article class="service-card">
         <div class="service-icon icon-blue">🔐</div>
         <span class="card-number">02</span>
-        <h3>حماية الحسابات</h3>
-        <p>تعرف على طرق حماية حساباتك واستخدام كلمات مرور قوية.</p>
-        <a href="#tips">اعرف المزيد <span>←</span></a>
+        <h3 data-ar="حماية الحسابات" data-en="Account Security">حماية الحسابات</h3>
+        <p data-ar="تعرف على طرق حماية حساباتك واستخدام كلمات مرور قوية."
+           data-en="Discover how to secure your accounts with strong passwords.">
+          تعرف على طرق حماية حساباتك واستخدام كلمات مرور قوية.
+        </p>
+        <a href="#tips" data-ar="اعرف المزيد ←" data-en="Learn More →">اعرف المزيد ←</a>
       </article>
 
       <article class="service-card">
         <div class="service-icon icon-cyan">👤</div>
         <span class="card-number">03</span>
-        <h3>الخصوصية الرقمية</h3>
-        <p>تعلم كيف تحافظ على معلوماتك وصورك وبياناتك الشخصية.</p>
-        <a href="#tips">اعرف المزيد <span>←</span></a>
+        <h3 data-ar="الخصوصية الرقمية" data-en="Digital Privacy">الخصوصية الرقمية</h3>
+        <p data-ar="تعلم كيف تحافظ على معلوماتك وصورك وبياناتك الشخصية."
+           data-en="Learn how to protect your personal information and photos.">
+          تعلم كيف تحافظ على معلوماتك وصورك وبياناتك الشخصية.
+        </p>
+        <a href="#tips" data-ar="اعرف المزيد ←" data-en="Learn More →">اعرف المزيد ←</a>
       </article>
 
       <article class="service-card">
         <div class="service-icon icon-pink">💬</div>
         <span class="card-number">04</span>
-        <h3>التنمر الإلكتروني</h3>
-        <p>تعرف على كيفية التعامل مع التنمر والإساءة عبر الإنترنت.</p>
-        <a href="#tips">اعرف المزيد <span>←</span></a>
+        <h3 data-ar="التنمر الإلكتروني" data-en="Cyberbullying">التنمر الإلكتروني</h3>
+        <p data-ar="تعرف على كيفية التعامل مع التنمر والإساءة عبر الإنترنت."
+           data-en="Learn how to deal with cyberbullying and online abuse.">
+          تعرف على كيفية التعامل مع التنمر والإساءة عبر الإنترنت.
+        </p>
+        <a href="#tips" data-ar="اعرف المزيد ←" data-en="Learn More →">اعرف المزيد ←</a>
       </article>
 
     </div>
@@ -165,20 +201,48 @@
 
 <section class="tips section" id="tips">
   <div class="container">
+
     <div class="section-heading">
       <span>SAFETY TIPS</span>
-      <h2>قواعد ذهبية لحمايتك</h2>
-      <p>خطوات صغيرة تصنع فرقًا كبيرًا في سلامتك الرقمية.</p>
+      <h2 data-ar="قواعد ذهبية لحمايتك" data-en="Golden Rules for Your Safety">قواعد ذهبية لحمايتك</h2>
+      <p data-ar="خطوات صغيرة تصنع فرقًا كبيرًا في سلامتك الرقمية."
+         data-en="Small steps make a big difference in your digital safety.">
+        خطوات صغيرة تصنع فرقًا كبيرًا في سلامتك الرقمية.
+      </p>
     </div>
 
     <div class="tips-layout">
       <div class="tips-list">
 
-        <div class="tip-item"><span>01</span><p>لا تشارك كلمة مرورك مع أي شخص.</p><b>✓</b></div>
-        <div class="tip-item"><span>02</span><p>لا تضغط على روابط مجهولة المصدر.</p><b>✓</b></div>
-        <div class="tip-item"><span>03</span><p>فعّل المصادقة الثنائية لحساباتك.</p><b>✓</b></div>
-        <div class="tip-item"><span>04</span><p>لا تنشر بياناتك الشخصية علنًا.</p><b>✓</b></div>
-        <div class="tip-item"><span>05</span><p>حدّث تطبيقاتك وأجهزتك باستمرار.</p><b>✓</b></div>
+        <div class="tip-item">
+          <span>01</span>
+          <p data-ar="لا تشارك كلمة مرورك مع أي شخص." data-en="Never share your password with anyone.">لا تشارك كلمة مرورك مع أي شخص.</p>
+          <b>✓</b>
+        </div>
+
+        <div class="tip-item">
+          <span>02</span>
+          <p data-ar="لا تضغط على روابط مجهولة المصدر." data-en="Avoid clicking unknown links.">لا تضغط على روابط مجهولة المصدر.</p>
+          <b>✓</b>
+        </div>
+
+        <div class="tip-item">
+          <span>03</span>
+          <p data-ar="فعّل المصادقة الثنائية لحساباتك." data-en="Enable two-factor authentication.">فعّل المصادقة الثنائية لحساباتك.</p>
+          <b>✓</b>
+        </div>
+
+        <div class="tip-item">
+          <span>04</span>
+          <p data-ar="لا تنشر بياناتك الشخصية علنًا." data-en="Do not publish personal information publicly.">لا تنشر بياناتك الشخصية علنًا.</p>
+          <b>✓</b>
+        </div>
+
+        <div class="tip-item">
+          <span>05</span>
+          <p data-ar="حدّث تطبيقاتك وأجهزتك باستمرار." data-en="Keep your apps and devices updated.">حدّث تطبيقاتك وأجهزتك باستمرار.</p>
+          <b>✓</b>
+        </div>
 
       </div>
 
@@ -186,7 +250,7 @@
         <div class="art-circle">
           <span>🛡️</span>
         </div>
-        <h3>كن واعيًا.. كن آمنًا</h3>
+        <h3 data-ar="كن واعيًا.. كن آمنًا" data-en="Stay Aware. Stay Safe.">كن واعيًا.. كن آمنًا</h3>
         <p>Your security starts with awareness.</p>
         <div class="art-line"></div>
       </div>
@@ -196,21 +260,34 @@
 
 <section class="quiz section" id="quiz">
   <div class="container">
+
     <div class="quiz-banner">
       <div class="quiz-banner-icon">🧠</div>
+
       <div class="section-heading">
         <span>TEST YOUR KNOWLEDGE</span>
-        <h2>هل أنت مستعد لحماية نفسك؟</h2>
-        <p>اختبر معلوماتك واكتشف مدى وعيك بالمخاطر الإلكترونية.</p>
+        <h2 data-ar="هل أنت مستعد لحماية نفسك؟" data-en="Are You Ready to Protect Yourself?">هل أنت مستعد لحماية نفسك؟</h2>
+        <p data-ar="اختبر معلوماتك واكتشف مدى وعيك بالمخاطر الإلكترونية."
+           data-en="Test your knowledge and discover your digital safety awareness.">
+          اختبر معلوماتك واكتشف مدى وعيك بالمخاطر الإلكترونية.
+        </p>
       </div>
 
       <div class="quiz-box">
         <div class="quiz-icon">🏆</div>
-        <h3>اختبار الأمان الرقمي</h3>
-        <p>5 أسئلة تفاعلية لاختبار معرفتك بحماية الإنترنت.</p>
-        <button class="btn btn-primary" id="startQuiz">ابدأ الاختبار الآن</button>
-        <div id="quizArea"></div>
+        <h3 data-ar="اختبار الأمان الرقمي" data-en="Digital Safety Quiz">اختبار الأمان الرقمي</h3>
+        <p data-ar="5 أسئلة تفاعلية لاختبار معرفتك بحماية الإنترنت."
+           data-en="5 interactive questions to test your online safety knowledge.">
+          5 أسئلة تفاعلية لاختبار معرفتك بحماية الإنترنت.
+        </p>
+
+        <button class="btn btn-primary" id="startQuiz" data-ar="ابدأ الاختبار الآن" data-en="Start Quiz Now">
+          ابدأ الاختبار الآن
+        </button>
+
+        <div id="quizArea" aria-live="polite"></div>
       </div>
+
     </div>
   </div>
 </section>
@@ -220,11 +297,16 @@
 <footer class="footer">
   <div class="container">
     <div class="footer-logo">🛡️ AMANAK ONLINE</div>
-    <p>كن واعيًا.. كن آمنًا.. احمِ عالمك الرقمي.</p>
+    <p data-ar="كن واعيًا.. كن آمنًا.. احمِ عالمك الرقمي."
+       data-en="Stay aware. Stay safe. Protect your digital world.">
+      كن واعيًا.. كن آمنًا.. احمِ عالمك الرقمي.
+    </p>
     <p class="copyright">جميع الحقوق محفوظة © 2026 AMANAK ONLINE</p>
   </div>
 </footer>
 
-<script src="./script.js?v=2"></script>
+<button id="backToTop" class="back-to-top" aria-label="العودة للأعلى">↑</button>
+
+<script src="./script.js"></script>
 </body>
 </html>
