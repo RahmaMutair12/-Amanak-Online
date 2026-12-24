@@ -1,23 +1,34 @@
 
-/* ======================================
-   AMANAK ONLINE - JAVASCRIPT
-====================================== */
+/* =====================================
+   AMANAK - MAIN JAVASCRIPT
+===================================== */
 
-const languageBtn = document.getElementById("languageBtn");
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-const startQuizBtn = document.getElementById("startQuiz");
-const quizArea = document.getElementById("quizArea");
-const backToTop = document.getElementById("backToTop");
+/* ---------- ELEMENTS ---------- */
+
+const langBtn = document.getElementById("langBtn");
+const passwordInput = document.getElementById("passwordInput");
+const strengthBar = document.getElementById("strengthBar");
+const passwordResult = document.getElementById("passwordResult");
+const togglePassword = document.getElementById("togglePassword");
 
 let currentLanguage = "ar";
-let currentQuestion = 0;
-let score = 0;
-let answered = false;
+let totalPoints = 0;
+let completedQuizzes = 0;
+let earnedBadges = new Set();
 
-/* ======================================
-   LANGUAGE SYSTEM
-====================================== */
+/* ---------- TOAST ---------- */
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+/* ---------- LANGUAGE ---------- */
 
 function changeLanguage(language) {
   currentLanguage = language;
@@ -27,225 +38,503 @@ function changeLanguage(language) {
   document.body.dir = language === "ar" ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-ar][data-en]").forEach(element => {
-    element.textContent = element.dataset[language];
+    element.innerHTML = element.getAttribute(
+      language === "ar" ? "data-ar" : "data-en"
+    );
   });
 
-  languageBtn.textContent = language === "ar" ? "EN" : "AR";
+  langBtn.textContent = language === "ar" ? "EN" : "AR";
 
-  document.querySelector(".copyright").textContent =
-    language === "ar"
-      ? "جميع الحقوق محفوظة © 2026 AMANAK ONLINE"
-      : "All Rights Reserved © 2026 AMANAK ONLINE";
+  passwordInput.placeholder = language === "ar"
+    ? "••••••••"
+    : "Enter a sample password";
 
-  if (currentQuestion > 0 && currentQuestion <= questions.length) {
+  document.getElementById("studentName").placeholder =
+    language === "ar" ? "اكتب اسمك هنا" : "Enter your name";
+
+  updatePasswordMessage();
+  updateQuizLanguage();
+  updatePhishingLanguage();
+  updateScenarioLanguage();
+}
+
+langBtn.addEventListener("click", () => {
+  changeLanguage(currentLanguage === "ar" ? "en" : "ar");
+});
+
+/* ---------- SCROLL PROGRESS ---------- */
+
+window.addEventListener("scroll", () => {
+  const scrollable =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const progress = scrollable > 0
+    ? (window.scrollY / scrollable) * 100
+    : 0;
+
+  document.getElementById("scrollProgress").style.width =
+    progress + "%";
+});
+
+/* ---------- PASSWORD CHECKER ---------- */
+
+let passwordStrength = 0;
+
+function checkPasswordStrength(password) {
+  let score = 0;
+
+  if (password.length >= 8) score++;
+  if (password.length >= 12) score++;
+  if (/[A-Z]/.test(password)) score++;
+  if (/[a-z]/.test(password)) score++;
+  if (/[0-9]/.test(password)) score++;
+  if (/[^A-Za-z0-9]/.test(password)) score++;
+
+  return Math.min(score, 6);
+}
+
+function updatePasswordMessage() {
+  const password = passwordInput.value;
+
+  if (!password) {
+    strengthBar.style.width = "0%";
+    passwordResult.textContent = currentLanguage === "ar"
+      ? "أدخل كلمة مرور لتقييمها"
+      : "Enter a password to evaluate it";
+    passwordResult.style.color = "var(--muted)";
+    return;
+  }
+
+  passwordStrength = checkPasswordStrength(password);
+
+  const percentage = (passwordStrength / 6) * 100;
+  strengthBar.style.width = percentage + "%";
+
+  let message;
+  let color;
+
+  if (passwordStrength <= 2) {
+    message = currentLanguage === "ar"
+      ? "ضعيفة - حاول إضافة أحرف وأرقام ورموز"
+      : "Weak - Add letters, numbers and symbols";
+    color = "#ff667e";
+  } else if (passwordStrength <= 4) {
+    message = currentLanguage === "ar"
+      ? "متوسطة - يمكن تحسينها أكثر"
+      : "Medium - It can be improved";
+    color = "#ffc66d";
+  } else {
+    message = currentLanguage === "ar"
+      ? "قوية نسبيًا - أحسنت!"
+      : "Relatively strong - Great job!";
+    color = "#39ce91";
+  }
+
+  passwordResult.textContent = message;
+  passwordResult.style.color = color;
+  strengthBar.style.background = color;
+}
+
+passwordInput.addEventListener("input", updatePasswordMessage);
+
+togglePassword.addEventListener("click", () => {
+  const showing = passwordInput.type === "text";
+
+  passwordInput.type = showing ? "password" : "text";
+
+  togglePassword.innerHTML = showing
+    ? '<i class="bi bi-eye"></i>'
+    : '<i class="bi bi-eye-slash"></i>';
+});
+
+/* ---------- SAFETY CHECKLIST ---------- */
+
+const safetyChecks = document.querySelectorAll(".safety-check");
+
+function updateChecklist() {
+  const checked = document.querySelectorAll(
+    ".safety-check:checked"
+  ).length;
+
+  const percentage = Math.round(
+    (checked / safetyChecks.length) * 100
+  );
+
+  document.getElementById("checkPercent").textContent =
+    percentage + "%";
+
+  document.getElementById("checkBar").style.width =
+    percentage + "%";
+}
+
+safetyChecks.forEach(check => {
+  check.addEventListener("change", updateChecklist);
+});
+
+/* ---------- ACHIEVEMENTS ---------- */
+
+function addPoints(points) {
+  totalPoints += points;
+
+  document.getElementById("totalPoints").textContent =
+    totalPoints;
+
+  updateBadges();
+}
+
+function unlockBadge(name) {
+  if (earnedBadges.has(name)) return;
+
+  earnedBadges.add(name);
+
+  document.getElementById("badgeCount").textContent =
+    earnedBadges.size;
+
+  const badgeNames = {
+    safe: currentLanguage === "ar" ? "بداية آمنة" : "Safe Start",
+    expert: currentLanguage === "ar" ? "خبير الوعي" : "Awareness Expert",
+    champion: currentLanguage === "ar" ? "بطل الأمان" : "Safety Champion"
+  };
+
+  const badgeIcons = {
+    safe: "bi-shield-check",
+    expert: "bi-lightning-charge",
+    champion: "bi-trophy"
+  };
+
+  const badgeElement = document.querySelector(
+    `.badge-item[data-badge="${name}"]`
+  );
+
+  if (badgeElement) {
+    badgeElement.classList.remove("locked");
+  }
+
+  showToast(
+    currentLanguage === "ar"
+      ? "تم فتح إنجاز جديد: " + badgeNames[name]
+      : "New achievement unlocked: " + badgeNames[name]
+  );
+}
+
+function updateBadges() {
+  if (totalPoints >= 10) unlockBadge("safe");
+  if (totalPoints >= 30) unlockBadge("expert");
+  if (totalPoints >= 60) unlockBadge("champion");
+}
+
+/* ---------- PHISHING SIMULATOR ---------- */
+
+const phishingScenarios = [
+  {
+    title: {
+      ar: "مبروك! ربحت جائزة قيمة!",
+      en: "Congratulations! You won a valuable prize!"
+    },
+    text: {
+      ar: "اضغط على الرابط وأدخل بياناتك لاستلام جائزتك فورًا.",
+      en: "Click the link and enter your details to claim your prize."
+    },
+    options: [
+      {
+        ar: "أضغط على الرابط بسرعة",
+        en: "Click the link immediately",
+        correct: false,
+        feedback: {
+          ar: "لا تضغط على رابط مجهول ولا تشارك بياناتك.",
+          en: "Do not click unknown links or share your information."
+        }
+      },
+      {
+        ar: "أتجاهل الرابط وأتحقق من المصدر",
+        en: "Ignore the link and verify the source",
+        correct: true,
+        feedback: {
+          ar: "إجابة صحيحة! الوعود بالجوائز مقابل بياناتك قد تكون محاولة تصيد.",
+          en: "Correct! Prize offers asking for personal data may be phishing."
+        }
+      }
+    ]
+  },
+  {
+    title: {
+      ar: "رسالة تطلب كلمة مرور حسابك!",
+      en: "A message asks for your account password!"
+    },
+    text: {
+      ar: "شخص يدعي أنه من الدعم الفني ويطلب كلمة مرورك.",
+      en: "Someone claiming to be technical support asks for your password."
+    },
+    options: [
+      {
+        ar: "أرسل كلمة المرور",
+        en: "Send the password",
+        correct: false,
+        feedback: {
+          ar: "لا تشارك كلمة مرورك مع أي شخص.",
+          en: "Never share your password with anyone."
+        }
+      },
+      {
+        ar: "أرفض وأتواصل مع الدعم الرسمي",
+        en: "Refuse and contact official support",
+        correct: true,
+        feedback: {
+          ar: "ممتاز! لا ينبغي مشاركة كلمات المرور.",
+          en: "Excellent! Passwords should never be shared."
+        }
+      }
+    ]
+  },
+  {
+    title: {
+      ar: "رابط غريب لتحديث بياناتك البنكية!",
+      en: "A strange link asks you to update your bank details!"
+    },
+    text: {
+      ar: "وصلتك رسالة عاجلة تطلب بياناتك البنكية من خلال رابط.",
+      en: "You receive an urgent message asking for bank details through a link."
+    },
+    options: [
+      {
+        ar: "أدخل بياناتي فورًا",
+        en: "Enter my details immediately",
+        correct: false,
+        feedback: {
+          ar: "لا تدخل بياناتك البنكية في روابط الرسائل.",
+          en: "Do not enter banking details through message links."
+        }
+      },
+      {
+        ar: "أتواصل مع البنك من قنواته الرسمية",
+        en: "Contact the bank through official channels",
+        correct: true,
+        feedback: {
+          ar: "صحيح! تحقق من البنك عبر تطبيقه أو رقمه الرسمي.",
+          en: "Correct! Verify through the bank's official app or number."
+        }
+      }
+    ]
+  }
+];
+
+let phishingIndex = 0;
+let phishingAnswered = false;
+
+function updatePhishingLanguage() {
+  renderPhishing();
+}
+
+function renderPhishing() {
+  const scenario = phishingScenarios[phishingIndex];
+
+  document.getElementById("phishingTitle").textContent =
+    scenario.title[currentLanguage];
+
+  document.getElementById("phishingText").textContent =
+    scenario.text[currentLanguage];
+
+  const optionsContainer =
+    document.getElementById("phishingOptions");
+
+  optionsContainer.innerHTML = "";
+
+  scenario.options.forEach(option => {
+    const col = document.createElement("div");
+    col.className = "col-md-6";
+
+    const button = document.createElement("button");
+    button.className = "choice-btn w-100";
+    button.textContent = option[currentLanguage];
+    button.disabled = phishingAnswered;
+
+    button.addEventListener("click", () => {
+      if (phishingAnswered) return;
+
+      phishingAnswered = true;
+      button.classList.add(
+        option.correct ? "correct" : "wrong"
+      );
+
+      optionsContainer.querySelectorAll("button").forEach(btn => {
+        btn.disabled = true;
+      });
+
+      document.getElementById("phishingFeedback").textContent =
+        option.feedback[currentLanguage];
+
+      if (option.correct) addPoints(5);
+    });
+
+    col.appendChild(button);
+    optionsContainer.appendChild(col);
+  });
+
+  document.getElementById("phishingFeedback").textContent = "";
+}
+
+document.getElementById("nextPhishing").addEventListener("click", () => {
+  phishingIndex = (phishingIndex + 1) % phishingScenarios.length;
+  phishingAnswered = false;
+  renderPhishing();
+});
+
+renderPhishing();
+
+/* ---------- QUIZ ---------- */
+
+const questions = [
+  {
+    ar: "ما الهدف الأساسي من كلمة المرور القوية؟",
+    en: "What is the main purpose of a strong password?",
+    options: [
+      { ar: "تسهيل مشاركة الحساب", en: "Make sharing the account easier" },
+      { ar: "حماية الحساب من الوصول غير المصرح به", en: "Protect the account from unauthorized access" },
+      { ar: "جعل الحساب عامًا", en: "Make the account public" }
+    ],
+    correct: 1,
+    explanation: {
+      ar: "كلمة المرور القوية تساعد على منع الآخرين من الدخول إلى حسابك.",
+      en: "A strong password helps prevent others from accessing your account."
+    }
+  },
+  {
+    ar: "ماذا تفعل عند استلام رابط من مصدر مجهول؟",
+    en: "What should you do when you receive a link from an unknown source?",
+    options: [
+      { ar: "أفتحه مباشرة", en: "Open it immediately" },
+      { ar: "أرسله لأصدقائي", en: "Forward it to friends" },
+      { ar: "أتحقق منه قبل فتحه", en: "Verify it before opening" }
+    ],
+    correct: 2,
+    explanation: {
+      ar: "يجب التحقق من الروابط قبل فتحها لتجنب التصيد والروابط الضارة.",
+      en: "Verify links before opening them to avoid phishing and malicious links."
+    }
+  },
+  {
+    ar: "ما المقصود بالمصادقة الثنائية؟",
+    en: "What is two-factor authentication?",
+    options: [
+      { ar: "طبقة حماية إضافية للحساب", en: "An extra layer of account security" },
+      { ar: "مشاركة كلمة المرور", en: "Sharing a password" },
+      { ar: "إلغاء حماية الحساب", en: "Removing account security" }
+    ],
+    correct: 0,
+    explanation: {
+      ar: "المصادقة الثنائية تضيف خطوة تحقق أخرى عند تسجيل الدخول.",
+      en: "Two-factor authentication adds another verification step when signing in."
+    }
+  },
+  {
+    ar: "ما التصرف الصحيح عند التعرض للتنمر الإلكتروني؟",
+    en: "What is the right response to cyberbullying?",
+    options: [
+      { ar: "الرد بالإساءة", en: "Respond with abuse" },
+      { ar: "الاحتفاظ بالدليل والإبلاغ وطلب المساعدة", en: "Keep evidence, report, and seek help" },
+      { ar: "مشاركة المشكلة مع الجميع", en: "Share the problem with everyone" }
+    ],
+    correct: 1,
+    explanation: {
+      ar: "احتفظ بالأدلة وأبلغ المنصة واطلب المساعدة من شخص موثوق.",
+      en: "Keep evidence, report it, and seek help from someone you trust."
+    }
+  },
+  {
+    ar: "لماذا يجب تحديث التطبيقات باستمرار؟",
+    en: "Why should applications be updated regularly?",
+    options: [
+      { ar: "لإصلاح الثغرات وتحسين الحماية", en: "To fix vulnerabilities and improve security" },
+      { ar: "لإبطاء الجهاز", en: "To slow down the device" },
+      { ar: "لمشاركة البيانات", en: "To share data" }
+    ],
+    correct: 0,
+    explanation: {
+      ar: "التحديثات قد تتضمن إصلاحات أمنية مهمة.",
+      en: "Updates may include important security fixes."
+    }
+  }
+];
+
+let questionIndex = 0;
+let quizScore = 0;
+let answerSelected = false;
+
+const quizStart = document.getElementById("quizStart");
+const quizArea = document.getElementById("quizArea");
+const quizResult = document.getElementById("quizResult");
+
+function updateQuizLanguage() {
+  if (!quizArea.classList.contains("d-none") && !answerSelected) {
     renderQuestion();
   }
 }
 
-languageBtn.addEventListener("click", () => {
-  changeLanguage(currentLanguage === "ar" ? "en" : "ar");
-});
-
-/* ======================================
-   MOBILE MENU
-====================================== */
-
-menuToggle.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-
-  menuToggle.textContent =
-    navLinks.classList.contains("open") ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.textContent = "☰";
-  });
-});
-
-/* ======================================
-   QUIZ QUESTIONS
-====================================== */
-
-const questions = [
-  {
-    ar: "ما أفضل طريقة لحماية حسابك؟",
-    en: "What is the best way to protect your account?",
-    optionsAr: [
-      "استخدام كلمة مرور قوية",
-      "مشاركة كلمة المرور مع الأصدقاء",
-      "استخدام نفس كلمة المرور في كل المواقع"
-    ],
-    optionsEn: [
-      "Use a strong password",
-      "Share your password with friends",
-      "Use the same password everywhere"
-    ],
-    correct: 0,
-    explanationAr: "كلمة المرور القوية والفريدة تساعد على حماية حسابك.",
-    explanationEn: "A strong and unique password helps protect your account."
-  },
-
-  {
-    ar: "ماذا تفعل عندما تصلك رسالة تحتوي على رابط مجهول؟",
-    en: "What should you do when you receive an unknown link?",
-    optionsAr: [
-      "أضغط عليه فورًا",
-      "أتحقق من مصدره قبل فتحه",
-      "أرسله إلى أصدقائي"
-    ],
-    optionsEn: [
-      "Click it immediately",
-      "Verify its source before opening it",
-      "Forward it to my friends"
-    ],
-    correct: 1,
-    explanationAr: "يجب التأكد من مصدر الرابط وعدم فتح الروابط المشبوهة.",
-    explanationEn: "Always verify the source and avoid suspicious links."
-  },
-
-  {
-    ar: "ما المقصود بالمصادقة الثنائية؟",
-    en: "What is two-factor authentication?",
-    optionsAr: [
-      "استخدام اسمين للحساب",
-      "إضافة خطوة تحقق إضافية لتسجيل الدخول",
-      "تغيير صورة الحساب"
-    ],
-    optionsEn: [
-      "Using two usernames",
-      "Adding an extra verification step when logging in",
-      "Changing your profile picture"
-    ],
-    correct: 1,
-    explanationAr: "المصادقة الثنائية تضيف طبقة حماية إضافية لحسابك.",
-    explanationEn: "Two-factor authentication adds another layer of security."
-  },
-
-  {
-    ar: "ما التصرف الصحيح عند التعرض للتنمر الإلكتروني؟",
-    en: "What is the right response to cyberbullying?",
-    optionsAr: [
-      "الرد بالإساءة",
-      "تجاهل الأمر دون إخبار أحد دائمًا",
-      "حفظ الأدلة والإبلاغ وطلب المساعدة"
-    ],
-    optionsEn: [
-      "Respond with insults",
-      "Always ignore it without telling anyone",
-      "Save evidence, report it and seek help"
-    ],
-    correct: 2,
-    explanationAr: "احتفظ بالأدلة وأبلغ المنصة واستعن بشخص موثوق.",
-    explanationEn: "Save evidence, report the behavior and seek trusted help."
-  },
-
-  {
-    ar: "لماذا يجب تحديث التطبيقات باستمرار؟",
-    en: "Why should you update your apps regularly?",
-    optionsAr: [
-      "لإصلاح الثغرات وتحسين الأمان",
-      "لزيادة حجم الهاتف فقط",
-      "لإبطاء الجهاز"
-    ],
-    optionsEn: [
-      "To fix vulnerabilities and improve security",
-      "Only to use more phone storage",
-      "To slow down the device"
-    ],
-    correct: 0,
-    explanationAr: "التحديثات تساعد على إصلاح الثغرات الأمنية وتحسين الحماية.",
-    explanationEn: "Updates help fix security vulnerabilities and improve protection."
-  }
-];
-
-/* ======================================
-   START QUIZ
-====================================== */
-
-startQuizBtn.addEventListener("click", startQuiz);
-
 function startQuiz() {
-  currentQuestion = 0;
-  score = 0;
-  answered = false;
+  questionIndex = 0;
+  quizScore = 0;
+  answerSelected = false;
 
-  startQuizBtn.style.display = "none";
+  document.getElementById("quizScore").textContent = "0";
+
+  quizStart.classList.add("d-none");
+  quizResult.classList.add("d-none");
+  quizArea.classList.remove("d-none");
 
   renderQuestion();
-
-  quizArea.scrollIntoView({
-    behavior: "smooth",
-    block: "nearest"
-  });
 }
-
-/* ======================================
-   DISPLAY QUESTION
-====================================== */
 
 function renderQuestion() {
-  if (currentQuestion >= questions.length) {
-    showResult();
-    return;
-  }
+  const question = questions[questionIndex];
 
-  const question = questions[currentQuestion];
+  document.getElementById("quizCounter").textContent =
+    currentLanguage === "ar"
+      ? `السؤال ${questionIndex + 1} من ${questions.length}`
+      : `Question ${questionIndex + 1} of ${questions.length}`;
 
-  const questionText =
-    currentLanguage === "ar" ? question.ar : question.en;
+  document.getElementById("quizQuestion").textContent =
+    question[currentLanguage];
 
-  const options =
-    currentLanguage === "ar" ? question.optionsAr : question.optionsEn;
+  document.getElementById("quizProgressBar").style.width =
+    ((questionIndex + 1) / questions.length) * 100 + "%";
 
-  const progress = (currentQuestion / questions.length) * 100;
+  document.getElementById("quizFeedback").textContent = "";
 
-  quizArea.innerHTML = `
-    <div class="quiz-progress">
-      <span style="width:${progress}%"></span>
-    </div>
+  const optionsContainer =
+    document.getElementById("quizOptions");
 
-    <p class="question-text">
-      ${currentLanguage === "ar" ? "السؤال" : "Question"}
-      ${currentQuestion + 1}
-      ${currentLanguage === "ar" ? "من" : "of"}
-      ${questions.length}
-    </p>
+  optionsContainer.innerHTML = "";
+  answerSelected = false;
 
-    <h3 class="question-text">${questionText}</h3>
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
 
-    <div class="quiz-options">
-      ${options.map((option, index) => `
-        <button class="quiz-option" data-index="${index}">
-          ${index + 1}. ${option}
-        </button>
-      `).join("")}
-    </div>
+    button.className = "choice-btn";
+    button.textContent = option[currentLanguage];
 
-    <div id="feedbackArea"></div>
-  `;
-
-  answered = false;
-
-  document.querySelectorAll(".quiz-option").forEach(button => {
     button.addEventListener("click", () => {
-      selectAnswer(Number(button.dataset.index));
+      selectAnswer(index, button);
     });
+
+    optionsContainer.appendChild(button);
   });
+
+  document.getElementById("nextQuestion").disabled = true;
+
+  document.getElementById("nextQuestion").textContent =
+    questionIndex === questions.length - 1
+      ? (currentLanguage === "ar" ? "عرض النتيجة" : "Show Result")
+      : (currentLanguage === "ar" ? "السؤال التالي ←" : "Next Question →");
 }
 
-/* ======================================
-   CHECK ANSWER
-====================================== */
+function selectAnswer(selectedIndex, selectedButton) {
+  if (answerSelected) return;
 
-function selectAnswer(selectedIndex) {
-  if (answered) return;
+  answerSelected = true;
 
-  answered = true;
-
-  const question = questions[currentQuestion];
-  const buttons = document.querySelectorAll(".quiz-option");
+  const question = questions[questionIndex];
+  const buttons = document.querySelectorAll("#quizOptions button");
+  const isCorrect = selectedIndex === question.correct;
 
   buttons.forEach((button, index) => {
     button.disabled = true;
@@ -253,126 +542,224 @@ function selectAnswer(selectedIndex) {
     if (index === question.correct) {
       button.classList.add("correct");
     }
-
-    if (index === selectedIndex && selectedIndex !== question.correct) {
-      button.classList.add("wrong");
-    }
   });
-
-  const isCorrect = selectedIndex === question.correct;
 
   if (isCorrect) {
-    score++;
+    quizScore++;
+    document.getElementById("quizScore").textContent = quizScore;
+    document.getElementById("quizFeedback").textContent =
+      currentLanguage === "ar"
+        ? "إجابة صحيحة! أحسنت. " + question.explanation.ar
+        : "Correct! Well done. " + question.explanation.en;
+
+    addPoints(10);
+  } else {
+    selectedButton.classList.add("wrong");
+    document.getElementById("quizFeedback").textContent =
+      currentLanguage === "ar"
+        ? "إجابة غير صحيحة. " + question.explanation.ar
+        : "Incorrect. " + question.explanation.en;
   }
 
-  const feedbackArea = document.getElementById("feedbackArea");
-
-  const message = currentLanguage === "ar"
-    ? (isCorrect ? "✓ إجابة صحيحة، أحسنت!" : "✕ إجابة غير صحيحة.")
-    : (isCorrect ? "✓ Correct answer! Well done!" : "✕ Incorrect answer.");
-
-  const explanation = currentLanguage === "ar"
-    ? question.explanationAr
-    : question.explanationEn;
-
-  const nextText = currentLanguage === "ar"
-    ? (currentQuestion === questions.length - 1 ? "عرض النتيجة" : "السؤال التالي")
-    : (currentQuestion === questions.length - 1 ? "Show Result" : "Next Question");
-
-  feedbackArea.innerHTML = `
-    <div class="quiz-feedback">
-      <strong>${message}</strong>
-      <p>${explanation}</p>
-
-      <button class="btn btn-primary" id="nextQuestion">
-        ${nextText}
-      </button>
-    </div>
-  `;
-
-  document.getElementById("nextQuestion").addEventListener("click", () => {
-    currentQuestion++;
-    renderQuestion();
-  });
+  document.getElementById("nextQuestion").disabled = false;
 }
-
-/* ======================================
-   SHOW FINAL RESULT
-====================================== */
 
 function showResult() {
-  const percentage = (score / questions.length) * 100;
+  quizArea.classList.add("d-none");
+  quizResult.classList.remove("d-none");
 
-  let resultMessage = "";
+  document.getElementById("finalScore").textContent = quizScore;
 
-  if (currentLanguage === "ar") {
-    if (score === 5) {
-      resultMessage = "ممتاز! أنت بطل الأمان الرقمي 🏆";
-    } else if (score >= 3) {
-      resultMessage = "أحسنت! لديك وعي رقمي جيد 👏";
-    } else {
-      resultMessage = "تحتاج إلى تعلم المزيد عن الأمان الرقمي 💡";
-    }
-  } else {
-    if (score === 5) {
-      resultMessage = "Excellent! You are a Digital Safety Champion 🏆";
-    } else if (score >= 3) {
-      resultMessage = "Great! You have good digital awareness 👏";
-    } else {
-      resultMessage = "Keep learning about digital safety 💡";
-    }
+  const message = quizScore >= 4
+    ? (currentLanguage === "ar"
+      ? "ممتاز! لديك وعي جيد بالأمان الرقمي."
+      : "Excellent! You have good digital safety awareness.")
+    : (currentLanguage === "ar"
+      ? "أحسنت المحاولة! استمر في التعلم لتحسين مستواك."
+      : "Good effort! Keep learning to improve your knowledge.");
+
+  document.getElementById("resultMessage").textContent = message;
+
+  completedQuizzes++;
+
+  document.getElementById("completedQuizzes").textContent =
+    completedQuizzes;
+
+  if (quizScore === questions.length) {
+    addPoints(20);
   }
 
-  quizArea.innerHTML = `
-    <div class="quiz-result">
-      <div class="quiz-icon">🏆</div>
-
-      <h3>
-        ${currentLanguage === "ar" ? "اكتمل الاختبار!" : "Quiz Completed!"}
-      </h3>
-
-      <strong>${score} / ${questions.length}</strong>
-
-      <p>${resultMessage}</p>
-
-      <p>
-        ${currentLanguage === "ar" ? "نسبة النجاح:" : "Your Score:"}
-        ${percentage}%
-      </p>
-
-      <button class="btn btn-primary" id="retryQuiz">
-        ${currentLanguage === "ar" ? "أعد الاختبار" : "Try Again"}
-      </button>
-    </div>
-  `;
-
-  document.getElementById("retryQuiz").addEventListener("click", startQuiz);
-  startQuizBtn.style.display = "inline-flex";
+  unlockBadge("safe");
 }
 
-/* ======================================
-   BACK TO TOP
-====================================== */
+document.getElementById("startQuiz").addEventListener("click", startQuiz);
 
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 400) {
-    backToTop.classList.add("show");
+document.getElementById("nextQuestion").addEventListener("click", () => {
+  if (!answerSelected) return;
+
+  if (questionIndex < questions.length - 1) {
+    questionIndex++;
+    renderQuestion();
   } else {
-    backToTop.classList.remove("show");
+    showResult();
   }
 });
 
-backToTop.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+document.getElementById("restartQuiz").addEventListener("click", startQuiz);
+
+/* ---------- SCENARIO ---------- */
+
+const scenarioButtons = document.querySelectorAll(
+  "#scenarioOptions button"
+);
+
+function updateScenarioLanguage() {
+  document.getElementById("scenarioFeedback").textContent = "";
+  scenarioButtons.forEach(button => {
+    button.disabled = false;
+    button.classList.remove("correct", "wrong");
+  });
+}
+
+scenarioButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    scenarioButtons.forEach(item => item.disabled = true);
+
+    const correct = button.dataset.correct === "true";
+
+    button.classList.add(correct ? "correct" : "wrong");
+
+    document.getElementById("scenarioFeedback").textContent =
+      currentLanguage === "ar"
+        ? button.dataset.feedback
+        : button.dataset.feedbackEn || (
+          correct
+            ? "Correct! Avoid suspicious links and verify the official website."
+            : "Do not share personal information or use unknown links."
+        );
+
+    if (correct) addPoints(5);
   });
 });
 
-/* ======================================
-   INITIALIZATION
-====================================== */
+/* ---------- CERTIFICATE ---------- */
+
+document.getElementById("certificateBtn").addEventListener("click", () => {
+  const name = document.getElementById("studentName").value.trim();
+  const message = document.getElementById("certificateMessage");
+
+  if (!name) {
+    message.textContent = currentLanguage === "ar"
+      ? "من فضلك اكتب اسمك أولًا."
+      : "Please enter your name first.";
+
+    return;
+  }
+
+  const certificateTitle = currentLanguage === "ar"
+    ? "شهادة إتمام الوعي الرقمي"
+    : "Digital Awareness Completion Certificate";
+
+  const certificateText = currentLanguage === "ar"
+    ? "تشهد منصة AMANAK بأن"
+    : "AMANAK certifies that";
+
+  const certificateDescription = currentLanguage === "ar"
+    ? "قد أتم رحلة التعلم التوعوية في أساسيات الأمان الرقمي."
+    : "has completed the digital safety awareness learning journey.";
+
+  const printWindow = window.open("", "_blank");
+
+  if (!printWindow) {
+    message.textContent = currentLanguage === "ar"
+      ? "اسمح بفتح النوافذ المنبثقة لإنشاء الشهادة."
+      : "Allow pop-ups to create the certificate.";
+    return;
+  }
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="${currentLanguage}" dir="${currentLanguage === "ar" ? "rtl" : "ltr"}">
+    <head>
+      <meta charset="UTF-8">
+      <title>${certificateTitle}</title>
+      <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+      <style>
+        body {
+          font-family: Cairo, sans-serif;
+          background: #f3f5fa;
+          display: grid;
+          place-items: center;
+          min-height: 100vh;
+          margin: 0;
+        }
+        .certificate {
+          width: 80%;
+          max-width: 850px;
+          background: white;
+          padding: 55px 35px;
+          text-align: center;
+          border: 10px double #6554c0;
+          color: #17213c;
+        }
+        h1 { color: #6554c0; font-size: 34px; }
+        h2 { font-size: 30px; margin: 30px 0; }
+        p { font-size: 18px; line-height: 2; }
+        .brand { font-size: 24px; font-weight: 900; color: #6554c0; }
+        .date { margin-top: 45px; font-size: 14px; }
+        @media print { body { background: white; } }
+      </style>
+    </head>
+    <body>
+      <div class="certificate">
+        <div class="brand">AMANAK</div>
+        <h1>${certificateTitle}</h1>
+        <p>${certificateText}</p>
+        <h2>${escapeHTML(name)}</h2>
+        <p>${certificateDescription}</p>
+        <div class="date">${new Date().toLocaleDateString()}</div>
+      </div>
+      <script>
+        window.onload = function() {
+          window.print();
+        };
+      <\/script>
+    </body>
+    </html>
+  `);
+
+  printWindow.document.close();
+
+  message.textContent = currentLanguage === "ar"
+    ? "تم تجهيز الشهادة للطباعة."
+    : "Your certificate is ready to print.";
+
+  addPoints(5);
+});
+
+/* ---------- SECURITY HELPER ---------- */
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[character];
+  });
+}
+
+/* ---------- INITIALIZE ---------- */
+
+document.querySelectorAll(".badge-item").forEach((badge, index) => {
+  const names = ["safe", "expert", "champion"];
+  badge.dataset.badge = names[index];
+});
 
 changeLanguage("ar");
-
-console.log("AMANAK ONLINE is running successfully 🛡️");
+updateChecklist();
+renderPhishing();
