@@ -1,88 +1,117 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AMANAK منصة تعليمية للتوعية بالأمان الرقمي">
+
+  <meta name="description"
+        content="AMANAK منصة تعليمية للتوعية بالأمان الرقمي وحماية المستخدمين على الإنترنت.">
+
   <title>AMANAK | عالمك الرقمي بأمان</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
   <style>
-    .header-controls {
+    .main-navbar .navbar-header-row {
       display: flex !important;
-      align-items: center !important;
       flex-direction: row !important;
-      direction: ltr !important;
-      gap: 10px !important;
-      flex-shrink: 0;
+      justify-content: space-between !important;
+      align-items: center !important;
+      width: 100%;
+      gap: 12px;
     }
 
-    .header-controls .navbar-toggler,
-    .header-controls #langBtn {
+    .main-navbar .header-controls {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      direction: ltr !important;
+      flex-shrink: 0;
       position: static !important;
       margin: 0 !important;
-      width: 48px !important;
-      height: 46px !important;
-      padding: 0 !important;
+    }
+
+    .main-navbar .header-controls button {
+      position: static !important;
+      float: none !important;
+      transform: none !important;
+      margin: 0 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
-      flex-shrink: 0;
+      width: 48px !important;
+      height: 46px !important;
+      padding: 0 !important;
+      border-radius: 12px !important;
+      flex-shrink: 0 !important;
+      font-family: Cairo, sans-serif;
+      font-weight: 800;
     }
 
-    .main-navbar > .container {
-      display: flex;
+    .main-navbar .header-controls .navbar-toggler {
+      font-size: 26px;
+    }
+
+    .main-navbar .header-controls .language-btn {
+      font-size: 16px;
+    }
+
+    .main-navbar .navbar-brand {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px;
+      margin: 0 !important;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .main-navbar .logo-icon {
+      display: inline-flex !important;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .main-navbar .logo-dot {
       display: none !important;
     }
 
-    .main-navbar .navbar-brand {
-      margin: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .main-navbar .navbar-collapse {
+      flex-basis: 100%;
     }
 
-    .main-navbar .logo-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+    .hero-content h1 span {
+      background: none !important;
+      -webkit-text-fill-color: #7040db !important;
+      color: #7040db !important;
     }
 
     @media (max-width: 991.98px) {
-      .main-navbar > .container {
-        justify-content: space-between;
-      }
-
       .main-navbar .navbar-collapse {
-        flex-basis: 100%;
+        width: 100%;
       }
-    }
 
-    @media (min-width: 992px) {
-      .header-controls .navbar-toggler {
+      .main-navbar .navbar-collapse:not(.show):not(.collapsing) {
         display: none !important;
       }
 
-      .header-controls {
-        order: 3;
-      }
-
-      .main-navbar .navbar-collapse {
-        order: 2;
+      .main-navbar .navbar-collapse.show {
+        display: block !important;
       }
     }
   </style>
@@ -96,29 +125,35 @@
   <nav class="navbar navbar-expand-lg fixed-top main-navbar">
     <div class="container">
 
-      <a class="navbar-brand logo" href="#home">
-        <span class="logo-icon">
-          <i class="bi bi-shield-lock-fill"></i>
-        </span>
-        AMANAK
-      </a>
+      <div class="navbar-header-row">
 
-      <div class="header-controls">
+        <a class="navbar-brand logo" href="#home">
+          <span class="logo-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+          </span>
+          <span>AMANAK</span>
+        </a>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNav"
-                aria-controls="mainNav"
-                aria-expanded="false"
-                aria-label="القائمة">
-          <i class="bi bi-list"></i>
-        </button>
+        <div class="header-controls">
 
-        <button class="language-btn"
-                id="langBtn"
-                type="button">EN</button>
+          <button class="language-btn"
+                  id="langBtn"
+                  type="button"
+                  aria-label="Change language">
+            EN
+          </button>
 
+          <button class="navbar-toggler"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#mainNav"
+                  aria-controls="mainNav"
+                  aria-expanded="false"
+                  aria-label="القائمة">
+            <i class="bi bi-list"></i>
+          </button>
+
+        </div>
       </div>
 
       <div class="collapse navbar-collapse" id="mainNav">
@@ -127,38 +162,44 @@
 
           <li class="nav-item">
             <a class="nav-link" href="#home"
-               data-ar="الرئيسية"
-               data-en="Home">الرئيسية</a>
+               data-ar="الرئيسية" data-en="Home">
+              الرئيسية
+            </a>
           </li>
 
           <li class="nav-item">
             <a class="nav-link" href="#about"
-               data-ar="عن المنصة"
-               data-en="About">عن المنصة</a>
+               data-ar="عن المنصة" data-en="About">
+              عن المنصة
+            </a>
           </li>
 
           <li class="nav-item">
             <a class="nav-link" href="#services"
-               data-ar="الخدمات"
-               data-en="Services">الخدمات</a>
+               data-ar="الخدمات" data-en="Services">
+              الخدمات
+            </a>
           </li>
 
           <li class="nav-item">
             <a class="nav-link" href="#tools"
-               data-ar="الأدوات"
-               data-en="Tools">الأدوات</a>
+               data-ar="الأدوات" data-en="Tools">
+              الأدوات
+            </a>
           </li>
 
           <li class="nav-item">
             <a class="nav-link" href="#quiz"
-               data-ar="اختبر نفسك"
-               data-en="Quiz">اختبر نفسك</a>
+               data-ar="اختبر نفسك" data-en="Quiz">
+              اختبر نفسك
+            </a>
           </li>
 
           <li class="nav-item">
             <a class="nav-link" href="#achievements"
-               data-ar="الإنجازات"
-               data-en="Achievements">الإنجازات</a>
+               data-ar="الإنجازات" data-en="Achievements">
+              الإنجازات
+            </a>
           </li>
 
         </ul>
@@ -167,7 +208,9 @@
           <a href="#quiz"
              class="btn btn-primary-custom"
              data-ar="ابدأ الآن"
-             data-en="Get Started">ابدأ الآن</a>
+             data-en="Get Started">
+            ابدأ الآن
+          </a>
         </div>
 
       </div>
@@ -187,34 +230,39 @@
 
           <div class="hero-badge">
             <i class="bi bi-shield-check"></i>
+
             <span data-ar="معًا نحو عالم رقمي آمن"
                   data-en="Together for a safer digital world">
               معًا نحو عالم رقمي آمن
             </span>
           </div>
 
-          <h1>
-            عالمك الرقمي يستحق
-            <span>حماية أقوى</span>
+          <h1 data-ar="عالمك الرقمي يستحق &lt;span&gt;حماية أقوى&lt;/span&gt;"
+              data-en="Your digital world deserves &lt;span&gt;stronger protection&lt;/span&gt;">
+            عالمك الرقمي يستحق <span>حماية أقوى</span>
           </h1>
 
-          <p data-ar="اكتشف مخاطر الإنترنت، تعلم كيف تحمي بياناتك، واكتسب مهارات تساعدك على استخدام التكنولوجيا بثقة وأمان."
+          <p data-ar="اكتشف مخاطر الإنترنت، وتعلم كيف تحمي بياناتك، واكتسب مهارات تساعدك على استخدام التكنولوجيا بثقة وأمان."
              data-en="Discover online risks, learn to protect your data, and build skills to use technology safely and confidently.">
-            اكتشف مخاطر الإنترنت، تعلم كيف تحمي بياناتك، واكتسب مهارات تساعدك على استخدام التكنولوجيا بثقة وأمان.
+            اكتشف مخاطر الإنترنت، وتعلم كيف تحمي بياناتك، واكتسب مهارات تساعدك على استخدام التكنولوجيا بثقة وأمان.
           </p>
 
           <div class="hero-buttons">
 
             <a href="#services" class="btn btn-primary-custom btn-lg">
-              <span data-ar="اكتشف خدماتنا"
-                    data-en="Explore Services">اكتشف خدماتنا</span>
-              <i class="bi bi-arrow-left"></i>
+              <span data-ar="ابدأ رحلتك الآن"
+                    data-en="Start Your Journey">
+                ابدأ رحلتك الآن
+              </span>
+              <i class="bi bi-rocket-takeoff-fill"></i>
             </a>
 
             <a href="#quiz" class="btn btn-outline-custom btn-lg">
               <i class="bi bi-play-circle"></i>
               <span data-ar="اختبر معلوماتك"
-                    data-en="Test Your Knowledge">اختبر معلوماتك</span>
+                    data-en="Test Your Knowledge">
+                اختبر معلوماتك
+              </span>
             </a>
 
           </div>
@@ -223,24 +271,26 @@
 
             <div>
               <strong>100%</strong>
-              <span data-ar="وعي رقمي"
-                    data-en="Digital Awareness">وعي رقمي</span>
+              <span data-ar="وعي رقمي" data-en="Digital Awareness">
+                وعي رقمي
+              </span>
             </div>
 
             <div>
               <strong>24/7</strong>
-              <span data-ar="تعلم مستمر"
-                    data-en="Continuous Learning">تعلم مستمر</span>
+              <span data-ar="تعلم مستمر" data-en="Continuous Learning">
+                تعلم مستمر
+              </span>
             </div>
 
             <div>
               <strong><i class="bi bi-shield-check"></i></strong>
-              <span data-ar="حماية أفضل"
-                    data-en="Better Protection">حماية أفضل</span>
+              <span data-ar="حماية أفضل" data-en="Better Protection">
+                حماية أفضل
+              </span>
             </div>
 
           </div>
-
         </div>
 
         <div class="col-lg-5">
@@ -256,13 +306,16 @@
             <div class="floating-card float-card-one">
               <i class="bi bi-lock-fill"></i>
               <span data-ar="بياناتك محمية"
-                    data-en="Your data is protected">بياناتك محمية</span>
+                    data-en="Your data is protected">
+                بياناتك محمية
+              </span>
             </div>
 
             <div class="floating-card float-card-two">
               <i class="bi bi-check-circle-fill"></i>
-              <span data-ar="تصفح بأمان"
-                    data-en="Browse safely">تصفح بأمان</span>
+              <span data-ar="تصفح بأمان" data-en="Browse safely">
+                تصفح بأمان
+              </span>
             </div>
 
           </div>
@@ -279,10 +332,14 @@
       <div class="section-heading text-center">
 
         <span class="section-tag"
-              data-ar="من نحن؟"
-              data-en="Who We Are">من نحن؟</span>
+              data-ar="من نحن؟" data-en="Who We Are">
+          من نحن؟
+        </span>
 
-        <h2>الأمان الرقمي يبدأ <span>بالمعرفة</span></h2>
+        <h2 data-ar="الأمان الرقمي يبدأ &lt;span&gt;بالمعرفة&lt;/span&gt;"
+            data-en="Digital safety starts with &lt;span&gt;knowledge&lt;/span&gt;">
+          الأمان الرقمي يبدأ <span>بالمعرفة</span>
+        </h2>
 
         <p data-ar="AMANAK منصة تعليمية تهدف إلى نشر ثقافة الأمان الرقمي ومساعدة المستخدمين على فهم التهديدات الإلكترونية والتعامل معها بوعي."
            data-en="AMANAK is an educational platform that promotes digital safety and helps users understand and handle online threats.">
@@ -295,7 +352,9 @@
 
         <div class="col-md-4">
           <div class="info-card">
-            <div class="info-icon"><i class="bi bi-bullseye"></i></div>
+            <div class="info-icon">
+              <i class="bi bi-bullseye"></i>
+            </div>
             <h4 data-ar="هدفنا" data-en="Our Mission">هدفنا</h4>
             <p data-ar="تقديم معلومات بسيطة وعملية تساعد على حماية الخصوصية والبيانات."
                data-en="Provide simple, practical information to protect privacy and data.">
@@ -306,7 +365,9 @@
 
         <div class="col-md-4">
           <div class="info-card">
-            <div class="info-icon"><i class="bi bi-eye"></i></div>
+            <div class="info-icon">
+              <i class="bi bi-eye"></i>
+            </div>
             <h4 data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h4>
             <p data-ar="مجتمع رقمي أكثر وعيًا وقدرة على مواجهة المخاطر الإلكترونية."
                data-en="A more aware digital community capable of facing online risks.">
@@ -317,7 +378,9 @@
 
         <div class="col-md-4">
           <div class="info-card">
-            <div class="info-icon"><i class="bi bi-lightbulb"></i></div>
+            <div class="info-icon">
+              <i class="bi bi-lightbulb"></i>
+            </div>
             <h4 data-ar="طريقتنا" data-en="Our Approach">طريقتنا</h4>
             <p data-ar="التعلم من خلال التجربة والاختبارات والأدوات التفاعلية."
                data-en="Learning through experiments, quizzes, and interactive tools.">
@@ -335,65 +398,119 @@
     <div class="container">
 
       <div class="section-heading text-center">
-        <span class="section-tag"
-              data-ar="ماذا نقدم؟"
-              data-en="What We Offer">ماذا نقدم؟</span>
 
-        <h2>خدمات تساعدك على <span>الحماية</span></h2>
+        <span class="section-tag"
+              data-ar="ماذا نقدم؟" data-en="What We Offer">
+          ماذا نقدم؟
+        </span>
+
+        <h2 data-ar="خدمات تساعدك على &lt;span&gt;الحماية&lt;/span&gt;"
+            data-en="Services that help you &lt;span&gt;stay safe&lt;/span&gt;">
+          خدمات تساعدك على <span>الحماية</span>
+        </h2>
 
         <p data-ar="تعرف على أهم مجالات الأمان الرقمي التي تحتاج إلى معرفتها."
            data-en="Explore essential digital safety topics.">
           تعرف على أهم مجالات الأمان الرقمي التي تحتاج إلى معرفتها.
         </p>
+
       </div>
 
       <div class="row g-4 mt-3">
 
         <div class="col-md-6 col-lg-3">
           <div class="service-card">
-            <div class="service-icon purple"><i class="bi bi-person-lock"></i></div>
-            <h4 data-ar="حماية الخصوصية" data-en="Privacy Protection">حماية الخصوصية</h4>
+
+            <div class="service-icon purple">
+              <i class="bi bi-person-lock"></i>
+            </div>
+
+            <h4 data-ar="حماية الخصوصية" data-en="Privacy Protection">
+              حماية الخصوصية
+            </h4>
+
             <p data-ar="تعلم كيفية حماية معلوماتك الشخصية والتحكم في مشاركتها."
-               data-en="Learn how to protect your personal information.">
+               data-en="Learn how to protect your personal information and control what you share.">
               تعلم كيفية حماية معلوماتك الشخصية والتحكم في مشاركتها.
             </p>
-            <a href="#tools" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a>
+
+            <a href="#tools"
+               data-ar="اكتشف المزيد ←" data-en="Learn more →">
+              اكتشف المزيد ←
+            </a>
+
           </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
           <div class="service-card">
-            <div class="service-icon blue"><i class="bi bi-envelope-exclamation"></i></div>
-            <h4 data-ar="كشف التصيد" data-en="Phishing Awareness">كشف التصيد</h4>
+
+            <div class="service-icon blue">
+              <i class="bi bi-envelope-exclamation"></i>
+            </div>
+
+            <h4 data-ar="كشف التصيد" data-en="Phishing Awareness">
+              كشف التصيد
+            </h4>
+
             <p data-ar="تعرف على الرسائل والروابط المشبوهة وكيفية التعامل معها."
-               data-en="Recognize suspicious messages and links.">
+               data-en="Recognize suspicious messages and links and learn how to handle them.">
               تعرف على الرسائل والروابط المشبوهة وكيفية التعامل معها.
             </p>
-            <a href="#phishing" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a>
+
+            <a href="#phishing"
+               data-ar="اكتشف المزيد ←" data-en="Learn more →">
+              اكتشف المزيد ←
+            </a>
+
           </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
           <div class="service-card">
-            <div class="service-icon cyan"><i class="bi bi-key"></i></div>
-            <h4 data-ar="كلمات المرور" data-en="Strong Passwords">كلمات المرور</h4>
+
+            <div class="service-icon cyan">
+              <i class="bi bi-key"></i>
+            </div>
+
+            <h4 data-ar="كلمات المرور" data-en="Strong Passwords">
+              كلمات المرور
+            </h4>
+
             <p data-ar="تعلم إنشاء كلمات مرور قوية وصعبة التخمين."
-               data-en="Learn to create strong passwords.">
+               data-en="Learn to create strong and hard-to-guess passwords.">
               تعلم إنشاء كلمات مرور قوية وصعبة التخمين.
             </p>
-            <a href="#password" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a>
+
+            <a href="#password"
+               data-ar="اكتشف المزيد ←" data-en="Learn more →">
+              اكتشف المزيد ←
+            </a>
+
           </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
           <div class="service-card">
-            <div class="service-icon orange"><i class="bi bi-life-preserver"></i></div>
-            <h4 data-ar="الطوارئ الرقمية" data-en="Digital Emergencies">الطوارئ الرقمية</h4>
+
+            <div class="service-icon orange">
+              <i class="bi bi-life-preserver"></i>
+            </div>
+
+            <h4 data-ar="الطوارئ الرقمية" data-en="Digital Emergencies">
+              الطوارئ الرقمية
+            </h4>
+
             <p data-ar="خطوات تساعدك عند التعرض لمشكلة أو تهديد إلكتروني."
-               data-en="Steps to take when facing an online threat.">
+               data-en="Steps to take when facing an online threat or problem.">
               خطوات تساعدك عند التعرض لمشكلة أو تهديد إلكتروني.
             </p>
-            <a href="#emergency" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a>
+
+            <a href="#emergency"
+               data-ar="اكتشف المزيد ←" data-en="Learn more →">
+              اكتشف المزيد ←
+            </a>
+
           </div>
         </div>
 
@@ -406,16 +523,22 @@
     <div class="container">
 
       <div class="section-heading text-center">
-        <span class="section-tag"
-              data-ar="مختبر الأمان"
-              data-en="Safety Lab">مختبر الأمان</span>
 
-        <h2>جرب أدواتنا <span>التفاعلية</span></h2>
+        <span class="section-tag"
+              data-ar="مختبر الأمان" data-en="Safety Lab">
+          مختبر الأمان
+        </span>
+
+        <h2 data-ar="جرب أدواتنا &lt;span&gt;التفاعلية&lt;/span&gt;"
+            data-en="Try our &lt;span&gt;interactive tools&lt;/span&gt;">
+          جرب أدواتنا <span>التفاعلية</span>
+        </h2>
 
         <p data-ar="تعلم بالممارسة واكتشف مدى وعيك بالأمان الرقمي."
            data-en="Learn by practicing and discover your digital safety awareness.">
           تعلم بالممارسة واكتشف مدى وعيك بالأمان الرقمي.
         </p>
+
       </div>
 
       <div class="row g-4 mt-3">
@@ -425,9 +548,15 @@
           <div class="tool-card h-100">
 
             <div class="tool-title">
-              <div class="tool-icon"><i class="bi bi-key-fill"></i></div>
+              <div class="tool-icon">
+                <i class="bi bi-key-fill"></i>
+              </div>
+
               <div>
-                <h4 data-ar="مختبر كلمات المرور" data-en="Password Lab">مختبر كلمات المرور</h4>
+                <h4 data-ar="مختبر كلمات المرور" data-en="Password Lab">
+                  مختبر كلمات المرور
+                </h4>
+
                 <p data-ar="اختبر قوة كلمة المرور بشكل تعليمي."
                    data-en="Check your password strength for learning purposes.">
                   اختبر قوة كلمة المرور بشكل تعليمي.
@@ -435,20 +564,38 @@
               </div>
             </div>
 
-            <label for="passwordInput" class="form-label"
+            <label for="passwordInput"
+                   class="form-label"
                    data-ar="أدخل كلمة مرور تجريبية"
-                   data-en="Enter a sample password">أدخل كلمة مرور تجريبية</label>
+                   data-en="Enter a sample password">
+              أدخل كلمة مرور تجريبية
+            </label>
 
             <div class="password-wrapper">
-              <input type="password" id="passwordInput"
-                     class="form-control" placeholder="••••••••">
-              <button id="togglePassword" type="button" aria-label="Show password">
+
+              <input type="password"
+                     id="passwordInput"
+                     class="form-control"
+                     placeholder="••••••••"
+                     autocomplete="new-password">
+
+              <button id="togglePassword"
+                      type="button"
+                      aria-label="Show password">
                 <i class="bi bi-eye"></i>
               </button>
+
             </div>
 
-            <div class="strength-track mt-3"><div id="strengthBar"></div></div>
-            <p id="passwordResult" class="result-text" aria-live="polite">أدخل كلمة مرور لتقييمها</p>
+            <div class="strength-track mt-3">
+              <div id="strengthBar"></div>
+            </div>
+
+            <p id="passwordResult"
+               class="result-text"
+               aria-live="polite">
+              أدخل كلمة مرور لتقييمها
+            </p>
 
             <small class="hint"
                    data-ar="لا تكتب كلمة مرورك الحقيقية. استخدم كلمة تجريبية فقط."
@@ -464,9 +611,15 @@
           <div class="tool-card h-100">
 
             <div class="tool-title">
-              <div class="tool-icon"><i class="bi bi-clipboard-check"></i></div>
+              <div class="tool-icon">
+                <i class="bi bi-clipboard-check"></i>
+              </div>
+
               <div>
-                <h4 data-ar="قائمة الأمان" data-en="Safety Checklist">قائمة الأمان</h4>
+                <h4 data-ar="قائمة الأمان" data-en="Safety Checklist">
+                  قائمة الأمان
+                </h4>
+
                 <p data-ar="حدد العادات التي تطبقها لحماية نفسك."
                    data-en="Check the safety habits you follow.">
                   حدد العادات التي تطبقها لحماية نفسك.
@@ -479,7 +632,9 @@
               <label>
                 <input type="checkbox" class="safety-check">
                 <span data-ar="أستخدم كلمات مرور قوية."
-                      data-en="I use strong passwords.">أستخدم كلمات مرور قوية.</span>
+                      data-en="I use strong passwords.">
+                  أستخدم كلمات مرور قوية.
+                </span>
               </label>
 
               <label>
@@ -517,13 +672,19 @@
             </div>
 
             <div class="check-progress">
+
               <div class="d-flex justify-content-between">
-                <span data-ar="مستوى التزامك" data-en="Your safety score">مستوى التزامك</span>
+                <span data-ar="مستوى التزامك" data-en="Your safety score">
+                  مستوى التزامك
+                </span>
                 <strong id="checkPercent">0%</strong>
               </div>
-              <div class="strength-track"><div id="checkBar"></div></div>
-            </div>
 
+              <div class="strength-track">
+                <div id="checkBar"></div>
+              </div>
+
+            </div>
           </div>
         </div>
 
@@ -532,9 +693,15 @@
           <div class="tool-card">
 
             <div class="tool-title">
-              <div class="tool-icon"><i class="bi bi-envelope-check"></i></div>
+              <div class="tool-icon">
+                <i class="bi bi-envelope-check"></i>
+              </div>
+
               <div>
-                <h4 data-ar="محاكي اكتشاف التصيد" data-en="Phishing Simulator">محاكي اكتشاف التصيد</h4>
+                <h4 data-ar="محاكي اكتشاف التصيد" data-en="Phishing Simulator">
+                  محاكي اكتشاف التصيد
+                </h4>
+
                 <p data-ar="اقرأ الرسالة واختر التصرف الأكثر أمانًا."
                    data-en="Read the message and choose the safest action.">
                   اقرأ الرسالة واختر التصرف الأكثر أمانًا.
@@ -546,11 +713,16 @@
 
               <div class="message-header">
                 <i class="bi bi-envelope-fill"></i>
-                <span data-ar="رسالة تجريبية" data-en="Sample Message">رسالة تجريبية</span>
+                <span data-ar="رسالة تجريبية" data-en="Sample Message">
+                  رسالة تجريبية
+                </span>
               </div>
 
               <h5 id="phishingTitle">مبروك! ربحت جائزة قيمة!</h5>
-              <p id="phishingText">اضغط على الرابط وأدخل بياناتك لاستلام جائزتك فورًا.</p>
+
+              <p id="phishingText">
+                اضغط على الرابط وأدخل بياناتك لاستلام جائزتك فورًا.
+              </p>
 
             </div>
 
@@ -574,9 +746,12 @@
 
             </div>
 
-            <p id="phishingFeedback" class="feedback" aria-live="polite"></p>
+            <p id="phishingFeedback"
+               class="feedback"
+               aria-live="polite"></p>
 
-            <button class="btn btn-primary-custom mt-3" id="nextPhishing">
+            <button class="btn btn-primary-custom mt-3"
+                    id="nextPhishing">
               الموقف التالي <i class="bi bi-arrow-left"></i>
             </button>
 
@@ -592,33 +767,44 @@
     <div class="container">
 
       <div class="section-heading text-center">
-        <span class="section-tag"
-              data-ar="تحدي المعرفة"
-              data-en="Knowledge Challenge">تحدي المعرفة</span>
 
-        <h2>هل أنت مستعد <span>للاختبار؟</span></h2>
+        <span class="section-tag"
+              data-ar="تحدي المعرفة" data-en="Knowledge Challenge">
+          تحدي المعرفة
+        </span>
+
+        <h2 data-ar="هل أنت مستعد &lt;span&gt;للاختبار؟&lt;/span&gt;"
+            data-en="Ready for the &lt;span&gt;quiz?&lt;/span&gt;">
+          هل أنت مستعد <span>للاختبار؟</span>
+        </h2>
 
         <p data-ar="أجب عن الأسئلة واكتشف مستواك في الأمان الرقمي."
            data-en="Answer the questions and discover your digital safety level.">
           أجب عن الأسئلة واكتشف مستواك في الأمان الرقمي.
         </p>
+
       </div>
 
       <div class="quiz-container">
 
         <div id="quizStart" class="quiz-start">
 
-          <div class="quiz-start-icon"><i class="bi bi-mortarboard-fill"></i></div>
+          <div class="quiz-start-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
 
           <h3 data-ar="اختبار الوعي الرقمي"
-              data-en="Digital Awareness Quiz">اختبار الوعي الرقمي</h3>
+              data-en="Digital Awareness Quiz">
+            اختبار الوعي الرقمي
+          </h3>
 
           <p data-ar="5 أسئلة قصيرة لاختبار معلوماتك."
              data-en="5 short questions to test your knowledge.">
             5 أسئلة قصيرة لاختبار معلوماتك.
           </p>
 
-          <button class="btn btn-primary-custom btn-lg" id="startQuiz">
+          <button class="btn btn-primary-custom btn-lg"
+                  id="startQuiz">
             ابدأ الاختبار <i class="bi bi-arrow-left"></i>
           </button>
 
@@ -627,17 +813,31 @@
         <div id="quizArea" class="quiz-area d-none">
 
           <div class="quiz-top">
+
             <span id="quizCounter">السؤال 1 من 5</span>
-            <span><i class="bi bi-star-fill"></i> <span id="quizScore">0</span></span>
+
+            <span>
+              <i class="bi bi-star-fill"></i>
+              <span id="quizScore">0</span>
+            </span>
+
           </div>
 
-          <div class="quiz-progress"><div id="quizProgressBar"></div></div>
+          <div class="quiz-progress">
+            <div id="quizProgressBar"></div>
+          </div>
 
           <h3 id="quizQuestion"></h3>
-          <div id="quizOptions" class="quiz-options"></div>
-          <p id="quizFeedback" class="feedback" aria-live="polite"></p>
 
-          <button id="nextQuestion" class="btn btn-primary-custom mt-3" disabled>
+          <div id="quizOptions" class="quiz-options"></div>
+
+          <p id="quizFeedback"
+             class="feedback"
+             aria-live="polite"></p>
+
+          <button id="nextQuestion"
+                  class="btn btn-primary-custom mt-3"
+                  disabled>
             السؤال التالي <i class="bi bi-arrow-left"></i>
           </button>
 
@@ -645,13 +845,19 @@
 
         <div id="quizResult" class="quiz-result d-none">
 
-          <div class="result-trophy"><i class="bi bi-trophy-fill"></i></div>
+          <div class="result-trophy">
+            <i class="bi bi-trophy-fill"></i>
+          </div>
 
-          <h3 data-ar="انتهى الاختبار!" data-en="Quiz Completed!">انتهى الاختبار!</h3>
+          <h3 data-ar="انتهى الاختبار!" data-en="Quiz Completed!">
+            انتهى الاختبار!
+          </h3>
+
           <p id="resultMessage"></p>
 
           <div class="final-score">
-            <strong id="finalScore">0</strong><span>/ 5</span>
+            <strong id="finalScore">0</strong>
+            <span>/ 5</span>
           </div>
 
           <button class="btn btn-primary-custom" id="restartQuiz">
@@ -671,10 +877,14 @@
       <div class="section-heading text-center">
 
         <span class="section-tag"
-              data-ar="ماذا ستفعل؟"
-              data-en="What Would You Do?">ماذا ستفعل؟</span>
+              data-ar="ماذا ستفعل؟" data-en="What Would You Do?">
+          ماذا ستفعل؟
+        </span>
 
-        <h2>اتخذ القرار <span>الصحيح</span></h2>
+        <h2 data-ar="اتخذ القرار &lt;span&gt;الصحيح&lt;/span&gt;"
+            data-en="Make the &lt;span&gt;right decision&lt;/span&gt;">
+          اتخذ القرار <span>الصحيح</span>
+        </h2>
 
         <p data-ar="تخيل هذا الموقف واختر التصرف الأكثر أمانًا."
            data-en="Imagine this situation and choose the safest action.">
@@ -685,7 +895,9 @@
 
       <div class="scenario-card">
 
-        <div class="scenario-icon"><i class="bi bi-chat-dots-fill"></i></div>
+        <div class="scenario-icon">
+          <i class="bi bi-chat-dots-fill"></i>
+        </div>
 
         <h4 data-ar="وصلك رابط من شخص لا تعرفه ويطلب منك تسجيل الدخول إلى حسابك. ماذا تفعل؟"
             data-en="You received a link from an unknown person asking you to log into your account. What do you do?">
@@ -714,7 +926,9 @@
 
         </div>
 
-        <p id="scenarioFeedback" class="feedback" aria-live="polite"></p>
+        <p id="scenarioFeedback"
+           class="feedback"
+           aria-live="polite"></p>
 
       </div>
     </div>
@@ -727,10 +941,14 @@
       <div class="section-heading text-center">
 
         <span class="section-tag"
-              data-ar="مركز المساعدة"
-              data-en="Help Center">مركز المساعدة</span>
+              data-ar="مركز المساعدة" data-en="Help Center">
+          مركز المساعدة
+        </span>
 
-        <h2>ماذا تفعل في <span>حالة الطوارئ؟</span></h2>
+        <h2 data-ar="ماذا تفعل في &lt;span&gt;حالة الطوارئ؟&lt;/span&gt;"
+            data-en="What to do in a &lt;span&gt;digital emergency?&lt;/span&gt;">
+          ماذا تفعل في <span>حالة الطوارئ؟</span>
+        </h2>
 
         <p data-ar="خطوات أساسية للتعامل مع بعض المشكلات الرقمية."
            data-en="Basic steps for handling common digital problems.">
@@ -747,7 +965,9 @@
             <i class="bi bi-person-exclamation"></i>
 
             <h4 data-ar="تم اختراق حسابك"
-                data-en="Your account was compromised">تم اختراق حسابك</h4>
+                data-en="Your account was compromised">
+              تم اختراق حسابك
+            </h4>
 
             <ul>
               <li data-ar="غيّر كلمة المرور من الموقع الرسمي."
@@ -780,7 +1000,9 @@
             <i class="bi bi-link-45deg"></i>
 
             <h4 data-ar="ضغطت على رابط مشبوه"
-                data-en="You clicked a suspicious link">ضغطت على رابط مشبوه</h4>
+                data-en="You clicked a suspicious link">
+              ضغطت على رابط مشبوه
+            </h4>
 
             <ul>
               <li data-ar="لا تدخل أي بيانات إضافية."
@@ -818,10 +1040,14 @@
       <div class="section-heading text-center">
 
         <span class="section-tag"
-              data-ar="رحلتك"
-              data-en="Your Journey">رحلتك</span>
+              data-ar="رحلتك" data-en="Your Journey">
+          رحلتك
+        </span>
 
-        <h2>إنجازاتك في <span>AMANAK</span></h2>
+        <h2 data-ar="إنجازاتك في &lt;span&gt;AMANAK&lt;/span&gt;"
+            data-en="Your &lt;span&gt;AMANAK&lt;/span&gt; Achievements">
+          إنجازاتك في <span>AMANAK</span>
+        </h2>
 
         <p data-ar="تابع تقدمك واجمع النقاط من خلال التعلم والتطبيق."
            data-en="Track your progress and earn points by learning and practicing.">
@@ -844,7 +1070,9 @@
           <div class="stat-card">
             <i class="bi bi-check2-circle"></i>
             <strong id="completedQuizzes">0</strong>
-            <span data-ar="اختبارات مكتملة" data-en="Completed Quizzes">اختبارات مكتملة</span>
+            <span data-ar="اختبارات مكتملة" data-en="Completed Quizzes">
+              اختبارات مكتملة
+            </span>
           </div>
         </div>
 
@@ -852,7 +1080,9 @@
           <div class="stat-card">
             <i class="bi bi-award-fill"></i>
             <strong id="badgeCount">0</strong>
-            <span data-ar="الإنجازات" data-en="Achievements">الإنجازات</span>
+            <span data-ar="الإنجازات" data-en="Achievements">
+              الإنجازات
+            </span>
           </div>
         </div>
 
@@ -862,17 +1092,23 @@
 
         <div class="badge-item locked">
           <i class="bi bi-shield-check"></i>
-          <span data-ar="بداية آمنة" data-en="Safe Start">بداية آمنة</span>
+          <span data-ar="بداية آمنة" data-en="Safe Start">
+            بداية آمنة
+          </span>
         </div>
 
         <div class="badge-item locked">
           <i class="bi bi-lightning-charge"></i>
-          <span data-ar="خبير الوعي" data-en="Awareness Expert">خبير الوعي</span>
+          <span data-ar="خبير الوعي" data-en="Awareness Expert">
+            خبير الوعي
+          </span>
         </div>
 
         <div class="badge-item locked">
           <i class="bi bi-trophy"></i>
-          <span data-ar="بطل الأمان" data-en="Safety Champion">بطل الأمان</span>
+          <span data-ar="بطل الأمان" data-en="Safety Champion">
+            بطل الأمان
+          </span>
         </div>
 
       </div>
@@ -882,7 +1118,9 @@
         <i class="bi bi-patch-check-fill"></i>
 
         <h3 data-ar="شهادة الوعي الرقمي"
-            data-en="Digital Awareness Certificate">شهادة الوعي الرقمي</h3>
+            data-en="Digital Awareness Certificate">
+          شهادة الوعي الرقمي
+        </h3>
 
         <p data-ar="أدخل اسمك للحصول على شهادة إتمام تعليمية."
            data-en="Enter your name to create a learning completion certificate.">
@@ -890,12 +1128,17 @@
         </p>
 
         <div class="certificate-form">
-          <input type="text" id="studentName"
-                 class="form-control" placeholder="اكتب اسمك هنا">
 
-          <button class="btn btn-primary-custom" id="certificateBtn">
+          <input type="text"
+                 id="studentName"
+                 class="form-control"
+                 placeholder="اكتب اسمك هنا">
+
+          <button class="btn btn-primary-custom"
+                  id="certificateBtn">
             إنشاء الشهادة
           </button>
+
         </div>
 
         <p id="certificateMessage" class="feedback"></p>
@@ -911,16 +1154,21 @@
       <i class="bi bi-shield-lock-fill"></i>
 
       <h2 data-ar="خليك واعي.. خليك في أمان"
-          data-en="Stay aware. Stay safe.">خليك واعي.. خليك في أمان</h2>
+          data-en="Stay aware. Stay safe.">
+        خليك واعي.. خليك في أمان
+      </h2>
 
       <p data-ar="ابدأ رحلتك نحو استخدام أكثر أمانًا للتكنولوجيا."
          data-en="Start your journey toward safer technology use.">
         ابدأ رحلتك نحو استخدام أكثر أمانًا للتكنولوجيا.
       </p>
 
-      <a href="#quiz" class="btn btn-light btn-lg"
+      <a href="#quiz"
+         class="btn btn-light btn-lg"
          data-ar="ابدأ رحلتك الآن"
-         data-en="Start Your Journey">ابدأ رحلتك الآن</a>
+         data-en="Start Your Journey">
+        ابدأ رحلتك الآن
+      </a>
 
     </div>
   </section>
@@ -932,7 +1180,9 @@
       <div class="footer-content">
 
         <a class="logo" href="#home">
-          <span class="logo-icon"><i class="bi bi-shield-lock-fill"></i></span>
+          <span class="logo-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+          </span>
           AMANAK
         </a>
 
@@ -945,19 +1195,26 @@
 
       <div class="footer-bottom">
 
-        <span class="copyright">© 2026 AMANAK. جميع الحقوق محفوظة.</span>
+        <span class="copyright">
+          © 2026 AMANAK. جميع الحقوق محفوظة.
+        </span>
 
         <a href="#home">
           <i class="bi bi-arrow-up-circle"></i>
-          <span data-ar="العودة للأعلى"
-                data-en="Back to top">العودة للأعلى</span>
+          <span data-ar="العودة للأعلى" data-en="Back to top">
+            العودة للأعلى
+          </span>
         </a>
 
       </div>
+
     </div>
   </footer>
 
-  <div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+  <div id="toast"
+       class="toast-message"
+       role="status"
+       aria-live="polite"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
