@@ -1013,3 +1013,53 @@ p {
     font-size: 12px !important;
   }
 }
+/* تثبيت زر اللغة بجانب القائمة */
+@media (max-width: 991px) {
+
+  .main-navbar .container {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  .main-navbar .navbar-brand {
+    order: 1 !important;
+    margin: 0 !important;
+  }
+
+  .main-navbar .navbar-toggler {
+    order: 3 !important;
+    width: 48px !important;
+    height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .main-navbar .navbar-collapse {
+    order: 4 !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+  }
+
+  .main-navbar .language-btn {
+    position: absolute !important;
+    top: 50% !important;
+    left: 82px !important;
+    transform: translateY(-50%) !important;
+    z-index: 1100 !important;
+    width: 48px !important;
+    height: 44px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .main-navbar {
+    position: fixed !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+}
