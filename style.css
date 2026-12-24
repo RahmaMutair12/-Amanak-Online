@@ -1063,3 +1063,21 @@ p {
     width: 100% !important;
   }
 }
+.mobile-controls {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: center !important;
+  gap: 12px !important;
+  direction: ltr !important;
+  flex-shrink: 0;
+}
+
+.mobile-controls button {
+  position: static !important;
+  margin: 0 !important;
+  width: 52px !important;
+  height: 48px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
