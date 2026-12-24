@@ -1081,3 +1081,42 @@ p {
   align-items: center !important;
   justify-content: center !important;
 }
+.main-navbar .container {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+}
+
+.mobile-controls {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mobile-controls button {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 56px !important;
+  height: 56px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 15px !important;
+  font-size: 20px !important;
+}
+
+#langBtn {
+  background: #f3e8ff !important;
+  color: #6d28d9 !important;
+  border: 1px solid #c4b5fd !important;
+}
+
+.navbar-toggler i {
+  line-height: 1 !important;
+  font-size: 30px !important;
+}
