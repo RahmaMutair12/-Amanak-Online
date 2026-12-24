@@ -1300,3 +1300,481 @@ select {
 }
 
 /* ================= END ================= */
+/* =====================================
+   AMANAK - ROYAL PURPLE THEME
+===================================== */
+
+:root {
+  --bg: #F5EFFF;
+  --bg2: #E9DFFF;
+
+  --surface: #FFFFFF;
+  --surface-soft: #F9F5FF;
+
+  --navy: #210B50;
+  --navy-light: #38146B;
+
+  --purple: #7000D9;
+  --purple-light: #A23CFF;
+  --purple-dark: #450096;
+
+  --blue: #075BFF;
+  --blue-light: #39A8FF;
+
+  --cyan: #00D4DC;
+  --pink: #E35AFF;
+
+  --text: #260E50;
+  --muted: #70628B;
+
+  --border: #DDCDF7;
+
+  --gradient: linear-gradient(
+    110deg,
+    #5800B8,
+    #8C20F5,
+    #075BFF
+  );
+
+  --gradient-dark: linear-gradient(
+    120deg,
+    #19083E,
+    #390080,
+    #7000D9
+  );
+
+  --shadow: 0 8px 28px rgba(100,0,200,.12);
+
+  --shadow-hover: 0 16px 38px rgba(100,0,200,.24);
+}
+
+/* ===== BACKGROUND ===== */
+
+body {
+  background: #F5EFFF;
+  color: #260E50;
+}
+
+/* ===== NAVBAR ===== */
+
+.main-navbar {
+  background: rgba(255,255,255,.96) !important;
+  border-bottom: 1px solid #DDCDF7;
+  box-shadow: 0 5px 22px rgba(90,0,180,.10);
+}
+
+.main-navbar .logo,
+.main-navbar .navbar-brand {
+  color: #210B50 !important;
+}
+
+.logo-icon {
+  background: linear-gradient(
+    135deg,
+    #7000D9,
+    #075BFF
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 6px 20px rgba(112,0,217,.35);
+}
+
+.logo-dot {
+  color: #8C20F5 !important;
+}
+
+.main-navbar .nav-link {
+  color: #32105E !important;
+}
+
+.main-navbar .nav-link:hover,
+.main-navbar .nav-link.active {
+  color: #7000D9 !important;
+}
+
+.language-btn {
+  color: #7000D9 !important;
+  background: #F5EFFF;
+  border-color: #DDCDF7;
+}
+
+/* ===== HERO BACKGROUND ===== */
+
+.hero-section {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(140,32,245,.40),
+      transparent 42%
+    ),
+
+    radial-gradient(
+      ellipse at 65% 80%,
+      rgba(7,91,255,.25),
+      transparent 40%
+    ),
+
+    radial-gradient(
+      ellipse at 0% 90%,
+      rgba(190,80,255,.30),
+      transparent 35%
+    ),
+
+    linear-gradient(
+      135deg,
+      #FAF5FF 0%,
+      #E9DFFF 45%,
+      #DCC8FF 100%
+    ) !important;
+}
+
+/* ===== HERO TITLE ===== */
+
+.hero-content h1 {
+  color: #210B50 !important;
+}
+
+.hero-content h1 span {
+  background: linear-gradient(
+    90deg,
+    #7000D9,
+    #A23CFF,
+    #075BFF
+  ) !important;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent !important;
+}
+
+.hero-content > p {
+  color: #594478 !important;
+}
+
+.hero-badge {
+  color: #5900B8 !important;
+  background: #E6D5FF !important;
+  border-color: #C6A5FF !important;
+}
+
+/* ===== BUTTONS ===== */
+
+.btn-primary-custom {
+  background: linear-gradient(
+    110deg,
+    #7000D9,
+    #A23CFF,
+    #00C9D8
+  ) !important;
+
+  color: white !important;
+
+  box-shadow: 0 8px 24px rgba(112,0,217,.30);
+}
+
+.btn-primary-custom:hover {
+  background: linear-gradient(
+    110deg,
+    #5000A8,
+    #7000D9,
+    #075BFF
+  ) !important;
+}
+
+.btn-outline-custom {
+  color: #7000D9 !important;
+  background: white !important;
+  border-color: #B58AF4 !important;
+}
+
+.btn-outline-custom:hover {
+  background: #E9DFFF !important;
+}
+
+/* ===== HERO VISUAL ===== */
+
+.hero-shield {
+  color: #8C20F5 !important;
+
+  filter: drop-shadow(
+    0 0 30px rgba(140,32,245,.55)
+  ) !important;
+}
+
+.orbit {
+  border-color: rgba(140,32,245,.45) !important;
+}
+
+.floating-card {
+  background: rgba(255,255,255,.96) !important;
+  border-color: #DDCDF7 !important;
+  color: #210B50 !important;
+}
+
+.floating-card i {
+  color: #8C20F5 !important;
+}
+
+.hero-stats strong {
+  color: #7000D9 !important;
+}
+
+.hero-stats span {
+  color: #70628B !important;
+}
+
+/* ===== SECTIONS ===== */
+
+.section-dark {
+  background: #E9DFFF !important;
+}
+
+.section-tag {
+  background: #E6D5FF !important;
+  color: #7000D9 !important;
+  border-color: #C9AEFF !important;
+}
+
+.section-heading h2 {
+  color: #210B50 !important;
+}
+
+.section-heading h2 span {
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent !important;
+}
+
+/* ===== ALL CARDS ===== */
+
+.info-card,
+.service-card,
+.tool-card,
+.emergency-card,
+.quiz-container,
+.scenario-card,
+.stat-card,
+.badge-item {
+  background: #FFFFFF !important;
+  border-color: #DDCDF7 !important;
+  box-shadow: var(--shadow);
+}
+
+.info-card:hover,
+.service-card:hover,
+.tool-card:hover,
+.emergency-card:hover,
+.stat-card:hover {
+  border-color: #A23CFF !important;
+  box-shadow: var(--shadow-hover);
+}
+
+/* ===== ICONS ===== */
+
+.info-icon,
+.service-icon,
+.tool-icon {
+  background: #EBDDFF !important;
+  color: #7000D9 !important;
+}
+
+.service-icon.blue {
+  background: #DDEAFF !important;
+  color: #075BFF !important;
+}
+
+.service-icon.cyan {
+  background: #D9FAFF !important;
+  color: #0098BC !important;
+}
+
+.service-icon.orange {
+  background: #FFF0D8 !important;
+  color: #D88B37 !important;
+}
+
+/* ===== TEXT ===== */
+
+.info-card h4,
+.service-card h4,
+.emergency-card h4,
+.tool-title h4,
+.scenario-card h4,
+#quizQuestion {
+  color: #210B50 !important;
+}
+
+.info-card p,
+.service-card p,
+.section-heading p,
+.emergency-card li {
+  color: #70628B !important;
+}
+
+.service-card a,
+.result-text,
+.feedback,
+.final-score,
+#checkPercent {
+  color: #7000D9 !important;
+}
+
+/* ===== INPUTS ===== */
+
+.form-control,
+.form-select {
+  background: #F8F3FF !important;
+  color: #210B50 !important;
+  border-color: #DDCDF7 !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #A23CFF !important;
+
+  box-shadow: 0 0 0 3px
+  rgba(162,60,255,.18) !important;
+}
+
+/* ===== PROGRESS BARS ===== */
+
+#strengthBar,
+#checkBar,
+#quizProgressBar {
+  background: linear-gradient(
+    90deg,
+    #7000D9,
+    #A23CFF,
+    #075BFF
+  ) !important;
+}
+
+.strength-track,
+.quiz-progress {
+  background: #E6D5FF !important;
+}
+
+/* ===== QUIZ ===== */
+
+.choice-btn {
+  background: #F4EDFF !important;
+  border-color: #DDCDF7 !important;
+  color: #210B50 !important;
+}
+
+.choice-btn:hover:not(:disabled) {
+  background: #E6D5FF !important;
+  border-color: #A23CFF !important;
+}
+
+.choice-btn.correct {
+  background: #E0F6E9 !important;
+  border-color: #3BB77B !important;
+}
+
+.choice-btn.wrong {
+  background: #FCE8EC !important;
+  border-color: #E56D84 !important;
+}
+
+/* ===== PHISHING ===== */
+
+.phishing-message {
+  background: #F8F3FF !important;
+  border-color: #DDCDF7 !important;
+}
+
+.message-header,
+.scenario-icon,
+.stat-card i,
+.quiz-start-icon {
+  color: #8C20F5 !important;
+}
+
+/* ===== CERTIFICATE ===== */
+
+.certificate-box {
+  background: linear-gradient(
+    135deg,
+    #EBDDFF,
+    #DDEAFF
+  ) !important;
+
+  border-color: #C6A5FF !important;
+}
+
+/* ===== BOTTOM BANNER ===== */
+
+.cta-section {
+  background:
+    radial-gradient(
+      circle at 15% 30%,
+      rgba(255,255,255,.18),
+      transparent 30%
+    ),
+
+    linear-gradient(
+      120deg,
+      #21004F,
+      #5800B8,
+      #8C20F5,
+      #075BFF
+    ) !important;
+
+  color: white !important;
+}
+
+.cta-section .btn-light {
+  color: #7000D9 !important;
+}
+
+/* ===== FOOTER ===== */
+
+.footer {
+  background: linear-gradient(
+    135deg,
+    #19083E,
+    #350076
+  ) !important;
+}
+
+.footer-content a:hover {
+  color: #C692FF !important;
+}
+
+.footer-bottom a {
+  color: #C692FF !important;
+}
+
+/* ===== SCROLLBAR ===== */
+
+::-webkit-scrollbar-track {
+  background: #F5EFFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A23CFF;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7000D9;
+}
+
+/* ===== MODALS ===== */
+
+.modal-content,
+.dropdown-menu,
+.toast-message {
+  background: white !important;
+  border-color: #DDCDF7 !important;
+  color: #210B50 !important;
+}
+
+.dropdown-item:hover {
+  background: #EBDDFF !important;
+  color: #7000D9 !important;
+}
