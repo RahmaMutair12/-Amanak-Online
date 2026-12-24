@@ -909,3 +909,107 @@ p {
     flex-direction: column;
   }
 }
+/* إصلاح شريط التنقل */
+
+.main-navbar .container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.main-navbar .logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  direction: ltr !important;
+  font-size: 28px !important;
+  font-weight: 900 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.logo-dot {
+  display: none !important;
+}
+
+.main-navbar .logo-icon {
+  width: 48px !important;
+  height: 54px !important;
+  font-size: 30px !important;
+  border-radius: 15px !important;
+  flex-shrink: 0 !important;
+}
+
+.mobile-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.mobile-actions .navbar-toggler {
+  position: static !important;
+  margin: 0 !important;
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-actions #langBtn {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  min-width: 38px !important;
+  height: 40px !important;
+  padding: 4px 8px !important;
+}
+
+.home-link {
+  color: #6200bd;
+  font-weight: 800;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+  .main-navbar .container {
+    flex-wrap: nowrap !important;
+  }
+
+  .main-navbar .navbar-collapse {
+    position: absolute !important;
+    top: 100% !important;
+    left: 12px !important;
+    right: 12px !important;
+    background: white;
+    border-radius: 18px;
+    z-index: 1050;
+  }
+
+  .main-navbar .navbar-collapse.show {
+    padding: 15px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-navbar .logo {
+    font-size: 21px !important;
+    gap: 5px !important;
+  }
+
+  .main-navbar .logo-icon {
+    width: 35px !important;
+    height: 42px !important;
+    font-size: 23px !important;
+  }
+
+  .mobile-actions {
+    gap: 5px !important;
+  }
+
+  .home-link {
+    font-size: 12px !important;
+  }
+}
