@@ -1142,3 +1142,46 @@ button {
 }
 
 /* ========== END ========== */
+/* FIX GRADIENT TEXT */
+
+.hero-content h1 span,
+.section-heading h2 span {
+  display: inline !important;
+  background: none !important;
+  color: #7824E8 !important;
+  -webkit-text-fill-color: #7824E8 !important;
+}
+
+/* PURPLE & ELECTRIC BLUE */
+
+.hero-content h1 span {
+  background: linear-gradient(
+    90deg,
+    #7024E8,
+    #A832F5,
+    #2463FF
+  ) !important;
+
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* MOBILE FIX */
+
+@media (max-width: 576px) {
+
+  .hero-content h1 {
+    font-size: 34px !important;
+    line-height: 1.6 !important;
+    text-align: center;
+  }
+
+  .hero-content h1 span {
+    display: inline !important;
+    white-space: normal !important;
+  }
+
+}
