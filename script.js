@@ -763,3 +763,43 @@ document.querySelectorAll(".badge-item").forEach((badge, index) => {
 changeLanguage("ar");
 updateChecklist();
 renderPhishing();
+document.addEventListener("DOMContentLoaded", function () {
+
+  const menuButton = document.getElementById("menuBtn");
+  const menu = document.getElementById("mainNav");
+
+  if (menuButton && menu) {
+
+    menuButton.addEventListener("click", function () {
+
+      const isOpen = menu.classList.toggle("show");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      menuButton.innerHTML = isOpen
+        ? '<i class="bi bi-x-lg"></i>'
+        : '<i class="bi bi-list"></i>';
+
+    });
+
+    menu.querySelectorAll("a").forEach(function (link) {
+
+      link.addEventListener("click", function () {
+
+        menu.classList.remove("show");
+
+        menuButton.setAttribute("aria-expanded", "false");
+
+        menuButton.innerHTML =
+          '<i class="bi bi-list"></i>';
+
+      });
+
+    });
+
+  }
+
+});
