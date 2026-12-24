@@ -1185,3 +1185,10 @@ button {
   }
 
 }
+.hero-content h1 span {
+  background: none !important;
+  color: #7c3aed !important;
+  -webkit-text-fill-color: #7c3aed !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+}
