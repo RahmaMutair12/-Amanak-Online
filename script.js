@@ -1,4 +1,3 @@
-
 /* =====================================
    AMANAK - MAIN JAVASCRIPT
 ===================================== */
@@ -20,6 +19,8 @@ let earnedBadges = new Set();
 
 function showToast(message) {
   const toast = document.getElementById("toast");
+  if (!toast) return;
+
   toast.textContent = message;
   toast.classList.add("show");
 
@@ -38,19 +39,28 @@ function changeLanguage(language) {
   document.body.dir = language === "ar" ? "rtl" : "ltr";
 
   document.querySelectorAll("[data-ar][data-en]").forEach(element => {
-    element.innerHTML = element.getAttribute(
+    element.textContent = element.getAttribute(
       language === "ar" ? "data-ar" : "data-en"
     );
   });
 
-  langBtn.textContent = language === "ar" ? "EN" : "AR";
+  if (langBtn) {
+    langBtn.textContent = language === "ar" ? "EN" : "AR";
+  }
 
-  passwordInput.placeholder = language === "ar"
-    ? "••••••••"
-    : "Enter a sample password";
+  if (passwordInput) {
+    passwordInput.placeholder = language === "ar"
+      ? "••••••••"
+      : "Enter a sample password";
+  }
 
-  document.getElementById("studentName").placeholder =
-    language === "ar" ? "اكتب اسمك هنا" : "Enter your name";
+  const studentName = document.getElementById("studentName");
+
+  if (studentName) {
+    studentName.placeholder = language === "ar"
+      ? "اكتب اسمك هنا"
+      : "Enter your name";
+  }
 
   updatePasswordMessage();
   updateQuizLanguage();
@@ -58,13 +68,53 @@ function changeLanguage(language) {
   updateScenarioLanguage();
 }
 
-langBtn.addEventListener("click", () => {
-  changeLanguage(currentLanguage === "ar" ? "en" : "ar");
-});
+if (langBtn) {
+  langBtn.addEventListener("click", () => {
+    changeLanguage(currentLanguage === "ar" ? "en" : "ar");
+  });
+}
+
+/* ---------- NAVIGATION ---------- */
+
+const menuButton = document.getElementById("menuBtn");
+const menu = document.getElementById("mainNav");
+
+function closeMenu() {
+  if (!menuButton || !menu) return;
+
+  menu.classList.remove("show");
+  menuButton.setAttribute("aria-expanded", "false");
+  menuButton.innerHTML = '<i class="bi bi-list"></i>';
+}
+
+if (menuButton && menu) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = menu.classList.toggle("show");
+
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+    menuButton.innerHTML = isOpen
+      ? '<i class="bi bi-x-lg"></i>'
+      : '<i class="bi bi-list"></i>';
+  });
+
+  menu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 850) {
+      closeMenu();
+    }
+  });
+}
 
 /* ---------- SCROLL PROGRESS ---------- */
 
 window.addEventListener("scroll", () => {
+  const progressElement = document.getElementById("scrollProgress");
+  if (!progressElement) return;
+
   const scrollable =
     document.documentElement.scrollHeight - window.innerHeight;
 
@@ -72,8 +122,7 @@ window.addEventListener("scroll", () => {
     ? (window.scrollY / scrollable) * 100
     : 0;
 
-  document.getElementById("scrollProgress").style.width =
-    progress + "%";
+  progressElement.style.width = progress + "%";
 });
 
 /* ---------- PASSWORD CHECKER ---------- */
@@ -94,13 +143,17 @@ function checkPasswordStrength(password) {
 }
 
 function updatePasswordMessage() {
+  if (!passwordInput || !strengthBar || !passwordResult) return;
+
   const password = passwordInput.value;
 
   if (!password) {
     strengthBar.style.width = "0%";
+
     passwordResult.textContent = currentLanguage === "ar"
       ? "أدخل كلمة مرور لتقييمها"
       : "Enter a password to evaluate it";
+
     passwordResult.style.color = "var(--muted)";
     return;
   }
@@ -117,16 +170,19 @@ function updatePasswordMessage() {
     message = currentLanguage === "ar"
       ? "ضعيفة - حاول إضافة أحرف وأرقام ورموز"
       : "Weak - Add letters, numbers and symbols";
+
     color = "#ff667e";
   } else if (passwordStrength <= 4) {
     message = currentLanguage === "ar"
       ? "متوسطة - يمكن تحسينها أكثر"
       : "Medium - It can be improved";
+
     color = "#ffc66d";
   } else {
     message = currentLanguage === "ar"
       ? "قوية نسبيًا - أحسنت!"
       : "Relatively strong - Great job!";
+
     color = "#39ce91";
   }
 
@@ -135,17 +191,21 @@ function updatePasswordMessage() {
   strengthBar.style.background = color;
 }
 
-passwordInput.addEventListener("input", updatePasswordMessage);
+if (passwordInput) {
+  passwordInput.addEventListener("input", updatePasswordMessage);
+}
 
-togglePassword.addEventListener("click", () => {
-  const showing = passwordInput.type === "text";
+if (togglePassword && passwordInput) {
+  togglePassword.addEventListener("click", () => {
+    const showing = passwordInput.type === "text";
 
-  passwordInput.type = showing ? "password" : "text";
+    passwordInput.type = showing ? "password" : "text";
 
-  togglePassword.innerHTML = showing
-    ? '<i class="bi bi-eye"></i>'
-    : '<i class="bi bi-eye-slash"></i>';
-});
+    togglePassword.innerHTML = showing
+      ? '<i class="bi bi-eye"></i>'
+      : '<i class="bi bi-eye-slash"></i>';
+  });
+}
 
 /* ---------- SAFETY CHECKLIST ---------- */
 
@@ -156,15 +216,20 @@ function updateChecklist() {
     ".safety-check:checked"
   ).length;
 
-  const percentage = Math.round(
-    (checked / safetyChecks.length) * 100
-  );
+  const percentage = safetyChecks.length
+    ? Math.round((checked / safetyChecks.length) * 100)
+    : 0;
 
-  document.getElementById("checkPercent").textContent =
-    percentage + "%";
+  const checkPercent = document.getElementById("checkPercent");
+  const checkBar = document.getElementById("checkBar");
 
-  document.getElementById("checkBar").style.width =
-    percentage + "%";
+  if (checkPercent) {
+    checkPercent.textContent = percentage + "%";
+  }
+
+  if (checkBar) {
+    checkBar.style.width = percentage + "%";
+  }
 }
 
 safetyChecks.forEach(check => {
@@ -176,8 +241,11 @@ safetyChecks.forEach(check => {
 function addPoints(points) {
   totalPoints += points;
 
-  document.getElementById("totalPoints").textContent =
-    totalPoints;
+  const totalPointsElement = document.getElementById("totalPoints");
+
+  if (totalPointsElement) {
+    totalPointsElement.textContent = totalPoints;
+  }
 
   updateBadges();
 }
@@ -187,19 +255,16 @@ function unlockBadge(name) {
 
   earnedBadges.add(name);
 
-  document.getElementById("badgeCount").textContent =
-    earnedBadges.size;
+  const badgeCount = document.getElementById("badgeCount");
+
+  if (badgeCount) {
+    badgeCount.textContent = earnedBadges.size;
+  }
 
   const badgeNames = {
     safe: currentLanguage === "ar" ? "بداية آمنة" : "Safe Start",
     expert: currentLanguage === "ar" ? "خبير الوعي" : "Awareness Expert",
     champion: currentLanguage === "ar" ? "بطل الأمان" : "Safety Champion"
-  };
-
-  const badgeIcons = {
-    safe: "bi-shield-check",
-    expert: "bi-lightning-charge",
-    champion: "bi-trophy"
   };
 
   const badgeElement = document.querySelector(
@@ -328,23 +393,22 @@ function updatePhishingLanguage() {
 function renderPhishing() {
   const scenario = phishingScenarios[phishingIndex];
 
-  document.getElementById("phishingTitle").textContent =
-    scenario.title[currentLanguage];
+  const title = document.getElementById("phishingTitle");
+  const text = document.getElementById("phishingText");
+  const optionsContainer = document.getElementById("phishingOptions");
+  const feedback = document.getElementById("phishingFeedback");
 
-  document.getElementById("phishingText").textContent =
-    scenario.text[currentLanguage];
+  if (!title || !text || !optionsContainer || !feedback) return;
 
-  const optionsContainer =
-    document.getElementById("phishingOptions");
+  title.textContent = scenario.title[currentLanguage];
+  text.textContent = scenario.text[currentLanguage];
 
   optionsContainer.innerHTML = "";
 
   scenario.options.forEach(option => {
-    const col = document.createElement("div");
-    col.className = "col-md-6";
-
     const button = document.createElement("button");
-    button.className = "choice-btn w-100";
+
+    button.className = "choice-btn";
     button.textContent = option[currentLanguage];
     button.disabled = phishingAnswered;
 
@@ -352,6 +416,7 @@ function renderPhishing() {
       if (phishingAnswered) return;
 
       phishingAnswered = true;
+
       button.classList.add(
         option.correct ? "correct" : "wrong"
       );
@@ -360,26 +425,28 @@ function renderPhishing() {
         btn.disabled = true;
       });
 
-      document.getElementById("phishingFeedback").textContent =
-        option.feedback[currentLanguage];
+      feedback.textContent = option.feedback[currentLanguage];
 
-      if (option.correct) addPoints(5);
+      if (option.correct) {
+        addPoints(5);
+      }
     });
 
-    col.appendChild(button);
-    optionsContainer.appendChild(col);
+    optionsContainer.appendChild(button);
   });
 
-  document.getElementById("phishingFeedback").textContent = "";
+  feedback.textContent = "";
 }
 
-document.getElementById("nextPhishing").addEventListener("click", () => {
-  phishingIndex = (phishingIndex + 1) % phishingScenarios.length;
-  phishingAnswered = false;
-  renderPhishing();
-});
+const nextPhishing = document.getElementById("nextPhishing");
 
-renderPhishing();
+if (nextPhishing) {
+  nextPhishing.addEventListener("click", () => {
+    phishingIndex = (phishingIndex + 1) % phishingScenarios.length;
+    phishingAnswered = false;
+    renderPhishing();
+  });
+}
 
 /* ---------- QUIZ ---------- */
 
@@ -465,7 +532,11 @@ const quizArea = document.getElementById("quizArea");
 const quizResult = document.getElementById("quizResult");
 
 function updateQuizLanguage() {
-  if (!quizArea.classList.contains("d-none") && !answerSelected) {
+  if (
+    quizArea &&
+    !quizArea.classList.contains("d-none") &&
+    !answerSelected
+  ) {
     renderQuestion();
   }
 }
@@ -500,10 +571,9 @@ function renderQuestion() {
 
   document.getElementById("quizFeedback").textContent = "";
 
-  const optionsContainer =
-    document.getElementById("quizOptions");
-
+  const optionsContainer = document.getElementById("quizOptions");
   optionsContainer.innerHTML = "";
+
   answerSelected = false;
 
   question.options.forEach((option, index) => {
@@ -519,9 +589,11 @@ function renderQuestion() {
     optionsContainer.appendChild(button);
   });
 
-  document.getElementById("nextQuestion").disabled = true;
+  const nextButton = document.getElementById("nextQuestion");
 
-  document.getElementById("nextQuestion").textContent =
+  nextButton.disabled = true;
+
+  nextButton.textContent =
     questionIndex === questions.length - 1
       ? (currentLanguage === "ar" ? "عرض النتيجة" : "Show Result")
       : (currentLanguage === "ar" ? "السؤال التالي ←" : "Next Question →");
@@ -546,7 +618,9 @@ function selectAnswer(selectedIndex, selectedButton) {
 
   if (isCorrect) {
     quizScore++;
+
     document.getElementById("quizScore").textContent = quizScore;
+
     document.getElementById("quizFeedback").textContent =
       currentLanguage === "ar"
         ? "إجابة صحيحة! أحسنت. " + question.explanation.ar
@@ -555,6 +629,7 @@ function selectAnswer(selectedIndex, selectedButton) {
     addPoints(10);
   } else {
     selectedButton.classList.add("wrong");
+
     document.getElementById("quizFeedback").textContent =
       currentLanguage === "ar"
         ? "إجابة غير صحيحة. " + question.explanation.ar
@@ -614,7 +689,12 @@ const scenarioButtons = document.querySelectorAll(
 );
 
 function updateScenarioLanguage() {
-  document.getElementById("scenarioFeedback").textContent = "";
+  const feedback = document.getElementById("scenarioFeedback");
+
+  if (feedback) {
+    feedback.textContent = "";
+  }
+
   scenarioButtons.forEach(button => {
     button.disabled = false;
     button.classList.remove("correct", "wrong");
@@ -623,7 +703,9 @@ function updateScenarioLanguage() {
 
 scenarioButtons.forEach(button => {
   button.addEventListener("click", () => {
-    scenarioButtons.forEach(item => item.disabled = true);
+    scenarioButtons.forEach(item => {
+      item.disabled = true;
+    });
 
     const correct = button.dataset.correct === "true";
 
@@ -632,17 +714,29 @@ scenarioButtons.forEach(button => {
     document.getElementById("scenarioFeedback").textContent =
       currentLanguage === "ar"
         ? button.dataset.feedback
-        : button.dataset.feedbackEn || (
-          correct
-            ? "Correct! Avoid suspicious links and verify the official website."
-            : "Do not share personal information or use unknown links."
-        );
+        : button.dataset.feedbackEn;
 
-    if (correct) addPoints(5);
+    if (correct) {
+      addPoints(5);
+    }
   });
 });
 
 /* ---------- CERTIFICATE ---------- */
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[character];
+  });
+}
 
 document.getElementById("certificateBtn").addEventListener("click", () => {
   const name = document.getElementById("studentName").value.trim();
@@ -674,6 +768,7 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
     message.textContent = currentLanguage === "ar"
       ? "اسمح بفتح النوافذ المنبثقة لإنشاء الشهادة."
       : "Allow pop-ups to create the certificate.";
+
     return;
   }
 
@@ -693,21 +788,46 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
           min-height: 100vh;
           margin: 0;
         }
+
         .certificate {
           width: 80%;
           max-width: 850px;
           background: white;
           padding: 55px 35px;
           text-align: center;
-          border: 10px double #6554c0;
+          border: 10px double #00a9d8;
           color: #17213c;
         }
-        h1 { color: #6554c0; font-size: 34px; }
-        h2 { font-size: 30px; margin: 30px 0; }
-        p { font-size: 18px; line-height: 2; }
-        .brand { font-size: 24px; font-weight: 900; color: #6554c0; }
-        .date { margin-top: 45px; font-size: 14px; }
-        @media print { body { background: white; } }
+
+        h1 {
+          color: #007ca8;
+          font-size: 34px;
+        }
+
+        h2 {
+          font-size: 30px;
+          margin: 30px 0;
+        }
+
+        p {
+          font-size: 18px;
+          line-height: 2;
+        }
+
+        .brand {
+          font-size: 24px;
+          font-weight: 900;
+          color: #007ca8;
+        }
+
+        .date {
+          margin-top: 45px;
+          font-size: 14px;
+        }
+
+        @media print {
+          body { background: white; }
+        }
       </style>
     </head>
     <body>
@@ -719,6 +839,7 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
         <p>${certificateDescription}</p>
         <div class="date">${new Date().toLocaleDateString()}</div>
       </div>
+
       <script>
         window.onload = function() {
           window.print();
@@ -737,22 +858,6 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
   addPoints(5);
 });
 
-/* ---------- SECURITY HELPER ---------- */
-
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, character => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return entities[character];
-  });
-}
-
 /* ---------- INITIALIZE ---------- */
 
 document.querySelectorAll(".badge-item").forEach((badge, index) => {
@@ -763,43 +868,3 @@ document.querySelectorAll(".badge-item").forEach((badge, index) => {
 changeLanguage("ar");
 updateChecklist();
 renderPhishing();
-document.addEventListener("DOMContentLoaded", function () {
-
-  const menuButton = document.getElementById("menuBtn");
-  const menu = document.getElementById("mainNav");
-
-  if (menuButton && menu) {
-
-    menuButton.addEventListener("click", function () {
-
-      const isOpen = menu.classList.toggle("show");
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        String(isOpen)
-      );
-
-      menuButton.innerHTML = isOpen
-        ? '<i class="bi bi-x-lg"></i>'
-        : '<i class="bi bi-list"></i>';
-
-    });
-
-    menu.querySelectorAll("a").forEach(function (link) {
-
-      link.addEventListener("click", function () {
-
-        menu.classList.remove("show");
-
-        menuButton.setAttribute("aria-expanded", "false");
-
-        menuButton.innerHTML =
-          '<i class="bi bi-list"></i>';
-
-      });
-
-    });
-
-  }
-
-});
