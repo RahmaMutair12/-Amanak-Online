@@ -19,6 +19,7 @@ let earnedBadges = new Set();
 
 function showToast(message) {
   const toast = document.getElementById("toast");
+
   if (!toast) return;
 
   toast.textContent = message;
@@ -74,22 +75,15 @@ if (langBtn) {
   });
 }
 
-/* ---------- NAVIGATION ---------- */
+/* ---------- NAVBAR MENU ---------- */
 
 const menuButton = document.getElementById("menuBtn");
-const menu = document.getElementById("mainNav");
+const mainNav = document.getElementById("mainNav");
 
-function closeMenu() {
-  if (!menuButton || !menu) return;
+if (menuButton && mainNav) {
 
-  menu.classList.remove("show");
-  menuButton.setAttribute("aria-expanded", "false");
-  menuButton.innerHTML = '<i class="bi bi-list"></i>';
-}
-
-if (menuButton && menu) {
   menuButton.addEventListener("click", () => {
-    const isOpen = menu.classList.toggle("show");
+    const isOpen = mainNav.classList.toggle("show");
 
     menuButton.setAttribute("aria-expanded", String(isOpen));
 
@@ -98,21 +92,23 @@ if (menuButton && menu) {
       : '<i class="bi bi-list"></i>';
   });
 
-  menu.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", closeMenu);
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("show");
+
+      menuButton.setAttribute("aria-expanded", "false");
+
+      menuButton.innerHTML = '<i class="bi bi-list"></i>';
+    });
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 850) {
-      closeMenu();
-    }
-  });
 }
 
 /* ---------- SCROLL PROGRESS ---------- */
 
 window.addEventListener("scroll", () => {
   const progressElement = document.getElementById("scrollProgress");
+
   if (!progressElement) return;
 
   const scrollable =
@@ -161,6 +157,7 @@ function updatePasswordMessage() {
   passwordStrength = checkPasswordStrength(password);
 
   const percentage = (passwordStrength / 6) * 100;
+
   strengthBar.style.width = percentage + "%";
 
   let message;
@@ -172,12 +169,14 @@ function updatePasswordMessage() {
       : "Weak - Add letters, numbers and symbols";
 
     color = "#ff667e";
+
   } else if (passwordStrength <= 4) {
     message = currentLanguage === "ar"
       ? "متوسطة - يمكن تحسينها أكثر"
       : "Medium - It can be improved";
 
     color = "#ffc66d";
+
   } else {
     message = currentLanguage === "ar"
       ? "قوية نسبيًا - أحسنت!"
@@ -296,10 +295,12 @@ const phishingScenarios = [
       ar: "مبروك! ربحت جائزة قيمة!",
       en: "Congratulations! You won a valuable prize!"
     },
+
     text: {
       ar: "اضغط على الرابط وأدخل بياناتك لاستلام جائزتك فورًا.",
       en: "Click the link and enter your details to claim your prize."
     },
+
     options: [
       {
         ar: "أضغط على الرابط بسرعة",
@@ -310,6 +311,7 @@ const phishingScenarios = [
           en: "Do not click unknown links or share your information."
         }
       },
+
       {
         ar: "أتجاهل الرابط وأتحقق من المصدر",
         en: "Ignore the link and verify the source",
@@ -321,15 +323,18 @@ const phishingScenarios = [
       }
     ]
   },
+
   {
     title: {
       ar: "رسالة تطلب كلمة مرور حسابك!",
       en: "A message asks for your account password!"
     },
+
     text: {
       ar: "شخص يدعي أنه من الدعم الفني ويطلب كلمة مرورك.",
       en: "Someone claiming to be technical support asks for your password."
     },
+
     options: [
       {
         ar: "أرسل كلمة المرور",
@@ -340,6 +345,7 @@ const phishingScenarios = [
           en: "Never share your password with anyone."
         }
       },
+
       {
         ar: "أرفض وأتواصل مع الدعم الرسمي",
         en: "Refuse and contact official support",
@@ -351,15 +357,18 @@ const phishingScenarios = [
       }
     ]
   },
+
   {
     title: {
       ar: "رابط غريب لتحديث بياناتك البنكية!",
       en: "A strange link asks you to update your bank details!"
     },
+
     text: {
       ar: "وصلتك رسالة عاجلة تطلب بياناتك البنكية من خلال رابط.",
       en: "You receive an urgent message asking for bank details through a link."
     },
+
     options: [
       {
         ar: "أدخل بياناتي فورًا",
@@ -370,6 +379,7 @@ const phishingScenarios = [
           en: "Do not enter banking details through message links."
         }
       },
+
       {
         ar: "أتواصل مع البنك من قنواته الرسمية",
         en: "Contact the bank through official channels",
@@ -406,9 +416,12 @@ function renderPhishing() {
   optionsContainer.innerHTML = "";
 
   scenario.options.forEach(option => {
+    const col = document.createElement("div");
+    col.className = "col-md-6";
+
     const button = document.createElement("button");
 
-    button.className = "choice-btn";
+    button.className = "choice-btn w-100";
     button.textContent = option[currentLanguage];
     button.disabled = phishingAnswered;
 
@@ -432,16 +445,17 @@ function renderPhishing() {
       }
     });
 
-    optionsContainer.appendChild(button);
+    col.appendChild(button);
+    optionsContainer.appendChild(col);
   });
 
   feedback.textContent = "";
 }
 
-const nextPhishing = document.getElementById("nextPhishing");
+const nextPhishingButton = document.getElementById("nextPhishing");
 
-if (nextPhishing) {
-  nextPhishing.addEventListener("click", () => {
+if (nextPhishingButton) {
+  nextPhishingButton.addEventListener("click", () => {
     phishingIndex = (phishingIndex + 1) % phishingScenarios.length;
     phishingAnswered = false;
     renderPhishing();
@@ -454,68 +468,132 @@ const questions = [
   {
     ar: "ما الهدف الأساسي من كلمة المرور القوية؟",
     en: "What is the main purpose of a strong password?",
+
     options: [
-      { ar: "تسهيل مشاركة الحساب", en: "Make sharing the account easier" },
-      { ar: "حماية الحساب من الوصول غير المصرح به", en: "Protect the account from unauthorized access" },
-      { ar: "جعل الحساب عامًا", en: "Make the account public" }
+      {
+        ar: "تسهيل مشاركة الحساب",
+        en: "Make sharing the account easier"
+      },
+      {
+        ar: "حماية الحساب من الوصول غير المصرح به",
+        en: "Protect the account from unauthorized access"
+      },
+      {
+        ar: "جعل الحساب عامًا",
+        en: "Make the account public"
+      }
     ],
+
     correct: 1,
+
     explanation: {
       ar: "كلمة المرور القوية تساعد على منع الآخرين من الدخول إلى حسابك.",
       en: "A strong password helps prevent others from accessing your account."
     }
   },
+
   {
     ar: "ماذا تفعل عند استلام رابط من مصدر مجهول؟",
     en: "What should you do when you receive a link from an unknown source?",
+
     options: [
-      { ar: "أفتحه مباشرة", en: "Open it immediately" },
-      { ar: "أرسله لأصدقائي", en: "Forward it to friends" },
-      { ar: "أتحقق منه قبل فتحه", en: "Verify it before opening" }
+      {
+        ar: "أفتحه مباشرة",
+        en: "Open it immediately"
+      },
+      {
+        ar: "أرسله لأصدقائي",
+        en: "Forward it to friends"
+      },
+      {
+        ar: "أتحقق منه قبل فتحه",
+        en: "Verify it before opening"
+      }
     ],
+
     correct: 2,
+
     explanation: {
       ar: "يجب التحقق من الروابط قبل فتحها لتجنب التصيد والروابط الضارة.",
       en: "Verify links before opening them to avoid phishing and malicious links."
     }
   },
+
   {
     ar: "ما المقصود بالمصادقة الثنائية؟",
     en: "What is two-factor authentication?",
+
     options: [
-      { ar: "طبقة حماية إضافية للحساب", en: "An extra layer of account security" },
-      { ar: "مشاركة كلمة المرور", en: "Sharing a password" },
-      { ar: "إلغاء حماية الحساب", en: "Removing account security" }
+      {
+        ar: "طبقة حماية إضافية للحساب",
+        en: "An extra layer of account security"
+      },
+      {
+        ar: "مشاركة كلمة المرور",
+        en: "Sharing a password"
+      },
+      {
+        ar: "إلغاء حماية الحساب",
+        en: "Removing account security"
+      }
     ],
+
     correct: 0,
+
     explanation: {
       ar: "المصادقة الثنائية تضيف خطوة تحقق أخرى عند تسجيل الدخول.",
       en: "Two-factor authentication adds another verification step when signing in."
     }
   },
+
   {
     ar: "ما التصرف الصحيح عند التعرض للتنمر الإلكتروني؟",
     en: "What is the right response to cyberbullying?",
+
     options: [
-      { ar: "الرد بالإساءة", en: "Respond with abuse" },
-      { ar: "الاحتفاظ بالدليل والإبلاغ وطلب المساعدة", en: "Keep evidence, report, and seek help" },
-      { ar: "مشاركة المشكلة مع الجميع", en: "Share the problem with everyone" }
+      {
+        ar: "الرد بالإساءة",
+        en: "Respond with abuse"
+      },
+      {
+        ar: "الاحتفاظ بالدليل والإبلاغ وطلب المساعدة",
+        en: "Keep evidence, report, and seek help"
+      },
+      {
+        ar: "مشاركة المشكلة مع الجميع",
+        en: "Share the problem with everyone"
+      }
     ],
+
     correct: 1,
+
     explanation: {
       ar: "احتفظ بالأدلة وأبلغ المنصة واطلب المساعدة من شخص موثوق.",
       en: "Keep evidence, report it, and seek help from someone you trust."
     }
   },
+
   {
     ar: "لماذا يجب تحديث التطبيقات باستمرار؟",
     en: "Why should applications be updated regularly?",
+
     options: [
-      { ar: "لإصلاح الثغرات وتحسين الحماية", en: "To fix vulnerabilities and improve security" },
-      { ar: "لإبطاء الجهاز", en: "To slow down the device" },
-      { ar: "لمشاركة البيانات", en: "To share data" }
+      {
+        ar: "لإصلاح الثغرات وتحسين الحماية",
+        en: "To fix vulnerabilities and improve security"
+      },
+      {
+        ar: "لإبطاء الجهاز",
+        en: "To slow down the device"
+      },
+      {
+        ar: "لمشاركة البيانات",
+        en: "To share data"
+      }
     ],
+
     correct: 0,
+
     explanation: {
       ar: "التحديثات قد تتضمن إصلاحات أمنية مهمة.",
       en: "Updates may include important security fixes."
@@ -572,8 +650,8 @@ function renderQuestion() {
   document.getElementById("quizFeedback").textContent = "";
 
   const optionsContainer = document.getElementById("quizOptions");
-  optionsContainer.innerHTML = "";
 
+  optionsContainer.innerHTML = "";
   answerSelected = false;
 
   question.options.forEach((option, index) => {
@@ -605,7 +683,9 @@ function selectAnswer(selectedIndex, selectedButton) {
   answerSelected = true;
 
   const question = questions[questionIndex];
+
   const buttons = document.querySelectorAll("#quizOptions button");
+
   const isCorrect = selectedIndex === question.correct;
 
   buttons.forEach((button, index) => {
@@ -627,6 +707,7 @@ function selectAnswer(selectedIndex, selectedButton) {
         : "Correct! Well done. " + question.explanation.en;
 
     addPoints(10);
+
   } else {
     selectedButton.classList.add("wrong");
 
@@ -646,12 +727,16 @@ function showResult() {
   document.getElementById("finalScore").textContent = quizScore;
 
   const message = quizScore >= 4
-    ? (currentLanguage === "ar"
-      ? "ممتاز! لديك وعي جيد بالأمان الرقمي."
-      : "Excellent! You have good digital safety awareness.")
-    : (currentLanguage === "ar"
-      ? "أحسنت المحاولة! استمر في التعلم لتحسين مستواك."
-      : "Good effort! Keep learning to improve your knowledge.");
+    ? (
+      currentLanguage === "ar"
+        ? "ممتاز! لديك وعي جيد بالأمان الرقمي."
+        : "Excellent! You have good digital safety awareness."
+    )
+    : (
+      currentLanguage === "ar"
+        ? "أحسنت المحاولة! استمر في التعلم لتحسين مستواك."
+        : "Good effort! Keep learning to improve your knowledge."
+    );
 
   document.getElementById("resultMessage").textContent = message;
 
@@ -703,6 +788,7 @@ function updateScenarioLanguage() {
 
 scenarioButtons.forEach(button => {
   button.addEventListener("click", () => {
+
     scenarioButtons.forEach(item => {
       item.disabled = true;
     });
@@ -714,7 +800,11 @@ scenarioButtons.forEach(button => {
     document.getElementById("scenarioFeedback").textContent =
       currentLanguage === "ar"
         ? button.dataset.feedback
-        : button.dataset.feedbackEn;
+        : button.dataset.feedbackEn || (
+          correct
+            ? "Correct! Avoid suspicious links and verify the official website."
+            : "Do not share personal information or use unknown links."
+        );
 
     if (correct) {
       addPoints(5);
@@ -724,22 +814,10 @@ scenarioButtons.forEach(button => {
 
 /* ---------- CERTIFICATE ---------- */
 
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, character => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-
-    return entities[character];
-  });
-}
-
 document.getElementById("certificateBtn").addEventListener("click", () => {
+
   const name = document.getElementById("studentName").value.trim();
+
   const message = document.getElementById("certificateMessage");
 
   if (!name) {
@@ -775,10 +853,13 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
   printWindow.document.write(`
     <!DOCTYPE html>
     <html lang="${currentLanguage}" dir="${currentLanguage === "ar" ? "rtl" : "ltr"}">
+
     <head>
       <meta charset="UTF-8">
       <title>${certificateTitle}</title>
+
       <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
       <style>
         body {
           font-family: Cairo, sans-serif;
@@ -795,12 +876,12 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
           background: white;
           padding: 55px 35px;
           text-align: center;
-          border: 10px double #00a9d8;
+          border: 10px double #6554c0;
           color: #17213c;
         }
 
         h1 {
-          color: #007ca8;
+          color: #6554c0;
           font-size: 34px;
         }
 
@@ -817,7 +898,7 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
         .brand {
           font-size: 24px;
           font-weight: 900;
-          color: #007ca8;
+          color: #6554c0;
         }
 
         .date {
@@ -826,18 +907,29 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
         }
 
         @media print {
-          body { background: white; }
+          body {
+            background: white;
+          }
         }
       </style>
     </head>
+
     <body>
+
       <div class="certificate">
+
         <div class="brand">AMANAK</div>
+
         <h1>${certificateTitle}</h1>
+
         <p>${certificateText}</p>
+
         <h2>${escapeHTML(name)}</h2>
+
         <p>${certificateDescription}</p>
+
         <div class="date">${new Date().toLocaleDateString()}</div>
+
       </div>
 
       <script>
@@ -845,6 +937,7 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
           window.print();
         };
       <\/script>
+
     </body>
     </html>
   `);
@@ -858,13 +951,35 @@ document.getElementById("certificateBtn").addEventListener("click", () => {
   addPoints(5);
 });
 
+/* ---------- SECURITY HELPER ---------- */
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, character => {
+
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+
+    return entities[character];
+  });
+}
+
 /* ---------- INITIALIZE ---------- */
 
 document.querySelectorAll(".badge-item").forEach((badge, index) => {
+
   const names = ["safe", "expert", "champion"];
+
   badge.dataset.badge = names[index];
+
 });
 
 changeLanguage("ar");
+
 updateChecklist();
+
 renderPhishing();
