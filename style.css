@@ -67,69 +67,43 @@ header {
   z-index: 9999;
 }
 
-/* =========================
-   NAVBAR
-========================= */
+<!-- NAVBAR -->
+<nav class="main-navbar">
+  <div class="nav-container">
 
-.main-navbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #ffffff;
-  box-shadow: 0 3px 20px rgba(76, 28, 140, 0.08);
-  padding: 12px 0;
-}
+    <a class="logo" href="#home">
+      <span class="logo-icon">
+        <i class="bi bi-shield-lock-fill"></i>
+      </span>
+      <span>AMANAK</span>
+    </a>
 
-.nav-container {
-  width: 100%;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding: 0 20px;
+    <div class="mobile-actions" dir="ltr">
+      <button type="button" class="language-btn" id="langBtn">EN</button>
 
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: nowrap;
+      <button type="button"
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="فتح القائمة"
+        aria-expanded="false">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
 
-  min-height: 64px;
-}
+  </div>
 
-.logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  direction: ltr;
-  white-space: nowrap;
-
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--dark);
-
-  margin: 0;
-  padding: 0;
-  line-height: 1;
-}
-
-.logo-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 58px;
-  height: 58px;
-  flex-shrink: 0;
-
-  background: var(--gradient);
-  color: white;
-
-  border-radius: 20px;
-  font-size: 30px;
-
-  box-shadow: 0 6px 18px rgba(121, 0, 237, 0.2);
-}
+  <div class="nav-menu" id="mainNav">
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#about" data-ar="عن المنصة" data-en="About">عن المنصة</a>
+    <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
+    <a href="#tools" data-ar="الأدوات" data-en="Tools">الأدوات</a>
+    <a href="#quiz" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a>
+    <a href="#emergency" data-ar="الطوارئ الرقمية" data-en="Emergency">الطوارئ الرقمية</a>
+    <a href="#achievements" data-ar="الإنجازات" data-en="Achievements">الإنجازات</a>
+    <a href="#quiz" class="btn-primary-custom"
+       data-ar="ابدأ الآن" data-en="Get Started">ابدأ الآن</a>
+  </div>
+</nav>
 
 /* EN + MENU: SAME ROW AND SAME HEIGHT */
 
