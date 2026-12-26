@@ -1,17 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+/* =====================================
+   AMANAK - DARK NEON DESIGN
+===================================== */
 
 :root {
   --bg: #030817;
   --bg2: #07132d;
-  --panel: #091b3a;
+  --panel: rgba(8, 24, 58, 0.78);
+  --panel2: #0a1b3d;
   --cyan: #00dcff;
   --blue: #246bff;
   --pink: #ed35ed;
   --text: #f4f7ff;
   --muted: #a9b8d6;
-  --line: rgba(0,210,255,.3);
-  --grad: linear-gradient(110deg,#00d9ff,#286cff 55%,#e52de9);
-  --shadow: 0 0 28px rgba(0,195,255,.13);
+  --line: rgba(0, 210, 255, 0.35);
+  --grad: linear-gradient(110deg, #00d9ff, #286cff 55%, #e52de9);
+  --shadow: 0 0 28px rgba(0, 195, 255, 0.14);
 }
 
 * {
@@ -22,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+  scroll-padding-top: 110px;
 }
 
 body {
@@ -33,16 +36,16 @@ body {
   overflow-x: hidden;
 }
 
-body::before {
+body:before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 15% 15%,rgba(28,74,190,.18),transparent 38%),
-    radial-gradient(ellipse at 90% 60%,rgba(170,20,190,.12),transparent 35%),
-    linear-gradient(145deg,#020612,#06132c 55%,#030817);
+    radial-gradient(ellipse at 15% 15%, rgba(28, 74, 190, 0.18), transparent 38%),
+    radial-gradient(ellipse at 90% 60%, rgba(170, 20, 190, 0.12), transparent 35%),
+    linear-gradient(145deg, #020612, #06132c 55%, #030817);
 }
 
 a {
@@ -50,7 +53,8 @@ a {
   text-decoration: none;
 }
 
-button,input {
+button,
+input {
   font: inherit;
 }
 
@@ -59,7 +63,7 @@ button {
 }
 
 .container {
-  width: min(1240px,92%);
+  width: min(1240px, 92%);
   margin: auto;
 }
 
@@ -67,101 +71,69 @@ button {
   position: fixed;
   top: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
   width: 0;
   background: var(--grad);
-  z-index: 2000;
+  z-index: 20000;
   box-shadow: 0 0 12px var(--cyan);
 }
 
-/* NAVBAR */
+/* =====================================
+   NAVBAR
+===================================== */
 
 .main-navbar {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 9999;
   width: 100%;
-  background: rgba(3,9,25,.96);
+  direction: rtl;
+  background: rgba(3, 8, 23, 0.97);
   backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 8px 35px rgba(0,0,0,.3);
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
 }
 
 .nav-container {
-  width: min(1400px,96%);
-  min-height: 82px;
+  width: min(1400px, 96%);
+  min-height: 100px;
   margin: auto;
-  padding: 10px 20px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   direction: rtl;
 }
 
 .logo {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 10px;
   font-size: 25px;
   font-weight: 900;
   letter-spacing: 1px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .logo-icon {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   display: grid;
   place-items: center;
   border: 1px solid var(--cyan);
   border-radius: 14px;
   color: var(--cyan);
   font-size: 25px;
-  box-shadow: 0 0 18px rgba(0,220,255,.25);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  direction: ltr;
-  flex-shrink: 0;
-}
-
-.language-btn,
-.menu-btn {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 1px solid var(--cyan);
-  background: rgba(8,27,64,.85);
-  color: white;
-  font-size: 17px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: .3s;
-}
-
-.language-btn:hover,
-.menu-btn:hover {
-  background: var(--cyan);
-  color: #031022;
-  box-shadow: 0 0 20px var(--cyan);
-}
-
-.menu-btn {
-  display: none;
-  font-size: 25px;
+  box-shadow: 0 0 18px rgba(0, 220, 255, 0.25);
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(10px,1.5vw,22px);
+  gap: clamp(9px, 1.3vw, 20px);
   flex: 1;
 }
 
@@ -170,7 +142,7 @@ button {
   font-weight: 700;
   color: #d8e5ff;
   white-space: nowrap;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .nav-menu a:hover,
@@ -179,35 +151,69 @@ button {
   text-shadow: 0 0 14px var(--cyan);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr;
+  flex-shrink: 0;
+}
+
+.language-btn,
+.menu-btn {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(0, 210, 255, 0.65);
+  background: rgba(8, 27, 64, 0.85);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 19px;
+  transition: 0.25s;
+}
+
+.language-btn:hover,
+.menu-btn:hover {
+  background: var(--cyan);
+  color: #031126;
+  box-shadow: 0 0 22px rgba(0, 220, 255, 0.4);
+}
+
+.menu-btn {
+  display: none;
+  font-size: 25px;
+}
+
 .nav-cta {
-  padding: 10px 20px;
+  padding: 9px 20px;
   border-radius: 30px;
   background: var(--grad);
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 0 20px rgba(0,180,255,.25);
-  transition: .3s;
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.25);
 }
 
-.nav-cta:hover {
-  transform: translateY(-3px);
-}
-
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
 
 .hero-section {
-  min-height: 590px;
   position: relative;
+  min-height: 590px;
   display: flex;
   align-items: center;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 72% 45%,rgba(0,123,255,.17),transparent 43%),
-    linear-gradient(90deg,rgba(2,7,22,.95),rgba(3,12,32,.68));
+    radial-gradient(ellipse at 72% 45%, rgba(0, 123, 255, 0.17), transparent 43%),
+    linear-gradient(90deg, rgba(2, 7, 22, 0.95), rgba(3, 12, 32, 0.68));
 }
 
-.hero-section::after {
+.hero-section:after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -216,26 +222,26 @@ button {
   box-shadow: 0 0 20px var(--cyan);
 }
 
-.hero-glow {
+.hero-bg-glow {
   position: absolute;
   width: 600px;
   height: 600px;
   border-radius: 50%;
   right: 15%;
   top: -150px;
-  background: rgba(0,125,255,.12);
+  background: rgba(0, 125, 255, 0.12);
   filter: blur(80px);
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
   display: grid;
   grid-template-columns: 1fr 1.12fr;
   align-items: center;
-  gap: 25px;
-  padding-top: 50px;
-  padding-bottom: 50px;
+  gap: 20px;
+  padding-top: 45px;
+  padding-bottom: 45px;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-copy {
@@ -253,8 +259,8 @@ button {
   padding: 5px 17px;
   font-size: 13px;
   font-weight: 800;
-  background: rgba(0,180,255,.08);
-  box-shadow: 0 0 18px rgba(0,200,255,.12);
+  background: rgba(0, 180, 255, 0.08);
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.12);
 }
 
 .hero-badge i {
@@ -262,7 +268,7 @@ button {
 }
 
 .hero-copy h1 {
-  font-size: clamp(36px,5vw,65px);
+  font-size: clamp(36px, 5vw, 65px);
   line-height: 1.35;
   font-weight: 900;
   margin: 20px 0;
@@ -300,61 +306,66 @@ button {
   font-weight: 800;
   cursor: pointer;
   border: 0;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .btn-primary-custom {
   background: var(--grad);
-  color: white;
-  box-shadow: 0 0 20px rgba(0,180,255,.25);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.25);
 }
 
-.btn-primary-custom:hover {
+.btn-primary-custom:hover,
+.nav-cta:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 28px rgba(0,210,255,.42);
+  box-shadow: 0 0 28px rgba(0, 210, 255, 0.42);
 }
 
 .btn-outline-custom {
   border: 1px solid var(--cyan);
   color: white;
-  background: rgba(0,170,255,.06);
+  background: rgba(0, 170, 255, 0.06);
 }
 
 .btn-outline-custom:hover {
-  background: rgba(0,200,255,.15);
+  background: rgba(0, 200, 255, 0.15);
 }
 
 .hero-stats {
   display: flex;
-  gap: 25px;
+  gap: 28px;
   margin-top: 34px;
   flex-wrap: wrap;
 }
 
-.hero-stat {
+.hero-stats div {
   display: grid;
   grid-template-columns: 36px auto;
   column-gap: 10px;
   align-items: center;
+  border-left: 1px solid rgba(0, 210, 255, 0.55);
+  padding-left: 20px;
 }
 
-.hero-stat i {
+.hero-stats i {
   grid-row: span 2;
   color: var(--cyan);
   font-size: 27px;
 }
 
-.hero-stat strong {
+.hero-stats strong {
   font-size: 17px;
 }
 
-.hero-stat small {
+.hero-stats small {
   font-size: 11px;
   color: var(--muted);
 }
 
 .hero-image-wrap {
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 
 .hero-image-wrap img {
@@ -363,11 +374,13 @@ button {
   height: auto;
   max-height: 500px;
   object-fit: contain;
-  filter: drop-shadow(0 0 25px rgba(0,160,255,.18));
+  filter: drop-shadow(0 0 25px rgba(0, 160, 255, 0.18));
   border-radius: 20px;
 }
 
-/* SECTIONS */
+/* =====================================
+   SECTIONS
+===================================== */
 
 .section-padding {
   padding: 85px 0;
@@ -375,8 +388,12 @@ button {
 }
 
 .section-alt {
-  background: linear-gradient(115deg,rgba(6,19,46,.85),rgba(4,12,31,.8));
-  border-block: 1px solid rgba(0,190,255,.15);
+  background: linear-gradient(
+    115deg,
+    rgba(6, 19, 46, 0.85),
+    rgba(4, 12, 31, 0.8)
+  );
+  border-block: 1px solid rgba(0, 190, 255, 0.15);
 }
 
 .section-heading {
@@ -391,7 +408,7 @@ button {
 }
 
 .section-heading h2 {
-  font-size: clamp(26px,3.2vw,39px);
+  font-size: clamp(26px, 3.2vw, 39px);
   font-weight: 900;
   margin: 5px 0 8px;
 }
@@ -401,7 +418,9 @@ button {
   font-size: 15px;
 }
 
-/* CARDS */
+/* =====================================
+   CARDS
+===================================== */
 
 .cards-grid {
   display: grid;
@@ -409,15 +428,15 @@ button {
 }
 
 .cards-grid.three {
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .cards-grid.four {
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .cards-grid.two {
-  grid-template-columns: repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .info-card,
@@ -429,23 +448,31 @@ button {
 .certificate-box,
 .stat-card,
 .badge-item {
-  background: linear-gradient(145deg,rgba(10,34,78,.88),rgba(5,17,43,.95));
-  border: 1px solid rgba(0,194,255,.5);
+  background: linear-gradient(
+    145deg,
+    rgba(10, 34, 78, 0.88),
+    rgba(5, 17, 43, 0.95)
+  );
+  border: 1px solid rgba(0, 194, 255, 0.55);
   border-radius: 22px;
   padding: 25px;
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
-  transition: .3s;
 }
 
-.info-card:hover,
-.service-card:hover,
-.tool-card:hover,
-.emergency-card:hover {
-  transform: translateY(-5px);
-  border-color: var(--cyan);
-  box-shadow: 0 0 30px rgba(0,200,255,.2);
+.info-card:before,
+.service-card:before,
+.tool-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 100% 0,
+    rgba(0, 200, 255, 0.12),
+    transparent 45%
+  );
 }
 
 .info-card,
@@ -461,9 +488,9 @@ button {
   place-items: center;
   color: var(--cyan);
   font-size: 28px;
-  border: 1px solid rgba(0,210,255,.55);
-  background: rgba(0,180,255,.1);
-  box-shadow: 0 0 18px rgba(0,200,255,.15);
+  border: 1px solid rgba(0, 210, 255, 0.55);
+  background: rgba(0, 180, 255, 0.1);
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.15);
   margin-bottom: 14px;
 }
 
@@ -500,7 +527,9 @@ button {
   margin-top: 12px;
 }
 
-/* PASSWORD */
+/* =====================================
+   PASSWORD TOOL
+===================================== */
 
 .tool-card label {
   display: block;
@@ -517,17 +546,11 @@ button {
 .certificate-form input {
   width: 100%;
   background: #030d22;
-  border: 1px solid rgba(0,200,255,.35);
+  border: 1px solid rgba(0, 200, 255, 0.35);
   border-radius: 12px;
   color: white;
   padding: 12px;
   outline: none;
-}
-
-.password-wrapper input:focus,
-.certificate-form input:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 12px rgba(0,220,255,.2);
 }
 
 .password-wrapper button {
@@ -553,14 +576,16 @@ button {
   width: 0;
   background: var(--grad);
   border-radius: 20px;
-  transition: width .35s;
+  transition: width 0.35s;
 }
 
 .tool-card small {
   color: var(--muted);
 }
 
-/* CHECKLIST */
+/* =====================================
+   CHECKLIST
+===================================== */
 
 .check-list {
   display: grid;
@@ -577,7 +602,7 @@ button {
 }
 
 .check-list input {
-  accent-color: var(--cyan);
+  accent-color: #00d9ff;
   width: 17px;
   height: 17px;
 }
@@ -597,7 +622,9 @@ button {
   color: var(--cyan);
 }
 
-/* PHISHING */
+/* =====================================
+   PHISHING
+===================================== */
 
 .phishing-card {
   margin-top: 22px;
@@ -605,9 +632,9 @@ button {
 
 .phishing-message {
   padding: 18px;
-  border: 1px dashed rgba(0,210,255,.45);
+  border: 1px dashed rgba(0, 210, 255, 0.45);
   border-radius: 15px;
-  background: rgba(0,10,30,.5);
+  background: rgba(0, 10, 30, 0.5);
   margin: 15px 0;
 }
 
@@ -621,39 +648,39 @@ button {
 
 .choices {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin: 15px 0;
 }
 
 .choice-btn {
-  border: 1px solid rgba(0,200,255,.4);
-  background: rgba(9,31,69,.8);
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  background: rgba(9, 31, 69, 0.8);
   color: #eef5ff;
   padding: 13px 16px;
   border-radius: 13px;
   cursor: pointer;
-  transition: .2s;
+  transition: 0.2s;
 }
 
 .choice-btn:hover:not(:disabled) {
   border-color: var(--cyan);
-  background: rgba(0,170,255,.16);
+  background: rgba(0, 170, 255, 0.16);
 }
 
 .choice-btn:disabled {
   cursor: default;
-  opacity: .85;
+  opacity: 0.85;
 }
 
 .choice-btn.correct {
   border-color: #29d99b;
-  background: rgba(41,217,155,.13);
+  background: rgba(41, 217, 155, 0.13);
 }
 
 .choice-btn.wrong {
   border-color: #ff647e;
-  background: rgba(255,70,110,.13);
+  background: rgba(255, 70, 110, 0.13);
 }
 
 .feedback {
@@ -662,7 +689,9 @@ button {
   margin: 10px 0;
 }
 
-/* QUIZ */
+/* =====================================
+   QUIZ
+===================================== */
 
 .quiz-container {
   max-width: 850px;
@@ -718,7 +747,9 @@ button {
   font-size: 45px;
 }
 
-/* SCENARIO */
+/* =====================================
+   SCENARIO
+===================================== */
 
 .scenario-card {
   text-align: center;
@@ -732,7 +763,9 @@ button {
   max-width: 760px;
 }
 
-/* EMERGENCY */
+/* =====================================
+   EMERGENCY
+===================================== */
 
 .emergency-card ul {
   padding-inline-start: 22px;
@@ -743,11 +776,13 @@ button {
   padding: 5px 0;
 }
 
-/* ACHIEVEMENTS */
+/* =====================================
+   ACHIEVEMENTS
+===================================== */
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
 }
 
@@ -773,7 +808,7 @@ button {
 
 .badges-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 15px;
   margin: 22px 0;
 }
@@ -792,9 +827,13 @@ button {
 }
 
 .badge-item.locked {
-  opacity: .35;
+  opacity: 0.35;
   filter: grayscale(1);
 }
+
+/* =====================================
+   CERTIFICATE
+===================================== */
 
 .certificate-box {
   text-align: center;
@@ -812,13 +851,15 @@ button {
   flex: 1;
 }
 
-/* CTA */
+/* =====================================
+   CTA
+===================================== */
 
 .cta-section {
   padding: 70px 0;
   text-align: center;
   background:
-    radial-gradient(ellipse at center,rgba(0,110,255,.2),transparent 65%),
+    radial-gradient(ellipse at center, rgba(0, 110, 255, 0.2), transparent 65%),
     #06132c;
   border-block: 1px solid var(--line);
 }
@@ -843,13 +884,15 @@ button {
   color: #07152e;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 .footer {
   padding: 35px 0;
   text-align: center;
   background: #020611;
-  border-top: 1px solid rgba(0,190,255,.2);
+  border-top: 1px solid rgba(0, 190, 255, 0.2);
 }
 
 .footer .logo {
@@ -865,23 +908,25 @@ button {
   color: var(--cyan);
 }
 
-/* TOAST */
+/* =====================================
+   TOAST
+===================================== */
 
 .toast-message {
   position: fixed;
   bottom: 25px;
   left: 25px;
-  z-index: 1500;
+  z-index: 15000;
   background: #092650;
   border: 1px solid var(--cyan);
   color: white;
   padding: 13px 20px;
   border-radius: 14px;
-  box-shadow: 0 0 22px rgba(0,200,255,.25);
+  box-shadow: 0 0 22px rgba(0, 200, 255, 0.25);
   opacity: 0;
   transform: translateY(15px);
   pointer-events: none;
-  transition: .25s;
+  transition: 0.25s;
 }
 
 .toast-message.show {
@@ -889,15 +934,17 @@ button {
   transform: translateY(0);
 }
 
-/* TABLET */
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 1050px) {
   .nav-container {
-    gap: 12px;
+    gap: 10px;
   }
 
   .nav-menu {
-    gap: 9px;
+    gap: 8px;
   }
 
   .nav-menu a {
@@ -913,60 +960,66 @@ button {
   }
 
   .cards-grid.four {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* MOBILE NAVBAR */
+/* =====================================
+   MOBILE NAVBAR
+===================================== */
 
 @media (max-width: 820px) {
-
-  html {
-    scroll-padding-top: 85px;
-  }
-
   .nav-container {
     width: 100%;
-    min-height: 88px;
-    padding: 12px 18px;
+    min-height: 105px;
+    padding: 12px 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0;
+    align-items: center;
+    gap: 8px;
   }
 
   .logo {
     order: 1;
-    font-size: 23px;
+    font-size: 22px;
+    gap: 8px;
   }
 
-  /* الأزرار في الطرف المقابل للشعار */
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+  }
+
   .nav-actions {
     order: 2;
     margin-inline-start: auto;
     gap: 12px;
-    direction: ltr;
   }
 
   .language-btn,
   .menu-btn {
-    width: 58px;
-    height: 58px;
-    min-width: 58px;
-    font-size: 19px;
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    font-size: 21px;
   }
 
   .menu-btn {
     display: flex;
-    font-size: 26px;
+  }
+
+  .nav-cta {
+    display: none;
   }
 
   .nav-menu {
     order: 3;
     display: none;
-    flex: 0 0 100%;
+    flex-basis: 100%;
     width: 100%;
-    padding: 12px 0 8px;
+    padding: 8px 0 14px;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
@@ -974,29 +1027,12 @@ button {
 
   .nav-menu.show {
     display: flex;
-    animation: menuOpen .25s ease;
   }
 
   .nav-menu a {
-    display: block;
-    padding: 12px 15px;
+    padding: 11px 14px;
+    border-top: 1px solid rgba(0, 200, 255, 0.15);
     font-size: 14px;
-    border-top: 1px solid rgba(0,200,255,.13);
-  }
-
-  .nav-cta {
-    display: none;
-  }
-
-  @keyframes menuOpen {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   .hero-content {
@@ -1018,13 +1054,18 @@ button {
     justify-content: center;
   }
 
+  .hero-stats div {
+    border: 0;
+    padding: 0;
+  }
+
   .hero-image-wrap {
     max-width: 720px;
     margin: auto;
   }
 
   .cards-grid.three {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: 1fr 1fr;
   }
 
   .section-padding {
@@ -1032,23 +1073,25 @@ button {
   }
 }
 
-/* SMALL MOBILE */
+/* =====================================
+   SMALL MOBILE
+===================================== */
 
 @media (max-width: 580px) {
-
   .nav-container {
-    min-height: 82px;
-    padding: 10px 14px;
+    min-height: 100px;
+    padding: 10px 12px;
+    gap: 6px;
   }
 
   .logo {
-    font-size: 21px;
-    gap: 7px;
+    font-size: 20px;
+    gap: 6px;
   }
 
   .logo-icon {
-    width: 42px;
-    height: 42px;
+    width: 43px;
+    height: 43px;
     font-size: 22px;
   }
 
@@ -1058,9 +1101,14 @@ button {
 
   .language-btn,
   .menu-btn {
-    width: 55px;
-    height: 55px;
-    min-width: 55px;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    font-size: 19px;
+  }
+
+  .menu-btn {
+    font-size: 24px;
   }
 
   .hero-copy h1 {
@@ -1075,12 +1123,12 @@ button {
     gap: 15px;
   }
 
-  .hero-stat {
+  .hero-stats div {
     grid-template-columns: 28px auto;
     text-align: start;
   }
 
-  .hero-stat i {
+  .hero-stats i {
     font-size: 22px;
   }
 
@@ -1117,9 +1165,5 @@ button {
     right: 12px;
     bottom: 15px;
     text-align: center;
-  }
-
-  .cta-section h2 {
-    font-size: 25px;
   }
 }
