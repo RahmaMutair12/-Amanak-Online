@@ -1168,3 +1168,130 @@ html[dir="ltr"] .quiz-option {
     box-shadow: none;
   }
 }
+
+/* =========================================
+   AMANAK - HEADER & HERO FINAL DESIGN
+========================================= */
+
+/* HEADER */
+.header {
+  background: rgba(3, 8, 23, 0.97);
+  border-bottom: 1px solid rgba(0, 220, 255, 0.35);
+  box-shadow: 0 5px 20px rgba(0, 180, 255, 0.08);
+  backdrop-filter: blur(15px);
+}
+
+.navbar {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.logo-highlight {
+  color: #00dcff;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  flex: 1;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #00dcff;
+  text-shadow: 0 0 10px rgba(0, 220, 255, .4);
+}
+
+/* HEADER BUTTONS */
+.language-btn {
+  border: 1px solid #00dcff;
+  background: rgba(0, 220, 255, .08);
+  color: #00dcff;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+/* HERO IMAGE - BIGGER */
+.hero-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.hero-image {
+  width: 112%;
+  max-width: 590px;
+  max-height: 430px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  filter: drop-shadow(0 0 20px rgba(0, 180, 255, .2));
+  transition: transform .3s ease;
+}
+
+.hero-image:hover {
+  transform: scale(1.025);
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .navbar {
+    min-height: 65px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 11px;
+  }
+
+  .hero-image {
+    width: 108%;
+    max-width: 520px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .navbar {
+    min-height: 65px;
+  }
+
+  .nav-links {
+    top: 65px;
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 500px;
+    max-height: 320px;
+  }
+
+  .hero-visual {
+    width: 100%;
+  }
+}
