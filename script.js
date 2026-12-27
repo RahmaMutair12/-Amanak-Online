@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -220,21 +221,15 @@ document.addEventListener("DOMContentLoaded", () => {
     },
 
     en: {
-      navHome:"Home",
-      navAbout:"About",
-      navTools:"Safety Tools",
-      navCompetition:"Competition",
-      navBullying:"Cyberbullying",
-      navPrivacy:"Privacy",
-      navQuiz:"Quiz",
-      navKids:"Kids Corner",
+      navHome:"Home", navAbout:"About", navTools:"Safety Tools",
+      navCompetition:"Competition", navBullying:"Cyberbullying",
+      navPrivacy:"Privacy", navQuiz:"Quiz", navKids:"Kids Corner",
       navHelp:"Get Help",
 
       heroEyebrow:"Your protection starts with awareness",
       heroTitle:"AMANAK Online",
       heroText:"A safer digital world starts with awareness. Learn how to protect yourself and your privacy online.",
-      exploreBtn:"Explore Safety Tools",
-      learnBtn:"Learn More",
+      exploreBtn:"Explore Safety Tools", learnBtn:"Learn More",
 
       aboutEyebrow:"Who We Are",
       aboutTitle:"About AMANAK Online",
@@ -253,8 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
       passwordTitle:"Password Strength Checker",
       passwordText:"Enter a sample password to check its strength. Do not enter your real password.",
       passwordPlaceholder:"Enter a sample password",
-      showPassword:"Show",
-      hidePassword:"Hide",
+      showPassword:"Show", hidePassword:"Hide",
       passwordWaiting:"Your password check will appear here.",
       passwordWeak:"This password is weak. Try adding letters, numbers, and symbols.",
       passwordMedium:"This password is fair. You can make it stronger.",
@@ -326,17 +320,13 @@ document.addEventListener("DOMContentLoaded", () => {
       quizIntro:"Answer the questions and see how well you understand digital safety.",
       quizStartTitle:"Are You Ready for the Quiz?",
       quizStartText:"The quiz contains five short questions.",
-      startBtn:"Start Quiz",
-      scoreLabel:"Score:",
-      nextQuestion:"Next Question",
-      quizFinished:"Quiz Completed!",
-      yourScore:"Your score:",
-      retryBtn:"Try Again",
+      startBtn:"Start Quiz", scoreLabel:"Score:",
+      nextQuestion:"Next Question", quizFinished:"Quiz Completed!",
+      yourScore:"Your score:", retryBtn:"Try Again",
       quizExcellent:"Excellent! You have a good understanding of digital safety.",
       quizGood:"Good effort! Review the information and try again.",
       quizTry:"Keep learning and practicing to improve your digital safety knowledge.",
-      questionWord:"Question",
-      ofWord:"of",
+      questionWord:"Question", ofWord:"of",
       quizCorrect:"Correct answer!",
       quizWrong:"That is not correct. Review the information and learn from it.",
 
@@ -446,6 +436,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   let currentLang = localStorage.getItem("amanakLanguage") || "ar";
+  if (!translations[currentLang]) currentLang = "ar";
+
   let quizIndex = 0;
   let quizScore = 0;
   let quizAnswered = false;
@@ -467,7 +459,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $$("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-
       if (translations[lang][key] !== undefined) {
         element.textContent = translations[lang][key];
       }
@@ -475,7 +466,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     $$("[data-i18n-placeholder]").forEach((element) => {
       const key = element.dataset.i18nPlaceholder;
-
       if (translations[lang][key] !== undefined) {
         element.placeholder = translations[lang][key];
       }
@@ -491,7 +481,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateChecklist();
     renderPhishing();
 
-    // إصلاح تحديث السؤال عند تغيير اللغة أثناء الاختبار
     if (!$("#quizArea").hidden) {
       renderQuizQuestion();
     }
@@ -505,16 +494,22 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuBtn = $("#menuBtn");
   const mainNav = $("#mainNav");
 
+  function closeMenu() {
+    mainNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }
+
   menuBtn.addEventListener("click", () => {
     const isOpen = mainNav.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
   $$("#mainNav a").forEach((link) => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeMenu);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1100) closeMenu();
   });
 
   // SCROLL PROGRESS AND ACTIVE NAVIGATION
@@ -551,7 +546,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showToast(message) {
     const toast = $("#toast");
-
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -565,10 +559,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // PASSWORD CHECKER
   function getPasswordStatus(value) {
     if (!value) {
-      return {
-        score: 0,
-        message: t("passwordWaiting")
-      };
+      return { score: 0, message: t("passwordWaiting") };
     }
 
     let score = 0;
@@ -587,21 +578,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (score <= 3) {
-      return {
-        score: 65,
-        message: t("passwordMedium")
-      };
+      return { score: 65, message: t("passwordMedium") };
     }
 
-    return {
-      score: 100,
-      message: t("passwordStrong")
-    };
+    return { score: 100, message: t("passwordStrong") };
   }
 
   function updatePasswordResult() {
     const result = getPasswordStatus($("#passwordInput").value);
-
     $("#strengthBar").style.width = `${result.score}%`;
     $("#passwordResult").textContent = result.message;
   }
@@ -610,21 +594,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("#togglePassword").addEventListener("click", () => {
     const input = $("#passwordInput");
-
-    input.type =
-      input.type === "password" ? "text" : "password";
+    input.type = input.type === "password" ? "text" : "password";
 
     $("#togglePassword").textContent =
-      input.type === "password"
-        ? t("showPassword")
-        : t("hidePassword");
+      input.type === "password" ? t("showPassword") : t("hidePassword");
   });
 
   // SAFETY CHECKLIST
   function updateChecklist() {
     const checks = $$(".safety-check");
     const done = checks.filter((check) => check.checked).length;
-
     const percent = Math.round((done / checks.length) * 100);
 
     $("#checkPercent").textContent = `${percent}%`;
@@ -639,16 +618,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function updatePrivacy() {
     const checks = $$(".privacy-check");
     const done = checks.filter((check) => check.checked).length;
-
     const percent = Math.round((done / checks.length) * 100);
 
     $("#privacyPercent").textContent = `${percent}%`;
     $("#privacyBar").style.width = `${percent}%`;
 
     $("#privacyMessage").textContent =
-      percent >= 60
-        ? t("privacyMessageHigh")
-        : t("privacyMessageLow");
+      percent >= 60 ? t("privacyMessageHigh") : t("privacyMessageLow");
   }
 
   $$(".privacy-check").forEach((check) => {
@@ -660,33 +636,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const scenarios = t("phishingScenarios");
     const scenario = scenarios[phishingIndex % scenarios.length];
 
-    $("#phishingTitle").textContent = scenario.title;
+    $("#phishingQuestionTitle").textContent = scenario.title;
     $("#phishingText").textContent = scenario.text;
 
     $("#phishingFeedback").textContent = "";
     $("#phishingFeedback").className = "feedback";
 
-    $("#phishingOptions").replaceChildren();
+    const optionsContainer = $("#phishingOptions");
+    optionsContainer.replaceChildren();
 
     scenario.options.forEach((option, index) => {
       const button = document.createElement("button");
-
       button.type = "button";
       button.className = "option-btn";
       button.textContent = option;
 
       button.addEventListener("click", () => {
-        if ($("#phishingOptions").dataset.answered === "true") {
-          return;
-        }
+        if (optionsContainer.dataset.answered === "true") return;
 
-        $("#phishingOptions").dataset.answered = "true";
+        optionsContainer.dataset.answered = "true";
 
         const correct = index === scenario.correct;
 
-        button.classList.add(
-          correct ? "correct" : "incorrect"
-        );
+        button.classList.add(correct ? "correct" : "incorrect");
 
         $("#phishingFeedback").textContent =
           correct ? t("phishingCorrect") : t("phishingWrong");
@@ -695,19 +667,18 @@ document.addEventListener("DOMContentLoaded", () => {
           correct ? "success" : "error"
         );
 
-        $$("#phishingOptions button").forEach((item) => {
+        [...optionsContainer.children].forEach((item, itemIndex) => {
           item.disabled = true;
-
-          if (scenario.options.indexOf(item.textContent) === scenario.correct) {
+          if (itemIndex === scenario.correct) {
             item.classList.add("correct");
           }
         });
       });
 
-      $("#phishingOptions").append(button);
+      optionsContainer.append(button);
     });
 
-    $("#phishingOptions").dataset.answered = "false";
+    optionsContainer.dataset.answered = "false";
   }
 
   $("#nextPhishing").addEventListener("click", () => {
@@ -727,28 +698,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const patterns = currentLang === "ar"
       ? [
-          "اربح",
-          "جائزة",
-          "اضغط",
-          "رابط",
-          "كلمة المرور",
-          "بياناتك",
-          "حسابك",
-          "بشكل عاجل",
-          "تحويل",
-          "رمز التحقق"
+          "اربح", "جائزة", "اضغط", "رابط", "كلمة المرور",
+          "بياناتك", "حسابك", "بشكل عاجل", "تحويل", "رمز التحقق"
         ]
       : [
-          "win",
-          "prize",
-          "click",
-          "link",
-          "password",
-          "verify",
-          "account",
-          "urgent",
-          "payment",
-          "verification code"
+          "win", "prize", "click", "link", "password",
+          "verify", "account", "urgent", "payment", "verification code"
         ];
 
     const found = patterns.filter((word) =>
@@ -756,8 +711,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (found.length) {
-      output.textContent =
-        `${t("analysisRisk")}\n• ${found.join("\n• ")}`;
+      output.textContent = `${t("analysisRisk")}\n• ${found.join("\n• ")}`;
     } else {
       output.textContent = t("analysisSafe");
     }
@@ -772,18 +726,13 @@ document.addEventListener("DOMContentLoaded", () => {
     mode = "correct"
   ) {
     const container = $(containerSelector);
-
     if (!container) return;
 
     container.addEventListener("click", (event) => {
       const button = event.target.closest("button");
-
       if (!button || button.disabled) return;
 
-      const buttons = [
-        ...container.querySelectorAll("button")
-      ];
-
+      const buttons = [...container.querySelectorAll("button")];
       if (buttons.some((item) => item.disabled)) return;
 
       const correct = mode === "kid"
@@ -801,17 +750,11 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      if (!correct) {
-        button.classList.add("incorrect");
-      }
+      if (!correct) button.classList.add("incorrect");
 
       const feedback = $(feedbackSelector);
-
-      feedback.textContent =
-        correct ? correctText() : wrongText();
-
-      feedback.className =
-        `feedback ${correct ? "success" : "error"}`;
+      feedback.textContent = correct ? correctText() : wrongText();
+      feedback.className = `feedback ${correct ? "success" : "error"}`;
     });
   }
 
@@ -846,15 +789,12 @@ document.addEventListener("DOMContentLoaded", () => {
       `${t("questionWord")} ${quizIndex + 1} ${t("ofWord")} ${questions.length}`;
 
     $("#quizScore").textContent = quizScore;
-
     $("#quizProgressBar").style.width =
       `${(quizIndex / questions.length) * 100}%`;
 
     $("#quizQuestion").textContent = question.q;
-
     $("#quizFeedback").textContent = "";
     $("#quizFeedback").className = "feedback";
-
     $("#nextQuestion").disabled = true;
 
     quizAnswered = false;
@@ -864,7 +804,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     question.a.forEach((answer, index) => {
       const button = document.createElement("button");
-
       button.type = "button";
       button.className = "option-btn";
       button.textContent = answer;
@@ -873,27 +812,20 @@ document.addEventListener("DOMContentLoaded", () => {
         if (quizAnswered) return;
 
         quizAnswered = true;
-
         const correct = index === question.c;
 
-        if (correct) {
-          quizScore++;
-        }
+        if (correct) quizScore++;
 
         [...options.children].forEach((item, itemIndex) => {
           item.disabled = true;
-
           if (itemIndex === question.c) {
             item.classList.add("correct");
           }
         });
 
-        if (!correct) {
-          button.classList.add("incorrect");
-        }
+        if (!correct) button.classList.add("incorrect");
 
         $("#quizScore").textContent = quizScore;
-
         $("#quizFeedback").textContent =
           correct ? t("quizCorrect") : t("quizWrong");
 
@@ -997,22 +929,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const footer = document.createElement("strong");
     footer.textContent = t("certificateFooter");
 
-    certificate.append(
-      heading,
-      line,
-      student,
-      line2,
-      footer
-    );
+    certificate.append(heading, line, student, line2, footer);
 
     printWindow.document.open();
-
     printWindow.document.write(
       "<!DOCTYPE html><html><head><meta charset='UTF-8'><title>AMANAK Certificate</title>"
     );
 
     printWindow.document.write("<style>");
-
     printWindow.document.write(`
       body {
         margin: 0;
@@ -1041,11 +965,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gap: 24px;
       }
 
-      h1 {
-        font-size: 42px;
-        color: #087eaa;
-        margin: 0;
-      }
+      h1 { font-size: 42px; color: #087eaa; margin: 0; }
 
       h2 {
         font-size: 38px;
@@ -1054,34 +974,23 @@ document.addEventListener("DOMContentLoaded", () => {
         padding: 10px 35px;
       }
 
-      p {
-        font-size: 22px;
-        line-height: 1.7;
-      }
-
-      strong {
-        font-size: 20px;
-        color: #087eaa;
-      }
+      p { font-size: 22px; line-height: 1.7; }
+      strong { font-size: 20px; color: #087eaa; }
     `);
 
     printWindow.document.write("</style></head><body></body></html>");
-
     printWindow.document.body.appendChild(certificate);
     printWindow.document.close();
 
     message.textContent = t("certificateReady");
     message.className = "feedback success";
 
-    setTimeout(() => {
-      printWindow.print();
-    }, 400);
+    setTimeout(() => printWindow.print(), 400);
   });
 
-  // YEAR
+  // YEAR AND INITIALIZE
   $("#year").textContent = new Date().getFullYear();
 
-  // START WEBSITE
   applyLanguage(currentLang);
   renderPhishing();
   updateChecklist();
