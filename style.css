@@ -1036,3 +1036,209 @@ html[dir="ltr"] .quiz-card .feedback {
     transition-duration: .01ms !important;
   }
 }
+
+/* =====================================
+   AMANAK - FIRST SCREEN REDESIGN
+   HEADER + HERO ONLY
+===================================== */
+
+/* HEADER */
+.nav-container {
+  direction: ltr;
+  min-height: 65px;
+  gap: 15px;
+}
+
+.brand {
+  order: 1;
+  font-size: 21px;
+  gap: 9px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.nav-menu {
+  order: 2;
+  direction: rtl;
+  flex: 1;
+  gap: 13px;
+}
+
+.nav-menu a {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.nav-actions {
+  order: 3;
+  gap: 8px;
+}
+
+.language-btn,
+.menu-btn {
+  width: 43px;
+  height: 43px;
+  font-size: 15px;
+}
+
+/* HERO */
+.hero {
+  direction: ltr;
+  min-height: 540px;
+  padding-top: 65px;
+  padding-bottom: 65px;
+  grid-template-columns: 1fr 1fr;
+  gap: 38px;
+}
+
+.hero-image {
+  order: 1;
+  width: 100%;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 570px;
+  border-radius: 18px;
+}
+
+.hero-content {
+  order: 2;
+  direction: rtl;
+  text-align: right;
+  max-width: 570px;
+  justify-self: end;
+}
+
+.hero-content .eyebrow {
+  font-size: 14px;
+  padding: 5px 14px;
+  border: 1px solid rgba(0, 220, 255, .5);
+  border-radius: 30px;
+  margin-bottom: 15px;
+}
+
+.hero-main-title {
+  font-family: "Cairo", sans-serif !important;
+  direction: rtl !important;
+  text-align: right !important;
+  color: #f5f8ff !important;
+  font-size: clamp(39px, 4.5vw, 58px) !important;
+  font-weight: 900;
+  line-height: 1.45 !important;
+  margin: 8px 0 17px;
+  text-shadow: 0 0 20px rgba(0, 180, 255, .12);
+}
+
+.hero-main-title span {
+  background: linear-gradient(90deg, #00dcff, #3985ff, #df35e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-main-title .strong-word {
+  color: #00dcff;
+  background: none;
+  -webkit-text-fill-color: #00dcff;
+}
+
+.hero-content p {
+  font-size: 15px;
+  line-height: 2;
+  margin: 12px 0 23px;
+  color: #bdcbe4;
+  max-width: 520px;
+}
+
+.hero-buttons {
+  gap: 12px;
+}
+
+.hero-buttons .primary-btn {
+  min-height: 45px;
+  padding: 9px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .nav-container {
+    min-height: 60px;
+  }
+
+  .nav-menu {
+    order: 4;
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    min-height: 440px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+
+  .hero-main-title {
+    font-size: 38px !important;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 45px;
+    padding-bottom: 55px;
+  }
+
+  .hero-image {
+    order: 1;
+  }
+
+  .hero-content {
+    order: 2;
+    text-align: center;
+    justify-self: center;
+  }
+
+  .hero-main-title {
+    font-size: 36px !important;
+    text-align: center !important;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+    margin: 12px auto 22px;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+}
+
+/* ENGLISH */
+html[dir="ltr"] .hero-content {
+  direction: ltr;
+  text-align: left;
+}
+
+html[dir="ltr"] .hero-main-title {
+  direction: ltr !important;
+  text-align: left !important;
+}
