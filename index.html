@@ -5,94 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030817">
   <meta name="description" content="أمانك أونلاين منصة تفاعلية للتوعية بالأمان الرقمي ومكافحة التنمر الإلكتروني وحماية الخصوصية.">
-  <title>أمانك أونلاين | AMANAK</title>
+  <title>أمانك أونلاين | AMANAK ONLINE</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav class="main-navbar">
   <div class="nav-container">
+
     <a class="logo" href="#home">
       <span class="logo-icon"><i class="bi bi-shield-lock-fill"></i></span>
       <span>AMANAK</span>
     </a>
 
     <div class="nav-actions">
-      <button type="button" class="language-btn" id="langBtn">EN</button>
+      <button type="button" class="language-btn" id="langBtn" aria-label="Change language">EN</button>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">
         <i class="bi bi-list"></i>
       </button>
     </div>
 
     <div class="nav-menu" id="mainNav">
-      <a href="#home">الرئيسية</a>
-      <a href="#about">عن المنصة</a>
-      <a href="#services">الخدمات</a>
-      <a href="#tools">الأدوات</a>
-      <a href="#ai">محلل الرسائل</a>
-      <a href="#bullying">مكافحة التنمر</a>
-      <a href="#privacy">الخصوصية</a>
-      <a href="#quiz">الاختبارات</a>
-      <a href="#kids">قسم الأطفال</a>
-      <a href="#achievements">إنجازاتي</a>
+      <a href="#home" data-i18n="navHome">الرئيسية</a>
+      <a href="#about" data-i18n="navAbout">عن المنصة</a>
+      <a href="#services" data-i18n="navServices">الخدمات</a>
+      <a href="#tools" data-i18n="navTools">الأدوات</a>
+      <a href="#ai" data-i18n="navAnalyzer">محلل الرسائل</a>
+      <a href="#bullying" data-i18n="navBullying">مكافحة التنمر</a>
+      <a href="#privacy" data-i18n="navPrivacy">الخصوصية</a>
+      <a href="#quiz" data-i18n="navQuiz">الاختبارات</a>
+      <a href="#kids" data-i18n="navKids">قسم الأطفال</a>
+      <a href="#achievements" data-i18n="navAchievements">إنجازاتي</a>
     </div>
 
-    <a class="nav-cta" href="#quiz">ابدأ الآن</a>
+    <a class="nav-cta" href="#quiz" data-i18n="navStart">ابدأ الآن</a>
   </div>
 </nav>
 
 <header class="hero-section" id="home">
   <div class="hero-bg-glow"></div>
+
   <div class="container hero-content">
     <div class="hero-copy">
+
       <div class="hero-badge">
         <i class="bi bi-shield-check"></i>
-        <span>معًا نحو عالم رقمي آمن</span>
+        <span data-i18n="heroBadge">معًا نحو عالم رقمي آمن</span>
       </div>
 
-      <h1>
+      <h1 data-i18n="heroTitle">
         عالمك الرقمي<br>
         يستحق <span class="gradient-text">حماية أقوى</span>
       </h1>
 
-      <p>
+      <p data-i18n="heroDescription">
         أمانك أونلاين منصة تفاعلية تساعدك على اكتشاف مخاطر الإنترنت،
         ومكافحة التنمر الإلكتروني، وحماية بياناتك، والتعامل بوعي مع العالم الرقمي.
       </p>
 
       <div class="hero-buttons">
-        <a href="#services" class="btn-primary-custom">اكتشف خدماتنا <i class="bi bi-arrow-left"></i></a>
-        <a href="#about" class="btn-outline-custom"><i class="bi bi-play-circle"></i> معرفة المزيد</a>
+        <a href="#services" class="btn-primary-custom">
+          <span data-i18n="heroServices">اكتشف خدماتنا</span>
+          <i class="bi bi-arrow-left"></i>
+        </a>
+
+        <a href="#about" class="btn-outline-custom">
+          <i class="bi bi-play-circle"></i>
+          <span data-i18n="heroMore">معرفة المزيد</span>
+        </a>
       </div>
 
       <div class="hero-stats">
-        <div><i class="bi bi-shield-check"></i><strong>حماية أفضل</strong><small>لبياناتك وهويتك</small></div>
-        <div><i class="bi bi-robot"></i><strong>أدوات ذكية</strong><small>للتوعية والتحليل</small></div>
-        <div><i class="bi bi-graph-up-arrow"></i><strong>تعلّم تفاعلي</strong><small>خطوة بخطوة</small></div>
+        <div>
+          <i class="bi bi-shield-check"></i>
+          <strong data-i18n="stat1Title">حماية أفضل</strong>
+          <small data-i18n="stat1Text">لبياناتك وهويتك</small>
+        </div>
+
+        <div>
+          <i class="bi bi-robot"></i>
+          <strong data-i18n="stat2Title">أدوات ذكية</strong>
+          <small data-i18n="stat2Text">للتوعية والتحليل</small>
+        </div>
+
+        <div>
+          <i class="bi bi-graph-up-arrow"></i>
+          <strong data-i18n="stat3Title">تعلّم تفاعلي</strong>
+          <small data-i18n="stat3Text">خطوة بخطوة</small>
+        </div>
       </div>
     </div>
 
     <div class="hero-image-wrap">
-      <img src="./hero-cyber.jpg" alt="أمانك أونلاين - الحماية الرقمية" onerror="this.style.display='none'">
+      <img src="./hero-cyber.jpg" alt="AMANAK ONLINE Digital Security" onerror="this.style.display='none'">
+
       <div class="hero-placeholder">
         <i class="bi bi-shield-lock-fill"></i>
         <h2>AMANAK</h2>
-        <p>حمايتك تبدأ بوعيك</p>
+        <p data-i18n="heroPlaceholder">حمايتك تبدأ بوعيك</p>
       </div>
     </div>
   </div>
 </header>
 
+<main>
+
 <section class="section-padding" id="about">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">من نحن؟</span>
-      <h2>الأمان الرقمي يبدأ بالمعرفة</h2>
-      <p>
+      <span class="section-tag" data-i18n="aboutTag">من نحن؟</span>
+      <h2 data-i18n="aboutTitle">الأمان الرقمي يبدأ بالمعرفة</h2>
+      <p data-i18n="aboutDescription">
         أمانك أونلاين منصة تعليمية تفاعلية تهدف إلى نشر ثقافة الأمان الرقمي،
         ومساعدة المستخدمين على فهم التهديدات الإلكترونية والتعامل معها.
       </p>
@@ -101,18 +130,20 @@
     <div class="cards-grid three">
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-bullseye"></i></div>
-        <h3>هدفنا</h3>
-        <p>تقديم أدوات ومعلومات عملية تساعد على حماية الخصوصية والبيانات ومواجهة التنمر الإلكتروني.</p>
+        <h3 data-i18n="goalTitle">هدفنا</h3>
+        <p data-i18n="goalText">تقديم أدوات ومعلومات عملية تساعد على حماية الخصوصية والبيانات ومواجهة التنمر الإلكتروني.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-eye"></i></div>
-        <h3>رؤيتنا</h3>
-        <p>مجتمع رقمي أكثر وعيًا وقدرة على استخدام التكنولوجيا بأمان واحترام.</p>
+        <h3 data-i18n="visionTitle">رؤيتنا</h3>
+        <p data-i18n="visionText">مجتمع رقمي أكثر وعيًا وقدرة على استخدام التكنولوجيا بأمان واحترام.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-lightbulb"></i></div>
-        <h3>طريقتنا</h3>
-        <p>التعلم من خلال المحاكاة والاختبارات والأدوات التفاعلية والسيناريوهات الواقعية.</p>
+        <h3 data-i18n="methodTitle">طريقتنا</h3>
+        <p data-i18n="methodText">التعلم من خلال المحاكاة والاختبارات والأدوات التفاعلية والسيناريوهات الواقعية.</p>
       </article>
     </div>
   </div>
@@ -121,34 +152,37 @@
 <section class="section-padding section-alt" id="services">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">ماذا نقدم؟</span>
-      <h2>خدمات تساعدك على الحماية</h2>
+      <span class="section-tag" data-i18n="servicesTag">ماذا نقدم؟</span>
+      <h2 data-i18n="servicesTitle">خدمات تساعدك على الحماية</h2>
     </div>
 
     <div class="cards-grid four">
       <article class="service-card">
         <div class="info-icon"><i class="bi bi-person-lock"></i></div>
-        <h3>حماية الخصوصية</h3>
-        <p>تعلم حماية معلوماتك الشخصية وحساباتك.</p>
-        <a href="#privacy">اكتشف المزيد ←</a>
+        <h3 data-i18n="service1Title">حماية الخصوصية</h3>
+        <p data-i18n="service1Text">تعلم حماية معلوماتك الشخصية وحساباتك.</p>
+        <a href="#privacy" data-i18n="discover">اكتشف المزيد ←</a>
       </article>
+
       <article class="service-card">
         <div class="info-icon"><i class="bi bi-envelope-exclamation"></i></div>
-        <h3>كشف التصيد</h3>
-        <p>تعرف على الرسائل والروابط المشبوهة.</p>
-        <a href="#ai">اكتشف المزيد ←</a>
+        <h3 data-i18n="service2Title">كشف التصيد</h3>
+        <p data-i18n="service2Text">تعرف على الرسائل والروابط المشبوهة.</p>
+        <a href="#ai" data-i18n="discover">اكتشف المزيد ←</a>
       </article>
+
       <article class="service-card">
         <div class="info-icon"><i class="bi bi-heart-pulse"></i></div>
-        <h3>مكافحة التنمر</h3>
-        <p>تعلم كيف تتعامل مع التنمر الإلكتروني.</p>
-        <a href="#bullying">اكتشف المزيد ←</a>
+        <h3 data-i18n="service3Title">مكافحة التنمر</h3>
+        <p data-i18n="service3Text">تعلم كيف تتعامل مع التنمر الإلكتروني.</p>
+        <a href="#bullying" data-i18n="discover">اكتشف المزيد ←</a>
       </article>
+
       <article class="service-card">
         <div class="info-icon"><i class="bi bi-controller"></i></div>
-        <h3>تعليم الأطفال</h3>
-        <p>معلومات مبسطة وأنشطة تعليمية للأطفال.</p>
-        <a href="#kids">اكتشف المزيد ←</a>
+        <h3 data-i18n="service4Title">تعليم الأطفال</h3>
+        <p data-i18n="service4Text">معلومات مبسطة وأنشطة تعليمية للأطفال.</p>
+        <a href="#kids" data-i18n="discover">اكتشف المزيد ←</a>
       </article>
     </div>
   </div>
@@ -157,34 +191,45 @@
 <section class="section-padding" id="tools">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">مختبر الأمان</span>
-      <h2>أدواتك التفاعلية</h2>
+      <span class="section-tag" data-i18n="toolsTag">مختبر الأمان</span>
+      <h2 data-i18n="toolsTitle">أدواتك التفاعلية</h2>
     </div>
 
     <div class="cards-grid two">
+
       <article class="tool-card" id="password">
         <div class="info-icon"><i class="bi bi-key-fill"></i></div>
-        <h3>مختبر كلمات المرور</h3>
-        <label for="passwordInput">أدخل كلمة مرور تجريبية</label>
+        <h3 data-i18n="passwordTitle">مختبر كلمات المرور</h3>
+
+        <label for="passwordInput" data-i18n="passwordLabel">أدخل كلمة مرور تجريبية</label>
+
         <div class="password-wrapper">
           <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="off">
-          <button id="togglePassword" type="button" aria-label="إظهار كلمة المرور"><i class="bi bi-eye"></i></button>
+          <button id="togglePassword" type="button" aria-label="إظهار كلمة المرور">
+            <i class="bi bi-eye"></i>
+          </button>
         </div>
-        <div class="strength-track"><div id="strengthBar"></div></div>
-        <p id="passwordResult">أدخل كلمة مرور لتقييمها</p>
-        <small>لا تكتب كلمة مرورك الحقيقية، استخدم كلمة تجريبية فقط.</small>
+
+        <div class="strength-track">
+          <div id="strengthBar"></div>
+        </div>
+
+        <p id="passwordResult" data-i18n="passwordInitial">أدخل كلمة مرور لتقييمها</p>
+        <small data-i18n="passwordWarning">لا تكتب كلمة مرورك الحقيقية، استخدم كلمة تجريبية فقط.</small>
       </article>
 
       <article class="tool-card">
         <div class="info-icon"><i class="bi bi-clipboard-check"></i></div>
-        <h3>قائمة الأمان</h3>
+        <h3 data-i18n="safetyTitle">قائمة الأمان</h3>
+
         <div class="check-list">
-          <label><input type="checkbox" class="safety-check"><span>أستخدم كلمات مرور قوية.</span></label>
-          <label><input type="checkbox" class="safety-check"><span>لا أشارك بياناتي مع الغرباء.</span></label>
-          <label><input type="checkbox" class="safety-check"><span>أتحقق من الروابط قبل فتحها.</span></label>
-          <label><input type="checkbox" class="safety-check"><span>أحدث التطبيقات ونظام التشغيل.</span></label>
-          <label><input type="checkbox" class="safety-check"><span>أفعل المصادقة الثنائية.</span></label>
+          <label><input type="checkbox" class="safety-check"><span data-i18n="safety1">أستخدم كلمات مرور قوية.</span></label>
+          <label><input type="checkbox" class="safety-check"><span data-i18n="safety2">لا أشارك بياناتي مع الغرباء.</span></label>
+          <label><input type="checkbox" class="safety-check"><span data-i18n="safety3">أتحقق من الروابط قبل فتحها.</span></label>
+          <label><input type="checkbox" class="safety-check"><span data-i18n="safety4">أحدث التطبيقات ونظام التشغيل.</span></label>
+          <label><input type="checkbox" class="safety-check"><span data-i18n="safety5">أفعل المصادقة الثنائية.</span></label>
         </div>
+
         <div class="check-progress">
           <strong id="checkPercent">0%</strong>
           <div class="strength-track"><div id="checkBar"></div></div>
@@ -192,16 +237,19 @@
       </article>
     </div>
 
-    <article class="tool-card phishing-card" id="phishing">
+    <article class="tool-card phishing-card">
       <div class="info-icon"><i class="bi bi-envelope-check"></i></div>
-      <h3>محاكي اكتشاف التصيد</h3>
+      <h3 data-i18n="phishingTitle">محاكي اكتشاف التصيد</h3>
+
       <div class="phishing-message">
-        <h4 id="phishingTitle"></h4>
+        <h4 id="phishingHeading"></h4>
         <p id="phishingText"></p>
       </div>
+
       <div id="phishingOptions" class="choices"></div>
-      <p id="phishingFeedback" class="feedback"></p>
-      <button class="btn-primary-custom" id="nextPhishing">الموقف التالي</button>
+      <p id="phishingFeedback" class="feedback" aria-live="polite"></p>
+
+      <button class="btn-primary-custom" id="nextPhishing" data-i18n="nextSituation">الموقف التالي</button>
     </article>
   </div>
 </section>
@@ -209,21 +257,27 @@
 <section class="section-padding section-alt" id="ai">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">المساعد الذكي</span>
-      <h2>محلل الرسائل المشبوهة</h2>
-      <p>تعرّف على علامات الخطر في الرسائل قبل التفاعل معها.</p>
+      <span class="section-tag" data-i18n="aiTag">المساعد الذكي</span>
+      <h2 data-i18n="aiTitle">محلل الرسائل المشبوهة</h2>
+      <p data-i18n="aiDescription">تعرّف على علامات الخطر في الرسائل قبل التفاعل معها.</p>
     </div>
 
     <div class="tool-card ai-card">
       <div class="info-icon"><i class="bi bi-robot"></i></div>
-      <h3>افحص رسالة مشبوهة</h3>
-      <p>اكتب نصًا تجريبيًا فقط. لا تضع كلمات مرور أو أرقام هواتف أو بيانات شخصية.</p>
-      <textarea id="messageAnalyzer" rows="5" placeholder="الصق نص الرسالة هنا..."></textarea>
-      <button class="btn-primary-custom" id="analyzeMessage">تحليل الرسالة</button>
-      <div id="analysisResult" class="analysis-result" aria-live="polite">
+      <h3 data-i18n="aiCardTitle">افحص رسالة مشبوهة</h3>
+      <p data-i18n="aiInstructions">اكتب نصًا تجريبيًا فقط. لا تضع كلمات مرور أو أرقام هواتف أو بيانات شخصية.</p>
+
+      <textarea id="messageAnalyzer" rows="5" data-placeholder="messagePlaceholder" placeholder="الصق نص الرسالة هنا..."></textarea>
+
+      <button class="btn-primary-custom" id="analyzeMessage" data-i18n="analyzeButton">تحليل الرسالة</button>
+
+      <div id="analysisResult" class="analysis-result" aria-live="polite" data-i18n="analysisInitial">
         ستظهر هنا مؤشرات الخطر بعد الفحص.
       </div>
-      <small>هذه النسخة تعرض فحصًا أوليًا قائمًا على مؤشرات نصية، وليست خدمة ذكاء اصطناعي متصلة. يتطلب التحليل الذكي الحقيقي ربط خادم آمن بخدمة AI.</small>
+      
+      <small data-i18n="aiDisclaimer">
+        هذه النسخة تعرض فحصًا أوليًا قائمًا على مؤشرات نصية، وليست خدمة ذكاء اصطناعي متصلة.
+      </small>
     </div>
   </div>
 </section>
@@ -231,38 +285,42 @@
 <section class="section-padding" id="bullying">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">معًا ضد التنمر</span>
-      <h2>مكافحة التنمر الإلكتروني</h2>
-      <p>التنمر الإلكتروني ليس مزاحًا. من حق كل شخص أن يشعر بالأمان والاحترام على الإنترنت.</p>
+      <span class="section-tag" data-i18n="bullyingTag">معًا ضد التنمر</span>
+      <h2 data-i18n="bullyingTitle">مكافحة التنمر الإلكتروني</h2>
+      <p data-i18n="bullyingDescription">التنمر الإلكتروني ليس مزاحًا. من حق كل شخص أن يشعر بالأمان والاحترام على الإنترنت.</p>
     </div>
 
     <div class="cards-grid three">
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-chat-square-heart"></i></div>
-        <h3>لا ترد بالإساءة</h3>
-        <p>حافظ على هدوئك، ولا تدخل في تبادل للتهديدات أو الإهانات.</p>
+        <h3 data-i18n="bully1Title">لا ترد بالإساءة</h3>
+        <p data-i18n="bully1Text">حافظ على هدوئك، ولا تدخل في تبادل للتهديدات أو الإهانات.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-camera"></i></div>
-        <h3>احتفظ بالأدلة</h3>
-        <p>احتفظ بما يثبت الإساءة بطريقة آمنة، ولا تنشره للآخرين.</p>
+        <h3 data-i18n="bully2Title">احتفظ بالأدلة</h3>
+        <p data-i18n="bully2Text">احتفظ بما يثبت الإساءة بطريقة آمنة، ولا تنشره للآخرين.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-shield-fill-check"></i></div>
-        <h3>احظر وأبلغ</h3>
-        <p>استخدم أدوات الحظر والإبلاغ داخل المنصة، واطلب المساعدة من شخص موثوق.</p>
+        <h3 data-i18n="bully3Title">احظر وأبلغ</h3>
+        <p data-i18n="bully3Text">استخدم أدوات الحظر والإبلاغ داخل المنصة، واطلب المساعدة من شخص موثوق.</p>
       </article>
     </div>
 
     <article class="tool-card bullying-scenario">
-      <h3>موقف تفاعلي: ماذا ستفعل؟</h3>
-      <p>شخص يرسل لك تعليقات جارحة بشكل متكرر على حسابك. ما التصرف الأنسب؟</p>
+      <h3 data-i18n="bullyScenarioTitle">موقف تفاعلي: ماذا ستفعل؟</h3>
+      <p data-i18n="bullyScenarioText">شخص يرسل لك تعليقات جارحة بشكل متكرر على حسابك. ما التصرف الأنسب؟</p>
+
       <div class="choices" id="bullyingOptions">
-        <button class="choice-btn" data-correct="false">أرد عليه بإهانات أقوى.</button>
-        <button class="choice-btn" data-correct="true">أحتفظ بالأدلة وأحظره وأبلغ عنه وأطلب المساعدة.</button>
-        <button class="choice-btn" data-correct="false">أنشر بياناته الشخصية للانتقام.</button>
+        <button class="choice-btn" data-correct="false" data-i18n="bullyOption1">أرد عليه بإهانات أقوى.</button>
+        <button class="choice-btn" data-correct="true" data-i18n="bullyOption2">أحتفظ بالأدلة وأحظره وأبلغ عنه وأطلب المساعدة.</button>
+        <button class="choice-btn" data-correct="false" data-i18n="bullyOption3">أنشر بياناته الشخصية للانتقام.</button>
       </div>
-      <p id="bullyingFeedback" class="feedback"></p>
+
+      <p id="bullyingFeedback" class="feedback" aria-live="polite"></p>
     </article>
   </div>
 </section>
@@ -270,25 +328,28 @@
 <section class="section-padding section-alt" id="privacy">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">مركز الحماية</span>
-      <h2>مركز حماية الخصوصية</h2>
-      <p>راجع عاداتك الرقمية وتأكد من اهتمامك بإعدادات حساباتك.</p>
+      <span class="section-tag" data-i18n="privacyTag">مركز الحماية</span>
+      <h2 data-i18n="privacyTitle">مركز حماية الخصوصية</h2>
+      <p data-i18n="privacyDescription">راجع عاداتك الرقمية وتأكد من اهتمامك بإعدادات حساباتك.</p>
     </div>
 
     <div class="tool-card">
-      <h3><i class="bi bi-shield-lock"></i> قائمة مراجعة الخصوصية</h3>
+      <h3><i class="bi bi-shield-lock"></i> <span data-i18n="privacyChecklistTitle">قائمة مراجعة الخصوصية</span></h3>
+
       <div class="check-list">
-        <label><input type="checkbox" class="privacy-check"><span>أراجع من يستطيع رؤية منشوراتي.</span></label>
-        <label><input type="checkbox" class="privacy-check"><span>أراجع التطبيقات المتصلة بحساباتي.</span></label>
-        <label><input type="checkbox" class="privacy-check"><span>أستخدم المصادقة الثنائية.</span></label>
-        <label><input type="checkbox" class="privacy-check"><span>لا أشارك موقعي مع أشخاص غير موثوقين.</span></label>
-        <label><input type="checkbox" class="privacy-check"><span>أراجع أذونات الكاميرا والميكروفون.</span></label>
+        <label><input type="checkbox" class="privacy-check"><span data-i18n="privacy1">أراجع من يستطيع رؤية منشوراتي.</span></label>
+        <label><input type="checkbox" class="privacy-check"><span data-i18n="privacy2">أراجع التطبيقات المتصلة بحساباتي.</span></label>
+        <label><input type="checkbox" class="privacy-check"><span data-i18n="privacy3">أستخدم المصادقة الثنائية.</span></label>
+        <label><input type="checkbox" class="privacy-check"><span data-i18n="privacy4">لا أشارك موقعي مع أشخاص غير موثوقين.</span></label>
+        <label><input type="checkbox" class="privacy-check"><span data-i18n="privacy5">أراجع أذونات الكاميرا والميكروفون.</span></label>
       </div>
+
       <div class="check-progress">
         <strong id="privacyPercent">0%</strong>
         <div class="strength-track"><div id="privacyBar"></div></div>
       </div>
-      <p id="privacyMessage" class="feedback">ابدأ مراجعة إعدادات الخصوصية.</p>
+
+      <p id="privacyMessage" class="feedback" data-i18n="privacyInitial">ابدأ مراجعة إعدادات الخصوصية.</p>
     </div>
   </div>
 </section>
@@ -296,16 +357,18 @@
 <section class="section-padding" id="quiz">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">تحدي المعرفة</span>
-      <h2>اختبر وعيك الرقمي</h2>
-      <p>أسئلة تعليمية تساعدك على اكتساب مهارات الأمان الرقمي.</p>
+      <span class="section-tag" data-i18n="quizTag">تحدي المعرفة</span>
+      <h2 data-i18n="quizTitle">اختبر وعيك الرقمي</h2>
+      <p data-i18n="quizDescription">أسئلة تعليمية تساعدك على اكتساب مهارات الأمان الرقمي.</p>
     </div>
 
     <div class="quiz-container">
+
       <div id="quizStart" class="quiz-start">
-        <h3>اختبار الوعي الرقمي</h3>
-        <p>خمسة أسئلة تتدرج في المستوى حسب تقدمك.</p>
-        <button class="btn-primary-custom" id="startQuiz">ابدأ الاختبار</button>
+        <div class="info-icon"><i class="bi bi-patch-question"></i></div>
+        <h3 data-i18n="quizStartTitle">اختبار الوعي الرقمي</h3>
+        <p data-i18n="quizStartText">خمسة أسئلة تتدرج في المستوى حسب تقدمك.</p>
+        <button class="btn-primary-custom" id="startQuiz" data-i18n="startQuiz">ابدأ الاختبار</button>
       </div>
 
       <div id="quizArea" class="d-none">
@@ -313,20 +376,22 @@
           <span id="quizCounter">السؤال 1 من 5</span>
           <span><i class="bi bi-star-fill"></i> <span id="quizScore">0</span></span>
         </div>
+
         <div class="quiz-progress"><div id="quizProgressBar"></div></div>
         <h3 id="quizQuestion"></h3>
         <div id="quizOptions" class="choices"></div>
-        <p id="quizFeedback" class="feedback"></p>
-        <button id="nextQuestion" class="btn-primary-custom" disabled>السؤال التالي</button>
+        <p id="quizFeedback" class="feedback" aria-live="polite"></p>
+        <button id="nextQuestion" class="btn-primary-custom" disabled data-i18n="nextQuestion">السؤال التالي</button>
       </div>
 
       <div id="quizResult" class="quiz-result d-none">
         <div class="info-icon"><i class="bi bi-trophy-fill"></i></div>
-        <h3>انتهى الاختبار!</h3>
+        <h3 data-i18n="quizFinished">انتهى الاختبار!</h3>
         <p id="resultMessage"></p>
         <div class="final-score"><strong id="finalScore">0</strong> / 5</div>
-        <button id="restartQuiz" class="btn-primary-custom">إعادة الاختبار</button>
+        <button id="restartQuiz" class="btn-primary-custom" data-i18n="restartQuiz">إعادة الاختبار</button>
       </div>
+
     </div>
   </div>
 </section>
@@ -334,37 +399,41 @@
 <section class="section-padding section-alt" id="kids">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">عالم الصغار</span>
-      <h2>قسم مخصص للأطفال</h2>
-      <p>تعلم مبسط يساعد الأطفال على استخدام الإنترنت بطريقة أكثر أمانًا.</p>
+      <span class="section-tag" data-i18n="kidsTag">عالم الصغار</span>
+      <h2 data-i18n="kidsTitle">قسم مخصص للأطفال</h2>
+      <p data-i18n="kidsDescription">تعلم مبسط يساعد الأطفال على استخدام الإنترنت بطريقة أكثر أمانًا.</p>
     </div>
 
     <div class="cards-grid three">
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-person-lock"></i></div>
-        <h3>بياناتي سرّي</h3>
-        <p>لا تشارك اسمك الكامل أو عنوانك أو كلمة مرورك مع الغرباء.</p>
+        <h3 data-i18n="kids1Title">بياناتي سرّي</h3>
+        <p data-i18n="kids1Text">لا تشارك اسمك الكامل أو عنوانك أو كلمة مرورك مع الغرباء.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-link"></i></div>
-        <h3>اسأل قبل الضغط</h3>
-        <p>إذا وصلك رابط غريب، لا تفتحه قبل سؤال شخص بالغ تثق به.</p>
+        <h3 data-i18n="kids2Title">اسأل قبل الضغط</h3>
+        <p data-i18n="kids2Text">إذا وصلك رابط غريب، لا تفتحه قبل سؤال شخص بالغ تثق به.</p>
       </article>
+
       <article class="info-card">
         <div class="info-icon"><i class="bi bi-heart"></i></div>
-        <h3>كن لطيفًا</h3>
-        <p>احترم الآخرين على الإنترنت، وأخبر شخصًا بالغًا إذا تعرضت للإزعاج.</p>
+        <h3 data-i18n="kids3Title">كن لطيفًا</h3>
+        <p data-i18n="kids3Text">احترم الآخرين على الإنترنت، وأخبر شخصًا بالغًا إذا تعرضت للإزعاج.</p>
       </article>
     </div>
 
     <div class="tool-card kids-game">
-      <h3>لعبة القرار الآمن</h3>
-      <p>شخص لا تعرفه يطلب منك صورتك وعنوانك. ماذا تفعل؟</p>
+      <h3 data-i18n="kidsGameTitle">لعبة القرار الآمن</h3>
+      <p data-i18n="kidsGameText">شخص لا تعرفه يطلب منك صورتك وعنوانك. ماذا تفعل؟</p>
+
       <div class="choices">
-        <button class="choice-btn" data-kid="wrong">أرسل له المعلومات.</button>
-        <button class="choice-btn" data-kid="right">لا أرسلها وأخبر شخصًا بالغًا أثق به.</button>
+        <button class="choice-btn" data-kid="wrong" data-i18n="kidsWrong">أرسل له المعلومات.</button>
+        <button class="choice-btn" data-kid="right" data-i18n="kidsRight">لا أرسلها وأخبر شخصًا بالغًا أثق به.</button>
       </div>
-      <p id="kidsFeedback" class="feedback"></p>
+
+      <p id="kidsFeedback" class="feedback" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -372,19 +441,22 @@
 <section class="section-padding" id="scenario">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">ماذا ستفعل؟</span>
-      <h2>اتخذ القرار الصحيح</h2>
+      <span class="section-tag" data-i18n="scenarioTag">ماذا ستفعل؟</span>
+      <h2 data-i18n="scenarioTitle">اتخذ القرار الصحيح</h2>
     </div>
 
     <div class="scenario-card">
       <div class="info-icon"><i class="bi bi-chat-dots-fill"></i></div>
-      <h3>وصلك رابط من شخص لا تعرفه ويطلب منك تسجيل الدخول إلى حسابك. ماذا تفعل؟</h3>
+
+      <h3 data-i18n="scenarioQuestion">وصلك رابط من شخص لا تعرفه ويطلب منك تسجيل الدخول إلى حسابك. ماذا تفعل؟</h3>
+
       <div id="scenarioOptions" class="choices">
-        <button class="choice-btn" data-correct="false" data-feedback="لا تسجل الدخول من خلال روابط مجهولة.">أفتح الرابط وأسجل الدخول.</button>
-        <button class="choice-btn" data-correct="true" data-feedback="أحسنت! تحقق من الموقع الرسمي بنفسك.">أتجاهل الرابط وأتحقق من الموقع الرسمي.</button>
-        <button class="choice-btn" data-correct="false" data-feedback="لا ترسل بياناتك الشخصية لأي شخص مجهول.">أرسل بياناتي للشخص ليتأكد منها.</button>
+        <button class="choice-btn" data-correct="false" data-i18n="scenarioOption1">أفتح الرابط وأسجل الدخول.</button>
+        <button class="choice-btn" data-correct="true" data-i18n="scenarioOption2">أتجاهل الرابط وأتحقق من الموقع الرسمي.</button>
+        <button class="choice-btn" data-correct="false" data-i18n="scenarioOption3">أرسل بياناتي للشخص ليتأكد منها.</button>
       </div>
-      <p id="scenarioFeedback" class="feedback"></p>
+
+      <p id="scenarioFeedback" class="feedback" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -392,30 +464,30 @@
 <section class="section-padding section-alt" id="emergency">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">مركز المساعدة</span>
-      <h2>ماذا تفعل في حالة الطوارئ؟</h2>
+      <span class="section-tag" data-i18n="emergencyTag">مركز المساعدة</span>
+      <h2 data-i18n="emergencyTitle">ماذا تفعل في حالة الطوارئ؟</h2>
     </div>
 
     <div class="cards-grid two">
       <article class="emergency-card">
         <div class="info-icon"><i class="bi bi-person-exclamation"></i></div>
-        <h3>تم اختراق حسابك</h3>
+        <h3 data-i18n="emergency1Title">تم اختراق حسابك</h3>
         <ul>
-          <li>غيّر كلمة المرور من الموقع الرسمي.</li>
-          <li>سجّل الخروج من الأجهزة غير المعروفة.</li>
-          <li>فعّل المصادقة الثنائية.</li>
-          <li>تواصل مع دعم الخدمة.</li>
+          <li data-i18n="emergency1a">غيّر كلمة المرور من الموقع الرسمي.</li>
+          <li data-i18n="emergency1b">سجّل الخروج من الأجهزة غير المعروفة.</li>
+          <li data-i18n="emergency1c">فعّل المصادقة الثنائية.</li>
+          <li data-i18n="emergency1d">تواصل مع دعم الخدمة.</li>
         </ul>
       </article>
 
       <article class="emergency-card">
         <div class="info-icon"><i class="bi bi-link-45deg"></i></div>
-        <h3>ضغطت على رابط مشبوه</h3>
+        <h3 data-i18n="emergency2Title">ضغطت على رابط مشبوه</h3>
         <ul>
-          <li>لا تدخل أي بيانات إضافية.</li>
-          <li>أغلق الصفحة المشبوهة.</li>
-          <li>غيّر كلمات المرور إذا أدخلتها.</li>
-          <li>افحص جهازك بأداة حماية موثوقة.</li>
+          <li data-i18n="emergency2a">لا تدخل أي بيانات إضافية.</li>
+          <li data-i18n="emergency2b">أغلق الصفحة المشبوهة.</li>
+          <li data-i18n="emergency2c">غيّر كلمات المرور إذا أدخلتها.</li>
+          <li data-i18n="emergency2d">افحص جهازك بأداة حماية موثوقة.</li>
         </ul>
       </article>
     </div>
@@ -425,42 +497,72 @@
 <section class="section-padding" id="achievements">
   <div class="container">
     <div class="section-heading">
-      <span class="section-tag">رحلتك</span>
-      <h2>إنجازاتك في AMANAK</h2>
-      <p>يتم حفظ تقدمك على هذا الجهاز.</p>
+      <span class="section-tag" data-i18n="achievementsTag">رحلتك</span>
+      <h2 data-i18n="achievementsTitle">إنجازاتك في AMANAK</h2>
+      <p data-i18n="achievementsDescription">يتم حفظ تقدمك على هذا الجهاز.</p>
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><i class="bi bi-star-fill"></i><strong id="totalPoints">0</strong><span>النقاط</span></div>
-      <div class="stat-card"><i class="bi bi-check2-circle"></i><strong id="completedQuizzes">0</strong><span>اختبارات مكتملة</span></div>
-      <div class="stat-card"><i class="bi bi-award-fill"></i><strong id="badgeCount">0</strong><span>الإنجازات</span></div>
+      <div class="stat-card">
+        <i class="bi bi-star-fill"></i>
+        <strong id="totalPoints">0</strong>
+        <span data-i18n="pointsLabel">النقاط</span>
+      </div>
+
+      <div class="stat-card">
+        <i class="bi bi-check2-circle"></i>
+        <strong id="completedQuizzes">0</strong>
+        <span data-i18n="testsLabel">اختبارات مكتملة</span>
+      </div>
+
+      <div class="stat-card">
+        <i class="bi bi-award-fill"></i>
+        <strong id="badgeCount">0</strong>
+        <span data-i18n="badgesLabel">الإنجازات</span>
+      </div>
     </div>
 
     <div id="badgesGrid" class="badges-grid">
-      <div class="badge-item locked"><i class="bi bi-shield-check"></i><span>بداية آمنة</span></div>
-      <div class="badge-item locked"><i class="bi bi-lightning-charge"></i><span>خبير الوعي</span></div>
-      <div class="badge-item locked"><i class="bi bi-trophy"></i><span>بطل الأمان</span></div>
+      <div class="badge-item locked" id="badgeFirst">
+        <i class="bi bi-shield-check"></i>
+        <span data-i18n="badgeFirst">بداية آمنة</span>
+      </div>
+
+      <div class="badge-item locked" id="badgeExpert">
+        <i class="bi bi-lightning-charge"></i>
+        <span data-i18n="badgeExpert">خبير الوعي</span>
+      </div>
+
+      <div class="badge-item locked" id="badgeHero">
+        <i class="bi bi-trophy"></i>
+        <span data-i18n="badgeHero">بطل الأمان</span>
+      </div>
     </div>
 
     <div class="certificate-box">
       <div class="info-icon"><i class="bi bi-patch-check-fill"></i></div>
-      <h3>شهادة الوعي الرقمي</h3>
-      <p>أدخل اسمك للحصول على شهادة إتمام تعليمية.</p>
+      <h3 data-i18n="certificateTitle">شهادة الوعي الرقمي</h3>
+      <p data-i18n="certificateDescription">أدخل اسمك للحصول على شهادة إتمام تعليمية.</p>
+
       <div class="certificate-form">
-        <input type="text" id="studentName" placeholder="اكتب اسمك هنا" maxlength="60">
-        <button class="btn-primary-custom" id="certificateBtn">إنشاء الشهادة</button>
+        <input type="text" id="studentName" maxlength="60" data-placeholder="namePlaceholder" placeholder="اكتب اسمك هنا">
+        <button class="btn-primary-custom" id="certificateBtn" data-i18n="certificateButton">إنشاء الشهادة</button>
       </div>
+
       <p id="certificateMessage" class="feedback"></p>
+      <div id="certificateArea"></div>
     </div>
   </div>
 </section>
 
+</main>
+
 <section class="cta-section">
   <div class="container">
     <i class="bi bi-shield-lock-fill"></i>
-    <h2>خليك واعي.. خليك في أمان</h2>
-    <p>ابدأ رحلتك نحو استخدام أكثر أمانًا للتكنولوجيا.</p>
-    <a href="#quiz" class="btn-light">ابدأ رحلتك الآن</a>
+    <h2 data-i18n="ctaTitle">خليك واعي.. خليك في أمان</h2>
+    <p data-i18n="ctaText">ابدأ رحلتك نحو استخدام أكثر أمانًا للتكنولوجيا.</p>
+    <a href="#quiz" class="btn-light" data-i18n="ctaButton">ابدأ رحلتك الآن</a>
   </div>
 </section>
 
@@ -470,13 +572,15 @@
       <span class="logo-icon"><i class="bi bi-shield-lock-fill"></i></span>
       <span>AMANAK</span>
     </a>
-    <p>معًا نحو عالم رقمي أكثر أمانًا ووعيًا.</p>
-    <p>© 2026 AMANAK - أمانك أونلاين</p>
-    <a href="#home">العودة للأعلى</a>
+
+    <p data-i18n="footerText">معًا نحو عالم رقمي أكثر أمانًا ووعيًا.</p>
+    <p>© 2026 AMANAK ONLINE</p>
+    <a href="#home" data-i18n="backTop">العودة للأعلى</a>
   </div>
 </footer>
 
-<div id="toast" class="toast-message" role="status"></div>
+<div id="toast" class="toast-message" role="status" aria-live="polite"></div>
+
 <script src="script.js"></script>
 </body>
 </html>
