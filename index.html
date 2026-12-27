@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#030817">
-  <meta name="description" content="أمانك أونلاين منصة تفاعلية للتوعية بالأمان الرقمي وحماية الخصوصية ومكافحة التنمر الإلكتروني والاحتيال.">
+  <meta name="description" content="AMANAK ONLINE - منصة للتوعية بالأمان الرقمي وحماية الخصوصية.">
   <title>أمانك أونلاين | AMANAK ONLINE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,436 +16,215 @@
 
 <header class="header">
   <nav class="navbar container">
-    <a href="#home" class="logo">
-      <span class="logo-icon">🛡️</span>
-      <span>AMANAK<span class="logo-highlight">.</span></span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-
+    <a href="#home" class="logo"><span>🛡️</span> AMANAK<span class="logo-highlight">.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home">الرئيسية</a></li>
-      <li><a href="#about">عن المنصة</a></li>
-      <li><a href="#services">خدماتنا</a></li>
-      <li><a href="#assistant">المساعد الذكي</a></li>
-      <li><a href="#bullying">التنمر الإلكتروني</a></li>
-      <li><a href="#quiz">اختبر نفسك</a></li>
-      <li><a href="#emergency">الطوارئ</a></li>
-      <li><a href="#achievements">إنجازاتي</a></li>
+      <li><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+      <li><a href="#about" data-ar="عن المنصة" data-en="About">عن المنصة</a></li>
+      <li><a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a></li>
+      <li><a href="#assistant" data-ar="المساعد الذكي" data-en="Message Analyzer">المساعد الذكي</a></li>
+      <li><a href="#bullying" data-ar="التنمر الإلكتروني" data-en="Cyberbullying">التنمر الإلكتروني</a></li>
+      <li><a href="#quiz" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a></li>
+      <li><a href="#emergency" data-ar="الطوارئ" data-en="Emergency">الطوارئ</a></li>
+      <li><a href="#achievements" data-ar="إنجازاتي" data-en="Achievements">إنجازاتي</a></li>
     </ul>
-
     <button class="language-btn" id="languageBtn">EN</button>
   </nav>
 </header>
 
 <main>
-  <!-- HERO -->
   <section class="hero" id="home">
-    <div class="hero-glow glow-one"></div>
-    <div class="hero-glow glow-two"></div>
-
     <div class="container hero-content">
       <div class="hero-text">
-        <span class="hero-label">✦ YOUR DIGITAL SAFETY MATTERS</span>
-        <h1>
-          عالمك الرقمي يستحق
-          <span class="gradient-text">حماية أقوى</span>
-        </h1>
-        <p>
-          اكتشف مخاطر الإنترنت، واحمِ خصوصيتك، وتعلم كيف تتعامل مع الاحتيال
-          والتنمر الإلكتروني من خلال تجربة تعليمية تفاعلية.
-        </p>
+        <span class="hero-label" data-ar="✦ أمانك الرقمي مسؤوليتنا" data-en="✦ YOUR DIGITAL SAFETY MATTERS">✦ أمانك الرقمي مسؤوليتنا</span>
+        <h1><span data-ar="عالمك الرقمي يستحق" data-en="Your Digital World Deserves">عالمك الرقمي يستحق</span> <span class="gradient-text" data-ar="حماية أقوى" data-en="Stronger Protection">حماية أقوى</span></h1>
+        <p data-ar="اكتشف مخاطر الإنترنت، واحمِ خصوصيتك، وتعلم كيف تتعامل مع الاحتيال والتنمر الإلكتروني من خلال تجربة تعليمية تفاعلية." data-en="Discover online risks, protect your privacy, and learn how to deal with scams and cyberbullying through an interactive learning experience.">اكتشف مخاطر الإنترنت، واحمِ خصوصيتك، وتعلم كيف تتعامل مع الاحتيال والتنمر الإلكتروني من خلال تجربة تعليمية تفاعلية.</p>
         <div class="hero-buttons">
-          <a href="#services" class="btn btn-primary">اكتشف المنصة ←</a>
-          <a href="#quiz" class="btn btn-outline">اختبر معلوماتك</a>
+          <a href="#services" class="btn btn-primary" data-ar="اكتشف المنصة ←" data-en="Explore the Platform →">اكتشف المنصة ←</a>
+          <a href="#quiz" class="btn btn-outline" data-ar="اختبر معلوماتك" data-en="Test Your Knowledge">اختبر معلوماتك</a>
         </div>
-
         <div class="hero-stats">
-          <div><strong>01</strong><small>تعلم وتوعية</small></div>
-          <div><strong>02</strong><small>تجارب تفاعلية</small></div>
-          <div><strong>03</strong><small>حماية وخصوصية</small></div>
+          <div><strong>01</strong><small data-ar="تعلم وتوعية" data-en="Learning & Awareness">تعلم وتوعية</small></div>
+          <div><strong>02</strong><small data-ar="تجارب تفاعلية" data-en="Interactive Activities">تجارب تفاعلية</small></div>
+          <div><strong>03</strong><small data-ar="حماية وخصوصية" data-en="Safety & Privacy">حماية وخصوصية</small></div>
         </div>
       </div>
-
       <div class="hero-visual">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="security-shield">
-          <div class="shield-inner">🛡️</div>
-        </div>
-        <div class="floating-card float-top">
-          <span>🔒</span>
-          <div><b>حماية الخصوصية</b><small>Privacy Protection</small></div>
-        </div>
-        <div class="floating-card float-bottom">
-          <span>✓</span>
-          <div><b>وعي رقمي أقوى</b><small>Digital Awareness</small></div>
-        </div>
+        <img src="hero-cyber.jpg" alt="صورة الأمان الرقمي" class="hero-image">
       </div>
     </div>
   </section>
 
-  <!-- ABOUT -->
   <section class="section" id="about">
     <div class="container">
       <div class="section-heading">
         <span>ABOUT AMANAK</span>
-        <h2>ما هو أمانك أونلاين؟</h2>
-        <p>منصة تعليمية تفاعلية تهدف إلى بناء مجتمع رقمي أكثر أمانًا ووعيًا.</p>
+        <h2 data-ar="ما هو أمانك أونلاين؟" data-en="What is AMANAK ONLINE?">ما هو أمانك أونلاين؟</h2>
+        <p data-ar="منصة تعليمية تفاعلية تهدف إلى بناء مجتمع رقمي أكثر أمانًا ووعيًا." data-en="An interactive educational platform that aims to build a safer and more aware digital community.">منصة تعليمية تفاعلية تهدف إلى بناء مجتمع رقمي أكثر أمانًا ووعيًا.</p>
       </div>
-
       <div class="about-box">
         <div class="about-icon">💻</div>
         <div>
-          <h3>معرفة تحميك.. ووعي يصنع الفرق</h3>
-          <p>
-            نقدم تجربة تعليمية تجمع بين التوعية والتطبيق العملي،
-            لمساعدة المستخدمين على حماية بياناتهم وحساباتهم،
-            والتعرف على المخاطر الرقمية والتعامل معها بطريقة صحيحة.
-          </p>
+          <h3 data-ar="معرفة تحميك.. ووعي يصنع الفرق" data-en="Knowledge protects you. Awareness makes a difference.">معرفة تحميك.. ووعي يصنع الفرق</h3>
+          <p data-ar="نقدم تجربة تعليمية تجمع بين التوعية والتطبيق العملي، لمساعدة المستخدمين على حماية بياناتهم وحساباتهم والتعرف على المخاطر الرقمية والتعامل معها بطريقة صحيحة." data-en="We provide an educational experience combining awareness and practical activities to help users protect their data and accounts and respond safely to digital risks.">نقدم تجربة تعليمية تجمع بين التوعية والتطبيق العملي، لمساعدة المستخدمين على حماية بياناتهم وحساباتهم والتعرف على المخاطر الرقمية والتعامل معها بطريقة صحيحة.</p>
         </div>
-        <div class="about-decoration">01</div>
       </div>
-
       <div class="feature-grid">
-        <article class="mini-card">
-          <span>🎯</span><h3>رسالتنا</h3>
-          <p>نشر ثقافة الاستخدام الآمن والمسؤول للتكنولوجيا.</p>
-        </article>
-        <article class="mini-card">
-          <span>🌍</span><h3>رؤيتنا</h3>
-          <p>مجتمع واعٍ قادر على حماية نفسه في العالم الرقمي.</p>
-        </article>
-        <article class="mini-card">
-          <span>💡</span><h3>ابتكارنا</h3>
-          <p>تحويل التعلم النظري إلى مواقف وتجارب تفاعلية.</p>
-        </article>
+        <article class="mini-card"><span>🎯</span><h3 data-ar="رسالتنا" data-en="Our Mission">رسالتنا</h3><p data-ar="نشر ثقافة الاستخدام الآمن والمسؤول للتكنولوجيا." data-en="Promoting safe and responsible use of technology.">نشر ثقافة الاستخدام الآمن والمسؤول للتكنولوجيا.</p></article>
+        <article class="mini-card"><span>🌍</span><h3 data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h3><p data-ar="مجتمع واعٍ قادر على حماية نفسه في العالم الرقمي." data-en="A community able to protect itself in the digital world.">مجتمع واعٍ قادر على حماية نفسه في العالم الرقمي.</p></article>
+        <article class="mini-card"><span>💡</span><h3 data-ar="ابتكارنا" data-en="Our Innovation">ابتكارنا</h3><p data-ar="تحويل التعلم النظري إلى مواقف وتجارب تفاعلية." data-en="Turning theory into interactive learning experiences.">تحويل التعلم النظري إلى مواقف وتجارب تفاعلية.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
   <section class="section section-alt" id="services">
     <div class="container">
       <div class="section-heading">
         <span>OUR SERVICES</span>
-        <h2>اكتشف عالم الأمان الرقمي</h2>
-        <p>مجموعة من الأدوات والخدمات لمساعدتك على استخدام الإنترنت بأمان.</p>
+        <h2 data-ar="اكتشف عالم الأمان الرقمي" data-en="Explore Digital Safety">اكتشف عالم الأمان الرقمي</h2>
+        <p data-ar="أدوات وخدمات تساعدك على استخدام الإنترنت بأمان." data-en="Tools and services that help you use the internet safely.">أدوات وخدمات تساعدك على استخدام الإنترنت بأمان.</p>
       </div>
-
       <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon icon-purple">🎣</div>
-          <span class="card-number">01</span>
-          <h3>كشف الاحتيال الإلكتروني</h3>
-          <p>تعرف على علامات الرسائل والروابط الاحتيالية وكيفية تجنبها.</p>
-          <a href="#assistant">جرب الأداة ←</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon icon-blue">🔐</div>
-          <span class="card-number">02</span>
-          <h3>حماية الحسابات</h3>
-          <p>تعلم إنشاء كلمات مرور قوية وتفعيل وسائل الحماية الإضافية.</p>
-          <a href="#password">جرب الأداة ←</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon icon-cyan">👤</div>
-          <span class="card-number">03</span>
-          <h3>الخصوصية الرقمية</h3>
-          <p>تعرف على طرق حماية صورك ومعلوماتك وبياناتك الشخصية.</p>
-          <a href="#privacy">اكتشف المزيد ←</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon icon-pink">💬</div>
-          <span class="card-number">04</span>
-          <h3>مكافحة التنمر الإلكتروني</h3>
-          <p>تعلم التصرف الصحيح عند التعرض للإساءة عبر الإنترنت.</p>
-          <a href="#bullying">اكتشف المزيد ←</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon icon-green">🧠</div>
-          <span class="card-number">05</span>
-          <h3>التعلم التفاعلي</h3>
-          <p>اختبر معلوماتك من خلال أسئلة ومواقف واقعية.</p>
-          <a href="#quiz">ابدأ الاختبار ←</a>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon icon-orange">🚨</div>
-          <span class="card-number">06</span>
-          <h3>مركز الطوارئ الرقمية</h3>
-          <p>تعرف على الخطوات الأولى للتعامل مع المشكلات الرقمية.</p>
-          <a href="#emergency">اكتشف المزيد ←</a>
-        </article>
+        <article class="service-card"><div class="service-icon">🎣</div><span class="card-number">01</span><h3 data-ar="كشف الاحتيال الإلكتروني" data-en="Scam Awareness">كشف الاحتيال الإلكتروني</h3><p data-ar="تعرف على علامات الرسائل والروابط الاحتيالية وكيفية تجنبها." data-en="Learn to recognize suspicious messages and links.">تعرف على علامات الرسائل والروابط الاحتيالية وكيفية تجنبها.</p><a href="#assistant" data-ar="جرب الأداة ←" data-en="Try the tool →">جرب الأداة ←</a></article>
+        <article class="service-card"><div class="service-icon">🔐</div><span class="card-number">02</span><h3 data-ar="حماية الحسابات" data-en="Account Protection">حماية الحسابات</h3><p data-ar="تعلم إنشاء كلمات مرور قوية وتفعيل وسائل الحماية الإضافية." data-en="Learn about strong passwords and extra security.">تعلم إنشاء كلمات مرور قوية وتفعيل وسائل الحماية الإضافية.</p><a href="#password" data-ar="جرب الأداة ←" data-en="Try the tool →">جرب الأداة ←</a></article>
+        <article class="service-card"><div class="service-icon">👤</div><span class="card-number">03</span><h3 data-ar="الخصوصية الرقمية" data-en="Digital Privacy">الخصوصية الرقمية</h3><p data-ar="تعرف على طرق حماية صورك ومعلوماتك وبياناتك الشخصية." data-en="Learn how to protect your photos and personal information.">تعرف على طرق حماية صورك ومعلوماتك وبياناتك الشخصية.</p><a href="#privacy" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a></article>
+        <article class="service-card"><div class="service-icon">💬</div><span class="card-number">04</span><h3 data-ar="مكافحة التنمر الإلكتروني" data-en="Stop Cyberbullying">مكافحة التنمر الإلكتروني</h3><p data-ar="تعلم التصرف الصحيح عند التعرض للإساءة عبر الإنترنت." data-en="Learn what to do when facing online abuse.">تعلم التصرف الصحيح عند التعرض للإساءة عبر الإنترنت.</p><a href="#bullying" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a></article>
+        <article class="service-card"><div class="service-icon">🧠</div><span class="card-number">05</span><h3 data-ar="التعلم التفاعلي" data-en="Interactive Learning">التعلم التفاعلي</h3><p data-ar="اختبر معلوماتك من خلال أسئلة ومواقف تفاعلية." data-en="Test your knowledge with questions and scenarios.">اختبر معلوماتك من خلال أسئلة ومواقف تفاعلية.</p><a href="#quiz" data-ar="ابدأ الاختبار ←" data-en="Start Quiz →">ابدأ الاختبار ←</a></article>
+        <article class="service-card"><div class="service-icon">🚨</div><span class="card-number">06</span><h3 data-ar="مركز الطوارئ الرقمية" data-en="Digital Emergency Center">مركز الطوارئ الرقمية</h3><p data-ar="تعرف على الخطوات الأولى للتعامل مع المشكلات الرقمية." data-en="Learn first steps for common digital problems.">تعرف على الخطوات الأولى للتعامل مع المشكلات الرقمية.</p><a href="#emergency" data-ar="اكتشف المزيد ←" data-en="Learn more →">اكتشف المزيد ←</a></article>
       </div>
     </div>
   </section>
 
-  <!-- SMART ANALYZER -->
   <section class="section" id="assistant">
     <div class="container">
-      <div class="section-heading">
-        <span>SMART SECURITY LAB</span>
-        <h2>مساعد تحليل الرسائل المشبوهة</h2>
-        <p>اختبر رسالة أو رابطًا تجريبيًا واكتشف مؤشرات الخطر المحتملة.</p>
-      </div>
-
+      <div class="section-heading"><span>MESSAGE ANALYZER</span><h2 data-ar="مساعد تحليل الرسائل المشبوهة" data-en="Suspicious Message Analyzer">مساعد تحليل الرسائل المشبوهة</h2><p data-ar="اختبر رسالة أو رابطًا تجريبيًا واكتشف مؤشرات الخطر المحتملة." data-en="Check a sample message or link for possible warning signs.">اختبر رسالة أو رابطًا تجريبيًا واكتشف مؤشرات الخطر المحتملة.</p></div>
       <div class="tool-box">
-        <div class="tool-heading">
-          <span class="tool-big-icon">🧠</span>
-          <div>
-            <h3>مختبر التحليل الذكي</h3>
-            <p>تحليل توعوي محلي لمؤشرات الاحتيال.</p>
-          </div>
-        </div>
-
-        <label for="messageInput">أدخل نص الرسالة أو الرابط:</label>
-        <textarea id="messageInput" rows="5" placeholder="مثال: مبروك! ربحت جائزة، اضغط هنا وأدخل بياناتك..."></textarea>
-        <div class="tool-actions">
-          <button class="btn btn-primary" id="analyzeBtn">حلل المحتوى</button>
-          <button class="btn btn-outline" id="sampleBtn">جرب مثالًا</button>
-        </div>
-        <div id="analysisResult" class="result-box" aria-live="polite">
-          <span class="result-icon">🔍</span>
-          <p>نتيجة التحليل ستظهر هنا.</p>
-        </div>
-        <p class="privacy-note">تنبيه: لا تدخل كلمات مرور أو بيانات شخصية أو رسائل خاصة حقيقية. التحليل إرشادي ولا يضمن اكتشاف جميع أنواع الاحتيال.</p>
+        <div class="tool-heading"><span class="tool-big-icon">🧠</span><div><h3 data-ar="مختبر التحليل" data-en="Analysis Lab">مختبر التحليل</h3><p data-ar="تحليل توعوي محلي لمؤشرات الاحتيال، وليس خدمة ذكاء اصطناعي متصلة." data-en="A local educational check for scam indicators, not a connected AI service.">تحليل توعوي محلي لمؤشرات الاحتيال، وليس خدمة ذكاء اصطناعي متصلة.</p></div></div>
+        <label for="messageInput" data-ar="أدخل نص الرسالة أو الرابط التجريبي:" data-en="Enter a sample message or link:">أدخل نص الرسالة أو الرابط التجريبي:</label>
+        <textarea id="messageInput" rows="5" placeholder="مثال: مبروك! ربحت جائزة، أدخل بياناتك..." data-placeholder-ar="مثال: مبروك! ربحت جائزة، أدخل بياناتك..." data-placeholder-en="Example: You won a prize! Enter your details..."></textarea>
+        <div class="tool-actions"><button class="btn btn-primary" id="analyzeBtn" data-ar="حلل المحتوى" data-en="Analyze">حلل المحتوى</button><button class="btn btn-outline" id="sampleBtn" data-ar="جرب مثالًا" data-en="Try an Example">جرب مثالًا</button></div>
+        <div id="analysisResult" class="result-box" aria-live="polite"><span class="result-icon">🔍</span><div data-ar="نتيجة التحليل ستظهر هنا." data-en="The analysis result will appear here.">نتيجة التحليل ستظهر هنا.</div></div>
+        <p class="privacy-note" data-ar="لا تدخل كلمات مرور أو بيانات شخصية أو رسائل خاصة حقيقية. التحليل إرشادي ولا يضمن اكتشاف جميع أنواع الاحتيال." data-en="Do not enter real passwords, personal details, or private messages. This is an educational check and cannot detect every scam.">لا تدخل كلمات مرور أو بيانات شخصية أو رسائل خاصة حقيقية. التحليل إرشادي ولا يضمن اكتشاف جميع أنواع الاحتيال.</p>
       </div>
     </div>
   </section>
 
-  <!-- PASSWORD -->
   <section class="section section-alt" id="password">
     <div class="container">
-      <div class="section-heading">
-        <span>PASSWORD LAB</span>
-        <h2>مختبر قوة كلمات المرور</h2>
-        <p>تعلم خصائص كلمة المرور القوية باستخدام كلمة تجريبية فقط.</p>
-      </div>
-
+      <div class="section-heading"><span>PASSWORD LAB</span><h2 data-ar="مختبر قوة كلمات المرور" data-en="Password Strength Lab">مختبر قوة كلمات المرور</h2><p data-ar="تعلم خصائص كلمة المرور القوية باستخدام كلمة تجريبية فقط." data-en="Learn password strength using a sample password only.">تعلم خصائص كلمة المرور القوية باستخدام كلمة تجريبية فقط.</p></div>
       <div class="tool-box">
-        <label for="passwordInput">اكتب كلمة مرور تجريبية:</label>
-        <div class="password-field">
-          <input id="passwordInput" type="password" placeholder="اكتب كلمة تجريبية">
-          <button id="togglePassword" type="button" aria-label="إظهار كلمة المرور">👁</button>
-        </div>
+        <label for="passwordInput" data-ar="اكتب كلمة مرور تجريبية:" data-en="Enter a sample password:">اكتب كلمة مرور تجريبية:</label>
+        <div class="password-field"><input id="passwordInput" type="password" placeholder="اكتب كلمة تجريبية" data-placeholder-ar="اكتب كلمة تجريبية" data-placeholder-en="Enter a sample password"><button id="togglePassword" type="button" aria-label="إظهار كلمة المرور">👁</button></div>
         <div class="strength-track"><span id="strengthBar"></span></div>
-        <h3 id="strengthText">لم يتم التقييم بعد</h3>
+        <h3 id="strengthText" data-ar="لم يتم التقييم بعد" data-en="Not evaluated yet">لم يتم التقييم بعد</h3>
         <ul class="criteria-list">
-          <li id="lengthRule">○ 12 حرفًا أو أكثر</li>
-          <li id="upperRule">○ حرف كبير</li>
-          <li id="lowerRule">○ حرف صغير</li>
-          <li id="numberRule">○ رقم</li>
-          <li id="symbolRule">○ رمز خاص</li>
+          <li id="lengthRule" data-ar="○ 12 حرفًا أو أكثر" data-en="○ 12 characters or more">○ 12 حرفًا أو أكثر</li>
+          <li id="upperRule" data-ar="○ حرف كبير" data-en="○ Uppercase letter">○ حرف كبير</li>
+          <li id="lowerRule" data-ar="○ حرف صغير" data-en="○ Lowercase letter">○ حرف صغير</li>
+          <li id="numberRule" data-ar="○ رقم" data-en="○ Number">○ رقم</li>
+          <li id="symbolRule" data-ar="○ رمز خاص" data-en="○ Special character">○ رمز خاص</li>
         </ul>
-        <p class="privacy-note">لا تكتب كلمة مرورك الحقيقية مطلقًا. لا يتم إرسال المدخل إلى أي خادم.</p>
+        <p class="privacy-note" data-ar="لا تكتب كلمة مرورك الحقيقية مطلقًا. لا يتم إرسال المدخل إلى أي خادم." data-en="Never enter your real password. Your input is not sent to a server.">لا تكتب كلمة مرورك الحقيقية مطلقًا. لا يتم إرسال المدخل إلى أي خادم.</p>
       </div>
     </div>
   </section>
 
-  <!-- PRIVACY -->
   <section class="section" id="privacy">
     <div class="container">
-      <div class="section-heading">
-        <span>PRIVACY CENTER</span>
-        <h2>قائمة حماية الخصوصية</h2>
-        <p>راجع ممارساتك اليومية وتابع تقدمك في حماية بياناتك.</p>
-      </div>
-
+      <div class="section-heading"><span>PRIVACY CENTER</span><h2 data-ar="قائمة حماية الخصوصية" data-en="Privacy Checklist">قائمة حماية الخصوصية</h2><p data-ar="راجع ممارساتك اليومية وتابع تقدمك في حماية بياناتك." data-en="Review your daily habits and track your privacy progress.">راجع ممارساتك اليومية وتابع تقدمك في حماية بياناتك.</p></div>
       <div class="tool-box">
         <div class="checklist">
-          <label><input type="checkbox" class="privacy-check"> أستخدم كلمات مرور مختلفة لحساباتي.</label>
-          <label><input type="checkbox" class="privacy-check"> أفعل المصادقة الثنائية عند توفرها.</label>
-          <label><input type="checkbox" class="privacy-check"> أراجع صلاحيات التطبيقات.</label>
-          <label><input type="checkbox" class="privacy-check"> لا أشارك بياناتي مع الغرباء.</label>
-          <label><input type="checkbox" class="privacy-check"> أتحقق من الروابط قبل فتحها.</label>
-          <label><input type="checkbox" class="privacy-check"> أحدث التطبيقات ونظام التشغيل.</label>
-          <label><input type="checkbox" class="privacy-check"> أراجع إعدادات خصوصية حساباتي.</label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أستخدم كلمات مرور مختلفة لحساباتي." data-en="I use different passwords for my accounts.">أستخدم كلمات مرور مختلفة لحساباتي.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أفعل المصادقة الثنائية عند توفرها." data-en="I enable two-factor authentication when available.">أفعل المصادقة الثنائية عند توفرها.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أراجع صلاحيات التطبيقات." data-en="I review app permissions.">أراجع صلاحيات التطبيقات.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="لا أشارك بياناتي مع الغرباء." data-en="I do not share my details with strangers.">لا أشارك بياناتي مع الغرباء.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أتحقق من الروابط قبل فتحها." data-en="I check links before opening them.">أتحقق من الروابط قبل فتحها.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أحدث التطبيقات ونظام التشغيل." data-en="I update apps and my operating system.">أحدث التطبيقات ونظام التشغيل.</span></label>
+          <label><input type="checkbox" class="privacy-check"><span data-ar="أراجع إعدادات خصوصية حساباتي." data-en="I review my account privacy settings.">أراجع إعدادات خصوصية حساباتي.</span></label>
         </div>
-        <div class="progress-info">
-          <span>مستوى إكمال قائمة الأمان</span>
-          <strong id="privacyPercent">0%</strong>
-        </div>
+        <div class="progress-info"><span data-ar="مستوى إكمال قائمة الأمان" data-en="Checklist completion">مستوى إكمال قائمة الأمان</span><strong id="privacyPercent">0%</strong></div>
         <div class="progress-track"><span id="privacyBar"></span></div>
       </div>
     </div>
   </section>
 
-  <!-- CYBERBULLYING -->
   <section class="section section-alt" id="bullying">
     <div class="container">
-      <div class="section-heading">
-        <span>STOP CYBERBULLYING</span>
-        <h2>معًا ضد التنمر الإلكتروني</h2>
-        <p>الكلمة مسؤولة، والاحترام أساس التعامل في العالم الرقمي.</p>
-      </div>
-
+      <div class="section-heading"><span>STOP CYBERBULLYING</span><h2 data-ar="معًا ضد التنمر الإلكتروني" data-en="Together Against Cyberbullying">معًا ضد التنمر الإلكتروني</h2><p data-ar="الكلمة مسؤولة، والاحترام أساس التعامل في العالم الرقمي." data-en="Words matter. Respect is the foundation of digital interaction.">الكلمة مسؤولة، والاحترام أساس التعامل في العالم الرقمي.</p></div>
       <div class="feature-grid">
-        <article class="mini-card">
-          <span>🛑</span>
-          <h3>لا ترد بالإساءة</h3>
-          <p>حافظ على هدوئك ولا تدخل في مشادات تزيد الموقف سوءًا.</p>
-        </article>
-        <article class="mini-card">
-          <span>📁</span>
-          <h3>احتفظ بالأدلة</h3>
-          <p>احتفظ بما يلزم من أدلة بطريقة آمنة ولا تنشرها للآخرين.</p>
-        </article>
-        <article class="mini-card">
-          <span>🚩</span>
-          <h3>أبلغ عن الإساءة</h3>
-          <p>استخدم أدوات الإبلاغ والحظر المتاحة داخل المنصة.</p>
-        </article>
-        <article class="mini-card">
-          <span>🤝</span>
-          <h3>اطلب المساعدة</h3>
-          <p>تحدث مع شخص بالغ موثوق أو مسؤول في المدرسة عند الحاجة.</p>
-        </article>
+        <article class="mini-card"><span>🛑</span><h3 data-ar="لا ترد بالإساءة" data-en="Do Not Respond with Abuse">لا ترد بالإساءة</h3><p data-ar="حافظ على هدوئك ولا تدخل في مشادات تزيد الموقف سوءًا." data-en="Stay calm and avoid arguments that make things worse.">حافظ على هدوئك ولا تدخل في مشادات تزيد الموقف سوءًا.</p></article>
+        <article class="mini-card"><span>📁</span><h3 data-ar="احتفظ بالأدلة" data-en="Keep Evidence">احتفظ بالأدلة</h3><p data-ar="احتفظ بالأدلة بطريقة آمنة ولا تنشرها للآخرين." data-en="Keep evidence safely and do not share it publicly.">احتفظ بالأدلة بطريقة آمنة ولا تنشرها للآخرين.</p></article>
+        <article class="mini-card"><span>🚩</span><h3 data-ar="أبلغ عن الإساءة" data-en="Report Abuse">أبلغ عن الإساءة</h3><p data-ar="استخدم أدوات الإبلاغ والحظر المتاحة داخل المنصة." data-en="Use the platform's reporting and blocking tools.">استخدم أدوات الإبلاغ والحظر المتاحة داخل المنصة.</p></article>
+        <article class="mini-card"><span>🤝</span><h3 data-ar="اطلب المساعدة" data-en="Ask for Help">اطلب المساعدة</h3><p data-ar="تحدث مع شخص بالغ موثوق أو مسؤول في المدرسة عند الحاجة." data-en="Talk to a trusted adult or school staff when needed.">تحدث مع شخص بالغ موثوق أو مسؤول في المدرسة عند الحاجة.</p></article>
       </div>
-
       <div class="scenario-box">
-        <span class="scenario-label">موقف تفاعلي</span>
-        <h3>شخص يرسل تعليقات جارحة لك باستمرار عبر الإنترنت. ماذا تفعل؟</h3>
+        <span class="scenario-label" data-ar="موقف تفاعلي" data-en="Interactive Scenario">موقف تفاعلي</span>
+        <h3 data-ar="شخص يرسل تعليقات جارحة لك باستمرار عبر الإنترنت. ماذا تفعل؟" data-en="Someone repeatedly sends you hurtful comments online. What should you do?">شخص يرسل تعليقات جارحة لك باستمرار عبر الإنترنت. ماذا تفعل؟</h3>
         <div class="scenario-options">
-          <button class="scenario-option" data-correct="false">أرد عليه بإهانات مشابهة.</button>
-          <button class="scenario-option" data-correct="true">أحتفظ بالأدلة وأبلغ وأطلب مساعدة موثوقة.</button>
-          <button class="scenario-option" data-correct="false">أنشر بياناته الشخصية للانتقام.</button>
+          <button class="scenario-option" data-correct="false" data-ar="أرد عليه بإهانات مشابهة." data-en="Reply with similar insults.">أرد عليه بإهانات مشابهة.</button>
+          <button class="scenario-option" data-correct="true" data-ar="أحتفظ بالأدلة وأبلغ وأطلب مساعدة موثوقة." data-en="Keep evidence, report it, and seek trusted help.">أحتفظ بالأدلة وأبلغ وأطلب مساعدة موثوقة.</button>
+          <button class="scenario-option" data-correct="false" data-ar="أنشر بياناته الشخصية للانتقام." data-en="Publish their personal information for revenge.">أنشر بياناته الشخصية للانتقام.</button>
         </div>
         <div id="scenarioFeedback" class="feedback" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- QUIZ -->
   <section class="section" id="quiz">
     <div class="container">
-      <div class="section-heading">
-        <span>DIGITAL KNOWLEDGE CHALLENGE</span>
-        <h2>اختبر مستوى وعيك الرقمي</h2>
-        <p>أجب عن الأسئلة وتعلم من تفسير كل إجابة.</p>
-      </div>
-
+      <div class="section-heading"><span>DIGITAL KNOWLEDGE CHALLENGE</span><h2 data-ar="اختبر مستوى وعيك الرقمي" data-en="Test Your Digital Awareness">اختبر مستوى وعيك الرقمي</h2><p data-ar="أجب عن الأسئلة وتعلم من تفسير كل إجابة." data-en="Answer the questions and learn from each explanation.">أجب عن الأسئلة وتعلم من تفسير كل إجابة.</p></div>
       <div class="quiz-box">
-        <div class="quiz-top">
-          <span id="questionCounter">جاهز للتحدي؟</span>
-          <span id="quizScore">النقاط: 0</span>
-        </div>
+        <div class="quiz-top"><span id="questionCounter" data-ar="جاهز للتحدي؟" data-en="Ready to begin?">جاهز للتحدي؟</span><span id="quizScore">النقاط: 0</span></div>
         <div class="quiz-progress"><span id="quizProgress"></span></div>
         <div id="quizArea">
-          <div class="quiz-welcome">
-            <span>🏆</span>
-            <h3>تحدي الوعي الرقمي</h3>
-            <p>اختبر معلوماتك في الخصوصية والاحتيال والتنمر الإلكتروني.</p>
-            <button class="btn btn-primary" id="startQuiz">ابدأ الاختبار الآن</button>
-          </div>
+          <div class="quiz-welcome"><span>🧠</span><h3 data-ar="تحدي الوعي الرقمي" data-en="Digital Awareness Quiz">تحدي الوعي الرقمي</h3><p data-ar="اختبر معلوماتك في الخصوصية والاحتيال والتنمر الإلكتروني." data-en="Test your knowledge of privacy, scams, and cyberbullying.">اختبر معلوماتك في الخصوصية والاحتيال والتنمر الإلكتروني.</p><button class="btn btn-primary" id="startQuiz" data-ar="ابدأ الاختبار الآن" data-en="Start the Quiz">ابدأ الاختبار الآن</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EMERGENCY -->
   <section class="section section-alt" id="emergency">
     <div class="container">
-      <div class="section-heading">
-        <span>DIGITAL EMERGENCY CENTER</span>
-        <h2>مركز الطوارئ الرقمية</h2>
-        <p>إرشادات أولية للتعامل مع بعض المواقف الرقمية.</p>
-      </div>
-
+      <div class="section-heading"><span>DIGITAL EMERGENCY CENTER</span><h2 data-ar="مركز الطوارئ الرقمية" data-en="Digital Emergency Center">مركز الطوارئ الرقمية</h2><p data-ar="إرشادات أولية للتعامل مع بعض المواقف الرقمية." data-en="First steps for dealing with common digital problems.">إرشادات أولية للتعامل مع بعض المواقف الرقمية.</p></div>
       <div class="emergency-grid">
-        <article class="emergency-card">
-          <span>🔓</span>
-          <h3>تعتقد أن حسابك تعرض للاختراق</h3>
-          <ul>
-            <li>استخدم الموقع أو التطبيق الرسمي لتغيير كلمة المرور.</li>
-            <li>راجع الأجهزة والجلسات النشطة وسجل الخروج من غير المعروف.</li>
-            <li>فعّل المصادقة الثنائية.</li>
-            <li>تواصل مع دعم الخدمة الرسمي.</li>
-          </ul>
-        </article>
-        <article class="emergency-card">
-          <span>🔗</span>
-          <h3>فتحت رابطًا مشبوهًا</h3>
-          <ul>
-            <li>لا تدخل بيانات إضافية.</li>
-            <li>أغلق الصفحة إذا بدت غير موثوقة.</li>
-            <li>إذا أدخلت كلمة مرور، غيّرها من الموقع الرسمي.</li>
-            <li>اطلب مساعدة شخص موثوق عند الحاجة.</li>
-          </ul>
-        </article>
-        <article class="emergency-card">
-          <span>💬</span>
-          <h3>تعرضت للتنمر الإلكتروني</h3>
-          <ul>
-            <li>لا تدخل في ردود مسيئة.</li>
-            <li>احتفظ بالأدلة بشكل آمن.</li>
-            <li>استخدم الحظر والإبلاغ.</li>
-            <li>تحدث مع شخص بالغ موثوق.</li>
-          </ul>
-        </article>
-        <article class="emergency-card">
-          <span>🔐</span>
-          <h3>شاركت بياناتك بالخطأ</h3>
-          <ul>
-            <li>غيّر بيانات الدخول من الموقع الرسمي.</li>
-            <li>أوقف الجلسات غير المعروفة.</li>
-            <li>راقب أي نشاط غير معتاد.</li>
-            <li>استعن بدعم الخدمة وشخص موثوق.</li>
-          </ul>
-        </article>
+        <article class="emergency-card"><span>🔓</span><h3 data-ar="تعتقد أن حسابك تعرض للاختراق" data-en="You Think Your Account Was Hacked">تعتقد أن حسابك تعرض للاختراق</h3><ul><li data-ar="استخدم الموقع أو التطبيق الرسمي لتغيير كلمة المرور." data-en="Change your password using the official app or website.">استخدم الموقع أو التطبيق الرسمي لتغيير كلمة المرور.</li><li data-ar="راجع الأجهزة والجلسات النشطة وسجل الخروج من غير المعروف." data-en="Review active devices and sign out of unfamiliar sessions.">راجع الأجهزة والجلسات النشطة وسجل الخروج من غير المعروف.</li><li data-ar="فعّل المصادقة الثنائية." data-en="Enable two-factor authentication.">فعّل المصادقة الثنائية.</li><li data-ar="تواصل مع دعم الخدمة الرسمي." data-en="Contact official service support.">تواصل مع دعم الخدمة الرسمي.</li></ul></article>
+        <article class="emergency-card"><span>🔗</span><h3 data-ar="فتحت رابطًا مشبوهًا" data-en="You Opened a Suspicious Link">فتحت رابطًا مشبوهًا</h3><ul><li data-ar="لا تدخل بيانات إضافية." data-en="Do not enter any more information.">لا تدخل بيانات إضافية.</li><li data-ar="أغلق الصفحة إذا بدت غير موثوقة." data-en="Close the page if it looks untrustworthy.">أغلق الصفحة إذا بدت غير موثوقة.</li><li data-ar="إذا أدخلت كلمة مرور، غيّرها من الموقع الرسمي." data-en="If you entered a password, change it on the official website.">إذا أدخلت كلمة مرور، غيّرها من الموقع الرسمي.</li><li data-ar="اطلب مساعدة شخص موثوق عند الحاجة." data-en="Ask a trusted person for help if needed.">اطلب مساعدة شخص موثوق عند الحاجة.</li></ul></article>
+        <article class="emergency-card"><span>💬</span><h3 data-ar="تعرضت للتنمر الإلكتروني" data-en="You Experienced Cyberbullying">تعرضت للتنمر الإلكتروني</h3><ul><li data-ar="لا تدخل في ردود مسيئة." data-en="Do not respond with abuse.">لا تدخل في ردود مسيئة.</li><li data-ar="احتفظ بالأدلة بشكل آمن." data-en="Keep evidence safely.">احتفظ بالأدلة بشكل آمن.</li><li data-ar="استخدم الحظر والإبلاغ." data-en="Use blocking and reporting tools.">استخدم الحظر والإبلاغ.</li><li data-ar="تحدث مع شخص بالغ موثوق." data-en="Talk to a trusted adult.">تحدث مع شخص بالغ موثوق.</li></ul></article>
+        <article class="emergency-card"><span>🔐</span><h3 data-ar="شاركت بياناتك بالخطأ" data-en="You Shared Details by Mistake">شاركت بياناتك بالخطأ</h3><ul><li data-ar="غيّر بيانات الدخول من الموقع الرسمي." data-en="Change login details through the official website.">غيّر بيانات الدخول من الموقع الرسمي.</li><li data-ar="أوقف الجلسات غير المعروفة." data-en="End unfamiliar sessions.">أوقف الجلسات غير المعروفة.</li><li data-ar="راقب أي نشاط غير معتاد." data-en="Watch for unusual activity.">راقب أي نشاط غير معتاد.</li><li data-ar="استعن بدعم الخدمة وشخص موثوق." data-en="Contact service support and a trusted person.">استعن بدعم الخدمة وشخص موثوق.</li></ul></article>
       </div>
     </div>
   </section>
 
-  <!-- ACHIEVEMENTS -->
   <section class="section" id="achievements">
     <div class="container">
-      <div class="section-heading">
-        <span>YOUR DIGITAL JOURNEY</span>
-        <h2>رحلتك وإنجازاتك</h2>
-        <p>كل خطوة تعلم تقربك من استخدام أكثر أمانًا للتكنولوجيا.</p>
-      </div>
-
+      <div class="section-heading"><span>YOUR DIGITAL JOURNEY</span><h2 data-ar="رحلتك وإنجازاتك" data-en="Your Journey & Achievements">رحلتك وإنجازاتك</h2><p data-ar="كل خطوة تعلم تقربك من استخدام أكثر أمانًا للتكنولوجيا." data-en="Every learning step helps you use technology more safely.">كل خطوة تعلم تقربك من استخدام أكثر أمانًا للتكنولوجيا.</p></div>
       <div class="stats-grid">
-        <div class="stat-card"><span>⭐</span><strong id="pointsValue">0</strong><small>النقاط</small></div>
-        <div class="stat-card"><span>📝</span><strong id="testsValue">0</strong><small>الاختبارات المكتملة</small></div>
-        <div class="stat-card"><span>🏅</span><strong id="badgesValue">0</strong><small>الإنجازات</small></div>
+        <div class="stat-card"><span>⭐</span><strong id="pointsValue">0</strong><small data-ar="النقاط" data-en="Points">النقاط</small></div>
+        <div class="stat-card"><span>📝</span><strong id="testsValue">0</strong><small data-ar="الاختبارات المكتملة" data-en="Completed Quizzes">الاختبارات المكتملة</small></div>
+        <div class="stat-card"><span>🏅</span><strong id="badgesValue">0</strong><small data-ar="الإنجازات" data-en="Achievements">الإنجازات</small></div>
       </div>
-
       <div class="achievements-grid">
-        <article class="achievement-card" id="badgeFirst">
-          <span>🌱</span><h3>بداية آمنة</h3><p>أكمل أول اختبار.</p>
-        </article>
-        <article class="achievement-card" id="badgeExpert">
-          <span>🧠</span><h3>خبير الوعي</h3><p>احصل على 80% في اختبار.</p>
-        </article>
-        <article class="achievement-card" id="badgeHero">
-          <span>🛡️</span><h3>بطل الأمان</h3><p>أكمل 3 اختبارات.</p>
-        </article>
+        <article class="achievement-card" id="badgeFirst"><span>🌱</span><h3 data-ar="بداية آمنة" data-en="Safe Start">بداية آمنة</h3><p data-ar="أكمل أول اختبار." data-en="Complete your first quiz.">أكمل أول اختبار.</p></article>
+        <article class="achievement-card" id="badgeExpert"><span>🧠</span><h3 data-ar="خبير الوعي" data-en="Awareness Expert">خبير الوعي</h3><p data-ar="احصل على 80% في اختبار." data-en="Score 80% in a quiz.">احصل على 80% في اختبار.</p></article>
+        <article class="achievement-card" id="badgeHero"><span>🛡️</span><h3 data-ar="بطل الأمان" data-en="Safety Champion">بطل الأمان</h3><p data-ar="أكمل 3 اختبارات." data-en="Complete 3 quizzes.">أكمل 3 اختبارات.</p></article>
       </div>
-
       <div class="tool-box certificate-box">
         <div class="certificate-icon">🎓</div>
-        <h3>شهادة الوعي الرقمي</h3>
-        <p>أدخل اسمك لإنشاء شهادة إتمام تعليمية.</p>
-        <input type="text" id="certificateName" placeholder="اكتب اسمك هنا" maxlength="60">
-        <button class="btn btn-primary" id="certificateBtn">إنشاء الشهادة</button>
+        <h3 data-ar="شهادة الوعي الرقمي" data-en="Digital Awareness Certificate">شهادة الوعي الرقمي</h3>
+        <p data-ar="أدخل اسمك لإنشاء شهادة إتمام تعليمية." data-en="Enter your name to create a learning certificate.">أدخل اسمك لإنشاء شهادة إتمام تعليمية.</p>
+        <input type="text" id="certificateName" maxlength="60" placeholder="اكتب اسمك هنا" data-placeholder-ar="اكتب اسمك هنا" data-placeholder-en="Enter your name">
+        <button class="btn btn-primary" id="certificateBtn" data-ar="إنشاء الشهادة" data-en="Create Certificate">إنشاء الشهادة</button>
         <div id="certificateArea"></div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <section class="final-cta">
     <div class="container">
       <span>🛡️</span>
-      <h2>خليك واعي.. خليك في أمان</h2>
-      <p>المعرفة خطوتك الأولى نحو عالم رقمي أكثر أمانًا.</p>
-      <a href="#home" class="btn btn-primary">ابدأ رحلتك من جديد ↑</a>
+      <h2 data-ar="خليك واعي.. خليك في أمان" data-en="Stay Aware. Stay Safe.">خليك واعي.. خليك في أمان</h2>
+      <p data-ar="المعرفة خطوتك الأولى نحو عالم رقمي أكثر أمانًا." data-en="Knowledge is your first step toward a safer digital world.">المعرفة خطوتك الأولى نحو عالم رقمي أكثر أمانًا.</p>
+      <a href="#home" class="btn btn-primary" data-ar="ابدأ رحلتك من جديد ↑" data-en="Start Again ↑">ابدأ رحلتك من جديد ↑</a>
     </div>
   </section>
 </main>
@@ -453,11 +232,12 @@
 <footer class="footer">
   <div class="container footer-content">
     <a href="#home" class="logo">🛡️ AMANAK<span class="logo-highlight">.</span></a>
-    <p>معًا نحو عالم رقمي أكثر أمانًا ووعيًا.</p>
-    <small class="copyright">جميع الحقوق محفوظة © 2026 AMANAK ONLINE</small>
+    <p data-ar="معًا نحو عالم رقمي أكثر أمانًا ووعيًا." data-en="Together toward a safer and more aware digital world.">معًا نحو عالم رقمي أكثر أمانًا ووعيًا.</p>
+    <small>© <span id="year"></span> AMANAK ONLINE</small>
   </div>
 </footer>
 
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <button id="backToTop" class="back-to-top" aria-label="العودة للأعلى">↑</button>
 
 <script src="script.js"></script>
