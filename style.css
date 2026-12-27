@@ -1285,3 +1285,190 @@ button {
     min-width: 43px;
   }
 }
+
+/* =========================================
+   AMANAK - PREMIUM NAVBAR REDESIGN
+   تعديل الشريط العلوي فقط
+========================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    background: rgba(3, 8, 25, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0, 195, 255, 0.25);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.navbar.container {
+    width: 96%;
+    max-width: 1600px;
+    min-height: 88px;
+    margin: auto;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+/* LOGO */
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    font-size: 23px;
+    font-weight: 900;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar .logo > span:first-child {
+    font-size: 29px;
+}
+
+.logo-highlight {
+    color: #00d9ff;
+}
+
+/* NAVIGATION LINKS */
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.navbar .nav-links li {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links a {
+    color: #e4eaff;
+    text-decoration: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.navbar .nav-links a:hover {
+    color: #00d9ff;
+}
+
+/* LANGUAGE BUTTON */
+.language-btn {
+    min-width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 217, 255, 0.6);
+    background: rgba(0, 217, 255, 0.08);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.3s ease;
+}
+
+.language-btn:hover {
+    background: #00bce8;
+    color: #030817;
+}
+
+/* MOBILE MENU BUTTON */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    color: white;
+    font-size: 25px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* MEDIUM SCREENS */
+@media (max-width: 1200px) {
+    .navbar.container {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .navbar .nav-links {
+        gap: 10px;
+    }
+
+    .navbar .nav-links a {
+        font-size: 11px;
+    }
+
+    .navbar .logo {
+        font-size: 19px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+    .navbar.container {
+        min-height: 75px;
+        padding: 10px 15px;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .navbar .logo {
+        order: 1;
+    }
+
+    .language-btn {
+        order: 3;
+    }
+
+    .navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        max-height: 75vh;
+        overflow-y: auto;
+        background: #071126;
+        border-top: 1px solid rgba(0, 217, 255, 0.2);
+        padding: 15px 20px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .navbar .nav-links.active {
+        display: flex;
+    }
+
+    .navbar .nav-links li {
+        width: 100%;
+    }
+
+    .navbar .nav-links a {
+        display: block;
+        padding: 12px 8px;
+        font-size: 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+}
