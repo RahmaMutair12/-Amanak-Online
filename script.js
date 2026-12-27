@@ -1094,55 +1094,162 @@ $("certificateBtn").addEventListener("click", () => {
         }
 
         @media print {
+/* =====================================
+   CERTIFICATE INSIDE AMANAK
+===================================== */
 
-          button {
-            display: none;
-          }
+const certificateBtn = $("certificateBtn");
 
-          body {
-            background: white;
-          }
+const certificateCard = document.createElement("div");
 
-        }
+certificateCard.id = "certificateCard";
 
-      </style>
+certificateCard.style.cssText = `
+  display: none;
+  margin: 25px auto;
+  padding: 35px 20px;
+  max-width: 850px;
+  background: linear-gradient(135deg, #ffffff, #edf8f2);
+  border: 6px double #176b59;
+  border-radius: 20px;
+  text-align: center;
+  color: #193d35;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  overflow-wrap: anywhere;
+`;
 
-    </head>
+$("certificateMessage").insertAdjacentElement(
+  "afterend",
+  certificateCard
+);
 
-    <body>
+/* CREATE CERTIFICATE */
 
-      <div class="certificate">
+function renderCertificate() {
 
-        <div class="logo">🛡️ AMANAK</div>
+  const name = $("studentName").value.trim();
 
-        <h1>${title}</h1>
+  certificateCard.innerHTML = `
+    <div style="
+      font-size: 55px;
+      margin-bottom: 10px;
+    ">🛡️</div>
 
-        <p>${description}</p>
+    <div style="
+      font-size: 30px;
+      font-weight: bold;
+      color: #176b59;
+    ">AMANAK</div>
 
-        <h2>${safeName}</h2>
+    <h1 id="certTitle" style="
+      color: #176b59;
+      font-size: 32px;
+      margin: 20px 0;
+    "></h1>
 
-        <p>${achievement}</p>
+    <p id="certIntro" style="
+      font-size: 20px;
+    "></p>
 
-        <p>${new Date().getFullYear()}</p>
+    <h2 id="certName" style="
+      color: #a7791e;
+      font-size: 30px;
+      margin: 20px 0;
+    "></h2>
 
-      </div>
+    <p id="certText" style="
+      font-size: 19px;
+      line-height: 1.8;
+    "></p>
 
-      <button onclick="window.print()">
-        ${t("طباعة الشهادة", "Print certificate")}
-      </button>
+    <h3 id="certScore" style="
+      color: #176b59;
+      font-size: 24px;
+    "></h3>
 
-    </body>
+    <div style="
+      font-size: 35px;
+      margin: 15px 0;
+    ">🏆</div>
 
-    </html>
+    <p style="font-weight: bold;">
+      AMANAK
+    </p>
 
-  `);
+    <p>${new Date().getFullYear()}</p>
+  `;
 
-  certificateWindow.document.close();
+  $("certTitle").textContent = t(
+    "شهادة الوعي الرقمي",
+    "Digital Awareness Certificate"
+  );
+
+  $("certIntro").textContent = t(
+    "تشهد منصة أمانك بأن الطالب/ة",
+    "AMANAK certifies that"
+  );
+
+  $("certName").textContent = name;
+
+  $("certText").textContent = t(
+    "قد أتم الاختبار التفاعلي للوعي بالأمان الرقمي.",
+    "Has completed the interactive digital safety quiz."
+  );
+
+  $("certScore").textContent = t(
+    `الدرجة: ${quizScore} من ${quizQuestions.length}`,
+    `Score: ${quizScore} / ${quizQuestions.length}`
+  );
+
+  certificateCard.style.display = "block";
+
+}
+
+/* CERTIFICATE BUTTON */
+
+certificateBtn.addEventListener("click", () => {
+
+  const name = $("studentName").value.trim();
+
+  const message = $("certificateMessage");
+
+  certificateCard.style.display = "none";
+
+  if (!name) {
+
+    message.textContent = t(
+      "من فضلك اكتب اسمك أولًا.",
+      "Please enter your name first."
+    );
+
+    $("studentName").focus();
+
+    return;
+
+  }
+
+  if (completedQuizzes === 0 || quizActive) {
+
+    message.textContent = t(
+      "أكمل الاختبار أولًا للحصول على الشهادة.",
+      "Complete the quiz first."
+    );
+
+    return;
+
+  }
+
+  renderCertificate();
 
   message.textContent = t(
-    "تم إنشاء الشهادة بنجاح.",
-    "Certificate created successfully."
+    "🎉 مبروك! ظهرت شهادتك بنجاح.",
+    "🎉 Congratulations! Your certificate is ready."
   );
+
+  certificateCard.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 
 });
 
