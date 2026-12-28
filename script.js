@@ -84,12 +84,15 @@ if (menuBtn && mainNav) {
       : '<i class="bi bi-list" aria-hidden="true"></i>';
   };
 
-  menuBtn.addEventListener("click", () => {
+  // Handle touch and mouse activation through the native button click.
+  menuBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     setMenuState(!mainNav.classList.contains("show"));
   });
 
-  mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => setMenuState(false));
+  mainNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenuState(false);
   });
 
   document.addEventListener("click", (event) => {
