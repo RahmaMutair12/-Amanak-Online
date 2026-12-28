@@ -1291,14 +1291,30 @@ button {
     margin-inline-start: 2px;
   }
 }
+/* NAV TYPOGRAPHY RESTORE: small, light labels; keep links visible outside the menu */
+@media (min-width: 581px) {
+  .main-navbar .nav-menu a {
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+  }
+}
 @media (min-width: 821px) and (max-width: 999px) {
-  .main-navbar .nav-container { flex-wrap: nowrap; }
-  .main-navbar .menu-btn { display: grid !important; }
-  .main-navbar .nav-cta {
-    display: inline-flex !important;
-    flex: 0 0 auto;
-    white-space: nowrap;
-    font-size: 12px;
-    padding: 9px 11px;
+  .main-navbar .nav-container {
+    flex-wrap: wrap;
+  }
+  .main-navbar .menu-btn { display: none !important; }
+  .main-navbar .nav-menu {
+    display: flex !important;
+    position: static;
+    flex: 1 1 100%;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 10px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
   }
 }
