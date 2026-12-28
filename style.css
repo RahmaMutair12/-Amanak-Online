@@ -1325,3 +1325,26 @@ button {
     letter-spacing: 0;
   }
 }
+
+
+/* STRONGER NAV FONT SIZE — final readability adjustment */
+@media (min-width: 1000px) and (max-width: 1400px) {
+  .main-navbar .nav-menu { gap: 6px 9px !important; }
+  .main-navbar .nav-menu a {
+    font-size: 14px !important;
+    font-weight: 800;
+    line-height: 1.5;
+    padding: 5px 3px;
+    letter-spacing: 0;
+  }
+}
+@media (min-width: 1401px) {
+  .main-navbar .nav-menu { gap: 10px 14px !important; }
+  .main-navbar .nav-menu a {
+    font-size: 15px !important;
+    font-weight: 800;
+    line-height: 1.5;
+    padding: 5px 3px;
+    letter-spacing: 0;
+  }
+}
