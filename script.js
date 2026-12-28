@@ -1,13 +1,8 @@
-/* =====================================
-   AMANAK - MAIN JAVASCRIPT
-===================================== */
 
 let currentLanguage = "ar";
 let totalPoints = 0;
 let completedQuizzes = 0;
 let earnedBadges = [];
-
-/* ELEMENTS */
 
 const langBtn = document.getElementById("langBtn");
 const menuBtn = document.getElementById("menuBtn");
@@ -22,7 +17,6 @@ const togglePassword = document.getElementById("togglePassword");
 
 function showToast(message) {
   const toast = document.getElementById("toast");
-
   if (!toast) return;
 
   toast.textContent = message;
@@ -81,9 +75,7 @@ if (langBtn) {
 /* MOBILE MENU */
 
 if (menuBtn && mainNav) {
-
   menuBtn.addEventListener("click", () => {
-
     const isOpen = mainNav.classList.toggle("show");
 
     menuBtn.setAttribute("aria-expanded", String(isOpen));
@@ -94,24 +86,17 @@ if (menuBtn && mainNav) {
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
-
     link.addEventListener("click", () => {
-
       mainNav.classList.remove("show");
-
       menuBtn.setAttribute("aria-expanded", "false");
-
       menuBtn.innerHTML = '<i class="bi bi-list"></i>';
     });
-
   });
-
 }
 
 /* SCROLL PROGRESS */
 
 window.addEventListener("scroll", () => {
-
   const scrollTop = window.scrollY;
 
   const pageHeight =
@@ -127,13 +112,11 @@ window.addEventListener("scroll", () => {
   if (progressBar) {
     progressBar.style.width = progress + "%";
   }
-
 });
 
 /* PASSWORD CHECKER */
 
 function updatePasswordStrength() {
-
   if (!passwordInput || !strengthBar || !passwordResult) return;
 
   const password = passwordInput.value;
@@ -187,9 +170,7 @@ if (passwordInput) {
 /* SHOW / HIDE PASSWORD */
 
 if (togglePassword && passwordInput) {
-
   togglePassword.addEventListener("click", () => {
-
     const isPassword = passwordInput.type === "password";
 
     passwordInput.type = isPassword ? "text" : "password";
@@ -198,7 +179,6 @@ if (togglePassword && passwordInput) {
       ? '<i class="bi bi-eye-slash"></i>'
       : '<i class="bi bi-eye"></i>';
   });
-
 }
 
 /* CHECKLIST */
@@ -206,26 +186,22 @@ if (togglePassword && passwordInput) {
 const safetyChecks = document.querySelectorAll(".safety-check");
 
 function updateChecklist() {
-
   const checked = document.querySelectorAll(".safety-check:checked").length;
-
   const total = safetyChecks.length;
 
-  const percentage = total ? Math.round((checked / total) * 100) : 0;
+  const percentage = total
+    ? Math.round((checked / total) * 100)
+    : 0;
 
   const percentElement = document.getElementById("checkPercent");
   const barElement = document.getElementById("checkBar");
 
-  if (percentElement) {
-    percentElement.textContent = percentage + "%";
-  }
-
-  if (barElement) {
-    barElement.style.width = percentage + "%";
-  }
+  if (percentElement) percentElement.textContent = percentage + "%";
+  if (barElement) barElement.style.width = percentage + "%";
 
   if (percentage === 100 && !earnedBadges.includes("checklist")) {
     unlockBadge("safe");
+
     showToast(currentLanguage === "ar"
       ? "أكملت قائمة الأمان!"
       : "Safety checklist completed!");
@@ -239,7 +215,6 @@ safetyChecks.forEach(check => {
 /* ACHIEVEMENTS */
 
 function updateAchievements() {
-
   const points = document.getElementById("totalPoints");
   const quizzes = document.getElementById("completedQuizzes");
   const badges = document.getElementById("badgeCount");
@@ -250,7 +225,6 @@ function updateAchievements() {
 }
 
 function unlockBadge(type) {
-
   if (earnedBadges.includes(type)) return;
 
   earnedBadges.push(type);
@@ -273,79 +247,49 @@ function unlockBadge(type) {
 /* PHISHING SIMULATOR */
 
 const phishingScenarios = [
-
   {
     title: "مبروك! ربحت جائزة قيمة!",
     titleEn: "Congratulations! You won a prize!",
     text: "اضغط على الرابط وأدخل بياناتك لاستلام جائزتك فورًا.",
     textEn: "Click the link and enter your details to claim your prize.",
     options: [
-      {
-        ar: "أدخل بياناتي فورًا",
-        en: "Enter my details immediately",
-        correct: false
-      },
-      {
-        ar: "أتحقق من مصدر الرسالة أولًا",
-        en: "Check the sender first",
-        correct: true
-      }
+      { ar: "أدخل بياناتي فورًا", en: "Enter my details immediately", correct: false },
+      { ar: "أتحقق من مصدر الرسالة أولًا", en: "Check the sender first", correct: true }
     ],
     feedback: "أحسنت! الجوائز المفاجئة قد تكون وسيلة للتصيد.",
     feedbackEn: "Correct! Unexpected prizes may be phishing attempts."
   },
-
   {
     title: "رسالة تطلب تحديث بيانات حسابك",
     titleEn: "A message asks you to update your account details",
     text: "تطلب منك الرسالة الضغط على رابط لتأكيد بياناتك.",
     textEn: "The message asks you to click a link to confirm your details.",
     options: [
-      {
-        ar: "أضغط على الرابط",
-        en: "Click the link",
-        correct: false
-      },
-      {
-        ar: "أفتح الموقع الرسمي بنفسي",
-        en: "Open the official website myself",
-        correct: true
-      }
+      { ar: "أضغط على الرابط", en: "Click the link", correct: false },
+      { ar: "أفتح الموقع الرسمي بنفسي", en: "Open the official website myself", correct: true }
     ],
     feedback: "صحيح! استخدم الموقع الرسمي بدل الروابط المجهولة.",
     feedbackEn: "Correct! Use the official website instead of unknown links."
   },
-
   {
     title: "شخص مجهول يطلب رمز التحقق",
     titleEn: "A stranger asks for your verification code",
     text: "يخبرك أنه يحتاج الرمز لمساعدتك في حل مشكلة.",
     textEn: "They claim they need the code to help solve a problem.",
     options: [
-      {
-        ar: "أرسل له الرمز",
-        en: "Send the code",
-        correct: false
-      },
-      {
-        ar: "لا أشارك الرمز مع أي شخص",
-        en: "Never share the code",
-        correct: true
-      }
+      { ar: "أرسل له الرمز", en: "Send the code", correct: false },
+      { ar: "لا أشارك الرمز مع أي شخص", en: "Never share the code", correct: true }
     ],
     feedback: "ممتاز! رمز التحقق خاص بك ولا يجب مشاركته.",
     feedbackEn: "Excellent! Your verification code must stay private."
   }
-
 ];
 
 let phishingIndex = 0;
 let phishingAnswered = false;
 
 function renderPhishing() {
-
   const scenario = phishingScenarios[phishingIndex];
-
   if (!scenario) return;
 
   const title = document.getElementById("phishingTitle");
@@ -364,23 +308,18 @@ function renderPhishing() {
     : scenario.textEn;
 
   feedback.textContent = "";
-
   phishingAnswered = false;
-
   options.innerHTML = "";
 
   scenario.options.forEach(option => {
-
     const button = document.createElement("button");
 
     button.className = "choice-btn";
-
     button.textContent = currentLanguage === "ar"
       ? option.ar
       : option.en;
 
     button.addEventListener("click", () => {
-
       if (phishingAnswered) return;
 
       phishingAnswered = true;
@@ -390,9 +329,7 @@ function renderPhishing() {
       });
 
       if (option.correct) {
-
         button.classList.add("correct");
-
         totalPoints += 10;
 
         feedback.textContent = currentLanguage === "ar"
@@ -400,18 +337,14 @@ function renderPhishing() {
           : scenario.feedbackEn;
 
         unlockBadge("expert");
-
       } else {
-
         button.classList.add("wrong");
 
         const correctButton = [...options.children].find((btn, index) =>
           scenario.options[index].correct
         );
 
-        if (correctButton) {
-          correctButton.classList.add("correct");
-        }
+        if (correctButton) correctButton.classList.add("correct");
 
         feedback.textContent = currentLanguage === "ar"
           ? "إجابة غير صحيحة. حاول اكتشاف العلامات المشبوهة."
@@ -428,9 +361,7 @@ function renderPhishing() {
 const nextPhishing = document.getElementById("nextPhishing");
 
 if (nextPhishing) {
-
   nextPhishing.addEventListener("click", () => {
-
     phishingIndex++;
 
     if (phishingIndex >= phishingScenarios.length) {
@@ -439,13 +370,11 @@ if (nextPhishing) {
 
     renderPhishing();
   });
-
 }
 
 /* QUIZ QUESTIONS */
 
 const quizQuestions = [
-
   {
     question: "ما أفضل طريقة لحماية حسابك؟",
     questionEn: "What is the best way to protect your account?",
@@ -461,7 +390,6 @@ const quizQuestions = [
     ],
     correct: 0
   },
-
   {
     question: "ماذا تفعل عند وصول رابط مجهول؟",
     questionEn: "What should you do when you receive an unknown link?",
@@ -477,7 +405,6 @@ const quizQuestions = [
     ],
     correct: 1
   },
-
   {
     question: "ما المقصود بالمصادقة الثنائية؟",
     questionEn: "What is two-factor authentication?",
@@ -493,7 +420,6 @@ const quizQuestions = [
     ],
     correct: 0
   },
-
   {
     question: "هل يجب مشاركة رمز التحقق؟",
     questionEn: "Should you share your verification code?",
@@ -509,7 +435,6 @@ const quizQuestions = [
     ],
     correct: 2
   },
-
   {
     question: "ما التصرف الصحيح عند الاشتباه في رسالة احتيالية؟",
     questionEn: "What should you do when you suspect a scam message?",
@@ -525,7 +450,6 @@ const quizQuestions = [
     ],
     correct: 1
   }
-
 ];
 
 let currentQuestion = 0;
@@ -537,15 +461,12 @@ const quizArea = document.getElementById("quizArea");
 const quizResult = document.getElementById("quizResult");
 
 function updateQuizLanguage() {
-
   if (quizArea && !quizArea.classList.contains("d-none")) {
     showQuestion();
   }
-
 }
 
 function startQuiz() {
-
   currentQuestion = 0;
   quizScore = 0;
 
@@ -557,9 +478,7 @@ function startQuiz() {
 }
 
 function showQuestion() {
-
   const question = quizQuestions[currentQuestion];
-
   if (!question) return;
 
   questionAnswered = false;
@@ -581,11 +500,8 @@ function showQuestion() {
     : `Question ${currentQuestion + 1} of 5`;
 
   score.textContent = quizScore;
-
   progress.style.width = ((currentQuestion + 1) / 5) * 100 + "%";
-
   feedback.textContent = "";
-
   nextButton.disabled = true;
 
   nextButton.textContent = currentLanguage === "ar"
@@ -599,14 +515,12 @@ function showQuestion() {
     : question.optionsEn;
 
   options.forEach((option, index) => {
-
     const button = document.createElement("button");
 
     button.className = "choice-btn";
     button.textContent = option;
 
     button.addEventListener("click", () => {
-
       if (questionAnswered) return;
 
       questionAnswered = true;
@@ -614,37 +528,29 @@ function showQuestion() {
       const correct = index === question.correct;
 
       optionsElement.querySelectorAll("button").forEach((btn, i) => {
-
         btn.disabled = true;
 
         if (i === question.correct) {
           btn.classList.add("correct");
         }
-
       });
 
       if (correct) {
-
         quizScore++;
-
         totalPoints += 10;
 
         feedback.textContent = currentLanguage === "ar"
           ? "إجابة صحيحة! أحسنت."
           : "Correct answer! Well done.";
-
       } else {
-
         button.classList.add("wrong");
 
         feedback.textContent = currentLanguage === "ar"
           ? "إجابة غير صحيحة. حاول في السؤال التالي."
           : "Incorrect answer. Try the next question.";
-
       }
 
       score.textContent = quizScore;
-
       nextButton.disabled = false;
 
       if (currentQuestion === 4) {
@@ -661,7 +567,6 @@ function showQuestion() {
 }
 
 function showQuizResult() {
-
   quizArea.classList.add("d-none");
   quizResult.classList.remove("d-none");
 
@@ -681,9 +586,7 @@ function showQuizResult() {
 
   completedQuizzes++;
 
-  if (quizScore >= 3) {
-    unlockBadge("champion");
-  }
+  if (quizScore >= 3) unlockBadge("champion");
 
   updateAchievements();
 }
@@ -697,9 +600,7 @@ if (startQuizButton) {
 const nextQuestionButton = document.getElementById("nextQuestion");
 
 if (nextQuestionButton) {
-
   nextQuestionButton.addEventListener("click", () => {
-
     if (!questionAnswered) return;
 
     if (currentQuestion < quizQuestions.length - 1) {
@@ -708,9 +609,7 @@ if (nextQuestionButton) {
     } else {
       showQuizResult();
     }
-
   });
-
 }
 
 const restartQuizButton = document.getElementById("restartQuiz");
@@ -722,29 +621,22 @@ if (restartQuizButton) {
 /* SCENARIO */
 
 function updateScenarioLanguage() {
-
   const buttons = document.querySelectorAll("#scenarioOptions .choice-btn");
 
   buttons.forEach(button => {
-
     if (currentLanguage === "en") {
       button.textContent = button.dataset.en || button.textContent;
     } else {
       button.textContent = button.dataset.ar || button.textContent;
     }
-
   });
-
 }
 
 document.querySelectorAll("#scenarioOptions .choice-btn").forEach(button => {
-
   button.dataset.ar = button.textContent;
-
   button.dataset.en = button.textContent;
 
   button.addEventListener("click", () => {
-
     const allButtons = document.querySelectorAll("#scenarioOptions .choice-btn");
 
     allButtons.forEach(btn => {
@@ -754,7 +646,6 @@ document.querySelectorAll("#scenarioOptions .choice-btn").forEach(button => {
     const feedback = document.getElementById("scenarioFeedback");
 
     if (button.dataset.correct === "true") {
-
       button.classList.add("correct");
 
       feedback.textContent = currentLanguage === "ar"
@@ -762,23 +653,17 @@ document.querySelectorAll("#scenarioOptions .choice-btn").forEach(button => {
         : button.dataset.feedbackEn;
 
       totalPoints += 10;
-
       unlockBadge("safe");
-
     } else {
-
       button.classList.add("wrong");
 
       feedback.textContent = currentLanguage === "ar"
         ? button.dataset.feedback
         : button.dataset.feedbackEn;
-
     }
 
     updateAchievements();
-
   });
-
 });
 
 /* CERTIFICATE */
@@ -786,33 +671,25 @@ document.querySelectorAll("#scenarioOptions .choice-btn").forEach(button => {
 const certificateBtn = document.getElementById("certificateBtn");
 
 if (certificateBtn) {
-
   certificateBtn.addEventListener("click", () => {
-
     const nameInput = document.getElementById("studentName");
     const message = document.getElementById("certificateMessage");
-
     const name = nameInput.value.trim();
 
     if (!name) {
-
       message.textContent = currentLanguage === "ar"
         ? "من فضلك اكتب اسمك أولًا."
         : "Please enter your name first.";
-
       return;
     }
 
     const safeName = name.replace(/[<>&"]/g, "");
-
     const certificateWindow = window.open("", "_blank");
 
     if (!certificateWindow) {
-
       message.textContent = currentLanguage === "ar"
         ? "اسمح بفتح النوافذ المنبثقة لإنشاء الشهادة."
         : "Allow pop-ups to create your certificate.";
-
       return;
     }
 
@@ -896,9 +773,7 @@ if (certificateBtn) {
     message.textContent = currentLanguage === "ar"
       ? "تم إنشاء الشهادة بنجاح."
       : "Certificate created successfully.";
-
   });
-
 }
 
 /* INITIALIZE */
