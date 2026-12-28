@@ -1364,3 +1364,51 @@ button {
 @media (max-width: 999px) {
   .main-navbar .nav-menu a { padding: 12px 14px !important; }
 }
+
+
+/* TABLET ONLY — readable section menu; phone styling remains unchanged */
+@media (min-width: 581px) and (max-width: 1400px) {
+  .main-navbar .nav-container {
+    position: relative;
+    flex-wrap: nowrap;
+  }
+  .main-navbar .menu-btn {
+    display: grid !important;
+  }
+  .main-navbar .nav-menu:not(.show) {
+    display: none !important;
+  }
+  .main-navbar .nav-menu.show {
+    display: flex !important;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 3%;
+    left: 3%;
+    width: 94%;
+    max-height: 72vh;
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 18px;
+    background: rgba(3, 8, 23, .99);
+    border: 1px solid var(--cyan);
+    border-radius: 17px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, .42);
+    z-index: 10000;
+  }
+  .main-navbar .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 13px 14px !important;
+    font-size: 21px !important;
+    line-height: 1.7 !important;
+    font-weight: 900 !important;
+    text-align: right;
+    white-space: normal;
+    border-bottom: 1px solid rgba(0, 200, 255, .18);
+  }
+  .main-navbar .nav-menu a:last-child {
+    border-bottom: 0;
+  }
+}
