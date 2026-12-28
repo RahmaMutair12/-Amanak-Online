@@ -1229,3 +1229,15 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Refine the navbar "ابدأ الآن" button */
+.main-navbar .nav-container > .nav-cta {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 7px 15px;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
