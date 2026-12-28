@@ -844,3 +844,39 @@ document.querySelectorAll(".bullying-choice").forEach(button => {
     button.classList.add("correct");
   });
 });
+
+
+/* AMANAK INNOVATION LOGIC — local-only learning tools */
+(() => {
+  const planButton=document.getElementById("buildSafetyPlan");
+  const planOutput=document.getElementById("safetyPlanResult");
+  const planAdvice={
+    password:{ar:"استخدمي كلمة مرور طويلة وفريدة لكل حساب، وفعّلي المصادقة الثنائية. لا تدخلي كلمة مرورك الحقيقية في أدوات تجريبية.",en:"Use a long, unique password for each account and enable two-factor authentication. Never enter your real password into demo tools."},
+    links:{ar:"افحصي اسم النطاق والمرسل، ولا تفتحي الروابط المختصرة أو العاجلة قبل التحقق من الجهة عبر موقعها الرسمي.",en:"Check the sender and domain. Avoid urgent or shortened links until you verify through the organisation's official website."},
+    privacy:{ar:"راجعي من يستطيع رؤية منشوراتك وموقعك وقائمة أصدقائك، وأوقفي مشاركة الموقع غير الضرورية.",en:"Review who can see your posts, location and friends list, and turn off unnecessary location sharing."},
+    ai:{ar:"لا تضعي في أدوات الذكاء الاصطناعي كلمات مرور أو رموز تحقق أو صورًا ووثائق خاصة أو معلومات تكشف موقعك.",en:"Never put passwords, verification codes, private photos, documents or location-revealing details into AI tools."},
+    bullying:{ar:"لا تردي بإساءة. احتفظي بالأدلة، واستخدمي الحظر والإبلاغ، وأخبري شخصًا بالغًا موثوقًا إذا استمر الأمر أو وُجد تهديد.",en:"Do not retaliate. Preserve evidence, block and report, and tell a trusted adult if it continues or involves threats."}
+  };
+  if(planButton&&planOutput){planButton.addEventListener("click",()=>{
+    const selected=[...document.querySelectorAll(".plan-check:checked")].map(input=>input.value);
+    const en=document.documentElement.lang==="en";
+    if(!selected.length){planOutput.textContent=en?"Choose at least one situation to build your plan.":"اختاري موقفًا واحدًا على الأقل لإنشاء خطتك.";planOutput.classList.add("show");return;}
+    const heading=en?"Your recommended actions:":"خطوات الحماية المقترحة لكِ:";
+    planOutput.textContent=heading+"\n"+selected.map((key,i)=>(i+1)+". "+planAdvice[key][en?"en":"ar"]).join("\n\n");
+    planOutput.classList.add("show");
+  });}
+  const challenges=[
+    {ar:"وصلك إشعار عاجل يطلب تحديث كلمة المرور عبر رابط مختصر.",en:"You receive an urgent alert asking you to update your password through a shortened link.",opts:[["أفتح الرابط فورًا","Open it immediately",false],["أدخل إلى الموقع الرسمي بنفسي للتحقق","Visit the official website myself to verify",true]],why:["الاستعجال والرابط المختصر علامتان تستدعيان التحقق. افتحي الموقع الرسمي بنفسك.","Urgency and shortened links are warning signs. Visit the official site yourself."]},
+    {ar:"شخص يدّعي أنه من الدعم الفني ويطلب رمز التحقق لمساعدتك.",en:"Someone claiming to be support asks for your verification code to help you.",opts:[["أرسل الرمز لأنه من الدعم","Send the code because they are support",false],["أرفض مشاركة الرمز وأتواصل مع الدعم من التطبيق الرسمي","Never share the code; contact support through the official app",true]],why:["رموز التحقق سرية ولا يطلبها الدعم الحقيقي منك لمشاركتها.","Verification codes are private and should never be shared with someone claiming to be support."]},
+    {ar:"تطبيق مجاني يطلب الوصول إلى جهات الاتصال والموقع دون سبب واضح.",en:"A free app requests contacts and location access without a clear reason.",opts:[["أوافق على كل الصلاحيات","Allow every permission",false],["أرفض الصلاحيات غير الضرورية وأراجع سياسة الخصوصية","Deny unnecessary permissions and review the privacy policy",true]],why:["امنحي التطبيق أقل قدر من الصلاحيات اللازمة فقط.","Grant only the minimum permissions the app genuinely needs."]}
+  ];
+  let index=0,answered=false,score=0;
+  const question=document.getElementById("detectiveQuestion"),options=document.getElementById("detectiveOptions"),feedback=document.getElementById("detectiveFeedback"),counter=document.getElementById("detectiveCounter"),next=document.getElementById("nextDetective");
+  function render(){if(!question||!options||!feedback||!next)return;const en=document.documentElement.lang==="en",item=challenges[index];answered=false;feedback.textContent="";next.disabled=true;counter.textContent=en?"Scenario "+(index+1)+" of "+challenges.length:"الموقف "+(index+1)+" من "+challenges.length;question.textContent=item[en?"en":"ar"];options.innerHTML="";item.opts.forEach((choice,i)=>{const b=document.createElement("button");b.type="button";b.className="choice-btn";b.textContent=choice[en?1:0];b.addEventListener("click",()=>{if(answered)return;answered=true;[...options.children].forEach(x=>x.disabled=true);if(choice[2]){score++;b.classList.add("correct");}else{b.classList.add("wrong");const correct=[...options.children][item.opts.findIndex(x=>x[2])];if(correct)correct.classList.add("correct");}feedback.textContent=item.why[en?1:0];next.disabled=false;next.textContent=index===challenges.length-1?(en?"See result":"عرض النتيجة"):(en?"Next scenario":"الموقف التالي");});options.appendChild(b);});}
+  if(next){next.addEventListener("click",()=>{if(!answered)return;if(index<challenges.length-1){index++;render();}else{const en=document.documentElement.lang==="en";question.textContent=en?"Challenge complete":"انتهى التحدي";options.innerHTML="";counter.textContent=en?"Your score":"نتيجتك";feedback.textContent=en?("You answered "+score+" out of "+challenges.length+" correctly. Review the explanations and try again."):"أجبتِ إجابة صحيحة عن "+score+" من "+challenges.length+". راجعي التفسيرات وحاولي مرة أخرى.";next.disabled=false;next.textContent=en?"Try again":"إعادة التحدي";next.onclick=()=>{index=0;score=0;next.onclick=null;next.textContent=en?"Next scenario":"الموقف التالي";render();};}});render();}
+  // Persist learning progress only on this device; never store passwords or names.
+  try{const saved=JSON.parse(localStorage.getItem("amanak-progress-v1")||"null");if(saved&&typeof saved==="object"){totalPoints=Number.isFinite(saved.points)?saved.points:totalPoints;completedQuizzes=Number.isFinite(saved.quizzes)?saved.quizzes:completedQuizzes;earnedBadges=Array.isArray(saved.badges)?saved.badges.filter(x=>["safe","expert","champion"].includes(x)):earnedBadges;document.querySelectorAll(".badge-item").forEach((item,i)=>{if(earnedBadges.includes(["safe","expert","champion"][i]))item.classList.remove("locked");});updateAchievements();}}catch(e){}
+  const originalUpdate=updateAchievements;
+  updateAchievements=function(){originalUpdate();try{localStorage.setItem("amanak-progress-v1",JSON.stringify({points:totalPoints,quizzes:completedQuizzes,badges:earnedBadges}));}catch(e){}};
+  updateAchievements();
+})();
