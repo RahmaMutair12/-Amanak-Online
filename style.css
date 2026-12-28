@@ -1398,3 +1398,40 @@ button {
     display: none !important;
   }
 }
+
+
+/* CLEARER, LARGER NAVIGATION TEXT — desktop, laptop and tablet */
+@media (min-width: 821px) {
+  .main-navbar .nav-menu {
+    gap: clamp(8px, 1vw, 16px) !important;
+  }
+  .main-navbar .nav-menu a {
+    font-size: clamp(16px, 1.05vw, 18px) !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+  }
+  .main-navbar .nav-cta {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    padding: 11px 18px !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1400px) {
+  .main-navbar .nav-container {
+    flex-wrap: wrap !important;
+  }
+  .main-navbar .nav-menu {
+    flex: 1 1 100% !important;
+    order: 3 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 8px 18px !important;
+    padding: 5px 0 !important;
+  }
+  .main-navbar .nav-cta {
+    order: 2 !important;
+    margin-inline-start: auto !important;
+  }
+}
