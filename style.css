@@ -1348,3 +1348,19 @@ button {
     letter-spacing: 0;
   }
 }
+
+
+/* NAV ALL SECTIONS — make every menu item clearly readable */
+.main-navbar .nav-menu a {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.55 !important;
+}
+@media (min-width: 1000px) {
+  .main-navbar .nav-menu { gap: 8px 12px !important; }
+  .main-navbar .nav-menu a { padding: 6px 4px !important; }
+}
+@media (max-width: 999px) {
+  .main-navbar .nav-menu a { padding: 12px 14px !important; }
+}
