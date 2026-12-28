@@ -1294,7 +1294,7 @@ button {
 /* NAV TYPOGRAPHY RESTORE: small, light labels; keep links visible outside the menu */
 @media (min-width: 581px) {
   .main-navbar .nav-menu a {
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 500 !important;
     letter-spacing: 0 !important;
   }
