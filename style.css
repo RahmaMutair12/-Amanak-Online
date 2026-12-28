@@ -1302,3 +1302,19 @@ button {
     padding: 9px 11px;
   }
 }
+
+
+/* Navigation typography: slightly smaller and less heavy (phone unchanged) */
+@media (min-width: 581px) {
+  .main-navbar .nav-menu a {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1280px) {
+  .main-navbar .nav-menu a {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+}
