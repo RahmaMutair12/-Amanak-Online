@@ -1302,3 +1302,26 @@ button {
     padding: 9px 11px;
   }
 }
+
+
+/* NAV TEXT SIZE RESTORE — readable navigation on tablet and desktop */
+@media (min-width: 1000px) and (max-width: 1400px) {
+  .main-navbar .nav-menu {
+    gap: 7px;
+  }
+  .main-navbar .nav-menu a {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    padding-inline: 2px;
+  }
+}
+@media (min-width: 1401px) {
+  .main-navbar .nav-menu {
+    gap: 12px;
+  }
+  .main-navbar .nav-menu a {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
