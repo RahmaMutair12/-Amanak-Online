@@ -1470,3 +1470,61 @@ button {
   .about-competition-link { margin: 26px auto 30px; }
   .about-competition-link a { font-size: 16px; }
 }
+
+
+/* TRUST, SOURCES AND TRANSPARENT LEARNING IMPACT */
+.impact-note,
+.source-disclaimer {
+  max-width: 850px;
+  margin: 18px auto 26px;
+  color: rgba(225,239,255,.72);
+  text-align: center;
+  line-height: 1.9;
+  font-size: 13px;
+}
+.source-grid {
+  align-items: stretch;
+}
+.source-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+}
+.source-card h3 {
+  line-height: 1.7;
+}
+.source-card p {
+  flex: 1;
+}
+.source-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--cyan);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.source-card a:hover {
+  color: #fff;
+}
+.source-card a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (max-width: 820px) {
+  .source-card {
+    min-height: 0;
+  }
+  .source-card h3 {
+    font-size: 17px;
+  }
+  .impact-note,
+  .source-disclaimer {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+}
