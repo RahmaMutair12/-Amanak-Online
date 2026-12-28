@@ -1528,3 +1528,33 @@ button {
     padding-inline: 8px;
   }
 }
+
+
+/* Keep all navigation labels readable: use a second row instead of shrinking text */
+@media (min-width: 821px) {
+  .main-navbar .nav-container {
+    flex-wrap: wrap !important;
+  }
+  .main-navbar .nav-menu {
+    order: 5 !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px 18px !important;
+    padding: 8px 0 5px !important;
+  }
+  .main-navbar .nav-menu a {
+    font-size: clamp(16px, 1.05vw, 18px) !important;
+    font-weight: 700 !important;
+    line-height: 1.55 !important;
+    white-space: nowrap !important;
+  }
+  .main-navbar .nav-cta {
+    order: 4 !important;
+    margin-inline-start: auto !important;
+    font-size: 16px !important;
+  }
+}
