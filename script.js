@@ -140,33 +140,40 @@ function updatePasswordStrength() {
     return;
   }
 
+  // Educational estimate only: length and character variety are not a full security audit.
+  const commonPasswords = new Set([
+    "password", "password123", "12345678", "123456789", "qwerty123",
+    "admin123", "welcome123", "iloveyou"
+  ]);
+  const normalized = password.toLowerCase();
+  const looksCommon = commonPasswords.has(normalized);
   let score = 0;
 
-  if (password.length >= 8) score++;
   if (password.length >= 12) score++;
+  if (password.length >= 16) score += 2;
+  if (password.length >= 20) score++;
   if (/[A-Z]/.test(password)) score++;
   if (/[a-z]/.test(password)) score++;
   if (/[0-9]/.test(password)) score++;
   if (/[^A-Za-z0-9]/.test(password)) score++;
+  if (looksCommon) score = 0;
 
-  const percentage = Math.min((score / 6) * 100, 100);
-
+  const percentage = Math.min((score / 8) * 100, 100);
   strengthBar.style.width = percentage + "%";
 
   let message;
-
-  if (score <= 2) {
+  if (looksCommon || password.length < 12 || score <= 3) {
     message = currentLanguage === "ar"
-      ? "كلمة المرور ضعيفة"
-      : "Weak password";
-  } else if (score <= 4) {
+      ? "تحتاج إلى تحسين — جرّب عبارة مرور أطول وفريدة"
+      : "Needs improvement — try a longer, unique passphrase";
+  } else if (password.length >= 16 && score >= 6) {
     message = currentLanguage === "ar"
-      ? "كلمة المرور متوسطة"
-      : "Medium password";
+      ? "تبدو أفضل مبدئيًا — استخدمها لحساب واحد فقط"
+      : "Looks stronger as a first estimate — use it for one account only";
   } else {
     message = currentLanguage === "ar"
-      ? "كلمة المرور قوية"
-      : "Strong password";
+      ? "متوسطة مبدئيًا — اجعلها أطول وفريدة"
+      : "Moderate estimate — make it longer and unique";
   }
 
   passwordResult.textContent = message;
