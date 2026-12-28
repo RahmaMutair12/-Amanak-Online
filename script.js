@@ -75,22 +75,31 @@ if (langBtn) {
 /* MOBILE MENU */
 
 if (menuBtn && mainNav) {
-  menuBtn.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("show");
-
+  const setMenuState = (isOpen) => {
+    mainNav.classList.toggle("show", isOpen);
     menuBtn.setAttribute("aria-expanded", String(isOpen));
-
+    menuBtn.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
     menuBtn.innerHTML = isOpen
-      ? '<i class="bi bi-x-lg"></i>'
-      : '<i class="bi bi-list"></i>';
+      ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+      : '<i class="bi bi-list" aria-hidden="true"></i>';
+  };
+
+  menuBtn.addEventListener("click", () => {
+    setMenuState(!mainNav.classList.contains("show"));
   });
 
   mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      mainNav.classList.remove("show");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.innerHTML = '<i class="bi bi-list"></i>';
-    });
+    link.addEventListener("click", () => setMenuState(false));
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!mainNav.contains(event.target) && !menuBtn.contains(event.target)) {
+      setMenuState(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuState(false);
   });
 }
 
