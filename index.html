@@ -32,6 +32,8 @@
       <a href="#about" data-ar="عن المنصة" data-en="About">عن المنصة</a>
       <a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a>
       <a href="#tools" data-ar="الأدوات التفاعلية" data-en="Interactive Tools">الأدوات التفاعلية</a>
+      <a href="#ai-safety" data-ar="أمان الذكاء الاصطناعي" data-en="AI Safety">أمان الذكاء الاصطناعي</a>
+      <a href="#cyberbullying" data-ar="مواجهة التنمر" data-en="Cyberbullying Help">مواجهة التنمر</a>
       <a href="#quiz" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a>
       <a href="#emergency" data-ar="الطوارئ الرقمية" data-en="Digital Emergency">الطوارئ الرقمية</a>
       <a href="#achievements" data-ar="الإنجازات" data-en="Achievements">الإنجازات</a>
@@ -220,6 +222,53 @@
       <div id="phishingOptions" class="choices"></div>
       <p id="phishingFeedback" class="feedback"></p>
       <button class="btn-primary-custom" id="nextPhishing" data-ar="الموقف التالي" data-en="Next scenario">الموقف التالي</button>
+    </article>
+  </div>
+</section>
+
+
+<section class="section-padding" id="ai-safety">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag" data-ar="ذكاء اصطناعي مسؤول" data-en="Responsible AI">ذكاء اصطناعي مسؤول</span>
+      <h2 data-ar="قبل ما تشارك أي معلومة مع AI" data-en="Before sharing anything with AI">قبل ما تشارك أي معلومة مع AI</h2>
+      <p data-ar="مختبر تفاعلي يعلّمك تميّز البيانات التي يجب أن تبقى خاصة." data-en="An interactive lab to help identify information that should stay private.">مختبر تفاعلي يعلّمك تميّز البيانات التي يجب أن تبقى خاصة.</p>
+    </div>
+    <article class="tool-card smart-lab">
+      <div class="info-icon"><i class="bi bi-robot"></i></div>
+      <h3 data-ar="افحص نوع المعلومة" data-en="Check the information type">افحص نوع المعلومة</h3>
+      <label for="aiDataType" data-ar="ما الذي تفكر في مشاركته؟" data-en="What are you thinking of sharing?">ما الذي تفكر في مشاركته؟</label>
+      <select id="aiDataType" class="smart-select">
+        <option value="general" data-ar="سؤال عام أو معلومة دراسية" data-en="A general or school question">سؤال عام أو معلومة دراسية</option>
+        <option value="school" data-ar="اسم المدرسة أو الجدول أو مكان الدرس" data-en="School name, timetable or lesson location">اسم المدرسة أو الجدول أو مكان الدرس</option>
+        <option value="photo" data-ar="صورة شخصية أو صورة بها أشخاص" data-en="A personal photo or a photo with people">صورة شخصية أو صورة بها أشخاص</option>
+        <option value="location" data-ar="عنوان المنزل أو موقعي الحالي" data-en="Home address or live location">عنوان المنزل أو موقعي الحالي</option>
+        <option value="secret" data-ar="كلمة مرور أو رمز تحقق أو بيانات حساب" data-en="Password, verification code or account details">كلمة مرور أو رمز تحقق أو بيانات حساب</option>
+      </select>
+      <button type="button" class="btn-primary-custom" id="checkAIData" data-ar="اعرف مستوى الأمان" data-en="Check safety level">اعرف مستوى الأمان</button>
+      <div id="aiSafetyResult" class="smart-result" role="status" aria-live="polite" data-ar="اختار نوع المعلومة ثم اضغط على زر الفحص." data-en="Choose an information type, then check it.">اختار نوع المعلومة ثم اضغط على زر الفحص.</div>
+      <p class="smart-note" data-ar="قاعدة AMANAK: لا تشارك أبدًا كلمات المرور أو رموز التحقق، واطلب إذن أصحاب الصور قبل استخدامها." data-en="AMANAK rule: Never share passwords or verification codes, and get permission before using other people's photos.">قاعدة AMANAK: لا تشارك أبدًا كلمات المرور أو رموز التحقق، واطلب إذن أصحاب الصور قبل استخدامها.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section-padding section-alt" id="cyberbullying">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag" data-ar="مساحة آمنة للجميع" data-en="A safer space for everyone">مساحة آمنة للجميع</span>
+      <h2 data-ar="لو واجهت تنمرًا إلكترونيًا، تتصرف إزاي؟" data-en="What if you face cyberbullying?">لو واجهت تنمرًا إلكترونيًا، تتصرف إزاي؟</h2>
+      <p data-ar="اختار الموقف وشوف خطوات عملية وآمنة للتعامل معه." data-en="Choose a situation to see practical and safe steps.">اختار الموقف وشوف خطوات عملية وآمنة للتعامل معه.</p>
+    </div>
+    <article class="tool-card smart-lab">
+      <div class="info-icon"><i class="bi bi-chat-heart"></i></div>
+      <h3 data-ar="دليل التصرف الصحيح" data-en="A guide to the right response">دليل التصرف الصحيح</h3>
+      <div class="bullying-options">
+        <button type="button" class="choice-btn bullying-choice" data-case="messages" data-ar="رسائل مزعجة أو إهانات متكررة" data-en="Repeated insulting or unwanted messages">رسائل مزعجة أو إهانات متكررة</button>
+        <button type="button" class="choice-btn bullying-choice" data-case="threat" data-ar="تهديد أو ابتزاز أو تهديد بنشر معلومات" data-en="Threats, blackmail or threats to share information">تهديد أو ابتزاز أو تهديد بنشر معلومات</button>
+        <button type="button" class="choice-btn bullying-choice" data-case="fake" data-ar="حساب مزيف ينتحل شخصيتي" data-en="A fake account impersonating me">حساب مزيف ينتحل شخصيتي</button>
+      </div>
+      <div id="bullyingAdvice" class="smart-result" role="status" aria-live="polite" data-ar="اختار الموقف لعرض خطوات المساعدة." data-en="Choose a situation to see the steps.">اختار الموقف لعرض خطوات المساعدة.</div>
+      <p class="smart-note" data-ar="لو فيه تهديد أو ابتزاز، لا تواجه الموقف وحدك: احتفظ بالأدلة، أوقف التواصل، واطلب مساعدة شخص بالغ موثوق فورًا." data-en="If there are threats or blackmail, don't handle it alone: preserve evidence, stop engaging and contact a trusted adult immediately.">لو فيه تهديد أو ابتزاز، لا تواجه الموقف وحدك: احتفظ بالأدلة، أوقف التواصل، واطلب مساعدة شخص بالغ موثوق فورًا.</p>
     </article>
   </div>
 </section>
