@@ -193,6 +193,7 @@ if (togglePassword && passwordInput) {
 /* CHECKLIST */
 
 const safetyChecks = document.querySelectorAll(".safety-check");
+let checklistCelebrated = false;
 
 function updateChecklist() {
   const checked = document.querySelectorAll(".safety-check:checked").length;
@@ -208,13 +209,16 @@ function updateChecklist() {
   if (percentElement) percentElement.textContent = percentage + "%";
   if (barElement) barElement.style.width = percentage + "%";
 
-  if (percentage === 100 && !earnedBadges.includes("checklist")) {
+  if (percentage === 100 && !checklistCelebrated) {
+    checklistCelebrated = true;
     unlockBadge("safe");
 
     showToast(currentLanguage === "ar"
       ? "أكملت قائمة الأمان!"
       : "Safety checklist completed!");
   }
+
+  if (percentage < 100) checklistCelebrated = false;
 }
 
 safetyChecks.forEach(check => {
