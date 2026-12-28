@@ -1484,3 +1484,32 @@ button {
     border-bottom: 0 !important;
   }
 }
+
+
+/* FINAL TABLET MENU + ABOUT/SERVICES SPACING OVERRIDE */
+@media screen and (min-width: 581px) and (max-width: 1400px) {
+  .main-navbar .nav-menu.show a,
+  .main-navbar #mainNav.show a {
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    line-height: 1.8 !important;
+    padding: 17px 20px !important;
+    min-height: 64px !important;
+  }
+  .main-navbar .nav-menu.show,
+  .main-navbar #mainNav.show {
+    gap: 5px !important;
+    padding: 18px 22px !important;
+  }
+}
+.about-services {
+  margin-top: 90px !important;
+  padding-top: 52px !important;
+}
+.about-services::before {
+  margin-top: -55px !important;
+  margin-bottom: 42px !important;
+}
+.about-services .compact-heading {
+  margin-bottom: 38px !important;
+}
