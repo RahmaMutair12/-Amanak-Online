@@ -1649,3 +1649,40 @@ button {
     display: none !important;
   }
 }
+
+
+/* Mobile-only menu reliability and slightly larger section links.
+   Tablet navigation rules above remain untouched. */
+@media (max-width: 580px) {
+  .main-navbar,
+  .main-navbar .nav-container,
+  .main-navbar .nav-actions {
+    position: relative;
+  }
+  .main-navbar .nav-actions {
+    z-index: 10004 !important;
+  }
+  .main-navbar .menu-btn {
+    position: relative !important;
+    z-index: 10005 !important;
+    display: grid !important;
+    place-items: center !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .main-navbar .nav-menu {
+    z-index: 10003 !important;
+  }
+  .main-navbar .nav-menu.show {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .main-navbar .nav-menu a {
+    font-size: 15px !important;
+    padding: 11px 13px !important;
+    line-height: 1.55 !important;
+  }
+}
