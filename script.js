@@ -782,3 +782,65 @@ changeLanguage("ar");
 updateAchievements();
 updateChecklist();
 renderPhishing();
+
+
+/* AMANAK COMPETITION FEATURES */
+const aiCheckButton = document.getElementById("checkAIData");
+const aiDataType = document.getElementById("aiDataType");
+const aiSafetyResult = document.getElementById("aiSafetyResult");
+
+const aiSafetyAdvice = {
+  general: {
+    ar: "مناسب غالبًا: يمكنك طرح الأسئلة العامة وطلب شرح الدروس. تجنب إضافة تفاصيل شخصية غير ضرورية.",
+    en: "Usually okay: Ask general questions or request lesson explanations. Avoid adding unnecessary personal details."
+  },
+  school: {
+    ar: "انتبه: لا تجمع اسم المدرسة والجدول ومواعيدك أو أماكنك في رسالة واحدة. احذف التفاصيل التي تكشف روتينك أو مكانك.",
+    en: "Be careful: Don't combine your school, timetable and routine or locations. Remove details that reveal where you are or when."
+  },
+  photo: {
+    ar: "راجع الصورة أولًا: استأذن الأشخاص الظاهرين، وأخفِ الوجوه والبطاقات والشعارات وأي تفاصيل تكشف المكان قبل المشاركة.",
+    en: "Review the photo first: Get permission from people shown and hide faces, IDs, logos and location clues before sharing."
+  },
+  location: {
+    ar: "معلومة شديدة الخصوصية: لا تشارك عنوان المنزل أو موقعك المباشر. استخدم وصفًا عامًا لا يكشف مكانك.",
+    en: "Highly private: Don't share your home address or live location. Use a general description that doesn't reveal where you are."
+  },
+  secret: {
+    ar: "توقف! لا تشارك كلمات المرور أو رموز التحقق أو بيانات الدخول مع أي أداة أو شخص. هذه المعلومات تتيح الوصول إلى حسابك.",
+    en: "Stop! Never share passwords, verification codes or login details with any tool or person. They can give access to your account."
+  }
+};
+
+if (aiCheckButton && aiDataType && aiSafetyResult) {
+  aiCheckButton.addEventListener("click", () => {
+    const advice = aiSafetyAdvice[aiDataType.value];
+    if (advice) aiSafetyResult.textContent = advice[currentLanguage] || advice.ar;
+  });
+}
+
+const bullyingAdvice = {
+  messages: {
+    ar: "1) لا ترد بإهانة أو تدخل في جدال.\n2) احتفظ بلقطات شاشة توضح الرسائل والحساب والتاريخ.\n3) استخدم الحظر والإبلاغ داخل المنصة.\n4) تحدث مع شخص بالغ تثق به إذا استمر الأمر.",
+    en: "1) Don't reply with insults or get drawn into an argument.\n2) Keep screenshots showing the messages, account and date.\n3) Block and report the account.\n4) Tell a trusted adult if it continues."
+  },
+  threat: {
+    ar: "1) لا تدفع مالًا ولا ترسل معلومات أو صورًا إضافية.\n2) لا تحذف الرسائل؛ احتفظ بالأدلة بأمان.\n3) أوقف التواصل وأبلغ المنصة.\n4) أخبر شخصًا بالغًا موثوقًا فورًا، وإذا كان هناك خطر مباشر اطلب مساعدة الطوارئ المحلية.",
+    en: "1) Don't pay or send more information or images.\n2) Don't delete the messages; preserve evidence safely.\n3) Stop engaging and report the account.\n4) Tell a trusted adult immediately; if there is immediate danger, contact local emergency services."
+  },
+  fake: {
+    ar: "1) احتفظ برابط الحساب المزيف ولقطات شاشة له.\n2) أبلغ عن الحساب باعتباره انتحال شخصية.\n3) نبّه أصدقاءك من خلال حسابك الحقيقي دون نشر بيانات إضافية.\n4) راجع إعدادات الخصوصية وأمّن حسابك.",
+    en: "1) Save the fake account link and screenshots.\n2) Report it for impersonation.\n3) Warn friends from your real account without sharing extra personal details.\n4) Review privacy settings and secure your account."
+  }
+};
+
+document.querySelectorAll(".bullying-choice").forEach(button => {
+  button.addEventListener("click", () => {
+    const advice = bullyingAdvice[button.dataset.case];
+    const output = document.getElementById("bullyingAdvice");
+    if (!advice || !output) return;
+    output.textContent = advice[currentLanguage] || advice.ar;
+    document.querySelectorAll(".bullying-choice").forEach(item => item.classList.remove("correct"));
+    button.classList.add("correct");
+  });
+});
