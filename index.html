@@ -34,6 +34,8 @@
       <a href="#tools" data-ar="الأدوات التفاعلية" data-en="Interactive Tools">الأدوات التفاعلية</a>
       <a href="#ai-safety" data-ar="أمان الذكاء الاصطناعي" data-en="AI Safety">أمان الذكاء الاصطناعي</a>
       <a href="#cyberbullying" data-ar="مواجهة التنمر" data-en="Cyberbullying Help">مواجهة التنمر</a>
+      <a href="#personal-plan" data-ar="خطة الحماية" data-en="Safety plan">خطة الحماية</a>
+      <a href="#detective-challenge" data-ar="تحدي المحقق" data-en="Detective challenge">تحدي المحقق</a>
       <a href="#quiz" data-ar="اختبر نفسك" data-en="Quiz">اختبر نفسك</a>
       <a href="#emergency" data-ar="الطوارئ الرقمية" data-en="Digital Emergency">الطوارئ الرقمية</a>
       <a href="#achievements" data-ar="الإنجازات" data-en="Achievements">الإنجازات</a>
@@ -273,7 +275,47 @@
   </div>
 </section>
 
-<section class="section-padding section-alt" id="quiz">
+
+
+<section class="section-padding section-alt" id="personal-plan">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag" data-ar="ابتكار AMANAK" data-en="AMANAK innovation">ابتكار AMANAK</span>
+      <h2 data-ar="مستشارك الذكي لخطة الأمان" data-en="Your personal digital safety plan">مستشارك الذكي لخطة الأمان</h2>
+      <p data-ar="اختاري المواقف التي تنطبق عليكِ لتحصلي على خطوات حماية عملية. لا نطلب اسمك أو أي بيانات تعريفية." data-en="Choose the situations that apply to you to get practical safety steps. No name or identifying data is requested.">اختاري المواقف التي تنطبق عليكِ لتحصلي على خطوات حماية عملية. لا نطلب اسمك أو أي بيانات تعريفية.</p>
+    </div>
+    <div class="tool-card innovation-card">
+      <div class="plan-options">
+        <label><input type="checkbox" class="plan-check" value="password"><span data-ar="أستخدم كلمات مرور متشابهة أو ضعيفة" data-en="I reuse passwords or use weak ones">أستخدم كلمات مرور متشابهة أو ضعيفة</span></label>
+        <label><input type="checkbox" class="plan-check" value="links"><span data-ar="أحيانًا لا أعرف إذا كان الرابط موثوقًا" data-en="Sometimes I cannot tell if a link is trustworthy">أحيانًا لا أعرف إذا كان الرابط موثوقًا</span></label>
+        <label><input type="checkbox" class="plan-check" value="privacy"><span data-ar="أحتاج إلى ضبط خصوصية حساباتي" data-en="I need to review my account privacy">أحتاج إلى ضبط خصوصية حساباتي</span></label>
+        <label><input type="checkbox" class="plan-check" value="ai"><span data-ar="أستخدم أدوات الذكاء الاصطناعي وأريد حماية بياناتي" data-en="I use AI tools and want to protect my data">أستخدم أدوات الذكاء الاصطناعي وأريد حماية بياناتي</span></label>
+        <label><input type="checkbox" class="plan-check" value="bullying"><span data-ar="أريد معرفة التصرف الصحيح عند التنمر الإلكتروني" data-en="I want to know how to respond to cyberbullying">أريد معرفة التصرف الصحيح عند التنمر الإلكتروني</span></label>
+      </div>
+      <button type="button" class="btn-primary-custom" id="buildSafetyPlan" data-ar="أنشئ خطة الحماية" data-en="Build my safety plan">أنشئ خطة الحماية</button>
+      <div id="safetyPlanResult" class="innovation-result" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-padding" id="detective-challenge">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag" data-ar="تحدي تفاعلي" data-en="Interactive challenge">تحدي تفاعلي</span>
+      <h2 data-ar="تحدي المحقق الرقمي" data-en="Digital detective challenge">تحدي المحقق الرقمي</h2>
+      <p data-ar="حللي الموقف واختاري التصرف الأكثر أمانًا، ثم اقرئي سبب الإجابة." data-en="Analyze each situation, choose the safest action, then read why.">حللي الموقف واختاري التصرف الأكثر أمانًا، ثم اقرئي سبب الإجابة.</p>
+    </div>
+    <article class="tool-card innovation-card">
+      <span class="section-tag" id="detectiveCounter">الموقف 1 من 3</span>
+      <h3 id="detectiveQuestion">وصلك إشعار عاجل يطلب تحديث كلمة المرور عبر رابط مختصر.</h3>
+      <div id="detectiveOptions" class="choices"></div>
+      <p id="detectiveFeedback" class="feedback" aria-live="polite"></p>
+      <button type="button" class="btn-primary-custom" id="nextDetective" disabled data-ar="الموقف التالي" data-en="Next scenario">الموقف التالي</button>
+    </article>
+  </div>
+</section>
+
+<section class="section-padding" id="quiz">
   <div class="container">
     <div class="section-heading">
       <span class="section-tag" data-ar="تحدي المعرفة" data-en="Knowledge challenge">تحدي المعرفة</span>
