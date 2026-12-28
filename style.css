@@ -1412,3 +1412,75 @@ button {
     border-bottom: 0;
   }
 }
+
+
+/* CLEAR SEPARATOR BETWEEN ABOUT THE PLATFORM AND ITS SERVICES */
+.about-services {
+  margin-top: 46px;
+  padding-top: 34px;
+  border-top: 2px solid rgba(0, 220, 255, .55);
+  position: relative;
+}
+.about-services::before {
+  content: "";
+  display: block;
+  width: 86px;
+  height: 4px;
+  margin: -37px auto 32px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #00dcff, #246bff, #ed35ed);
+  box-shadow: 0 0 14px rgba(0, 220, 255, .35);
+}
+.about-services .compact-heading {
+  margin-bottom: 28px;
+}
+
+/* TABLET NAVIGATION — larger readable section labels */
+@media (min-width: 581px) and (max-width: 1400px) {
+  .main-navbar .nav-container {
+    min-height: 82px;
+  }
+  .main-navbar .menu-btn {
+    display: grid !important;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    font-size: 32px;
+  }
+  .main-navbar .nav-menu:not(.show) {
+    display: none !important;
+  }
+  .main-navbar .nav-menu.show {
+    display: flex !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    right: 2% !important;
+    left: 2% !important;
+    width: 96% !important;
+    max-height: 76vh !important;
+    overflow-y: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 14px 20px !important;
+    background: rgba(3, 8, 23, .99) !important;
+    border: 2px solid var(--cyan) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 14px 35px rgba(0,0,0,.48) !important;
+    z-index: 10000 !important;
+  }
+  .main-navbar .nav-menu.show a {
+    display: block !important;
+    width: 100% !important;
+    padding: 15px 16px !important;
+    font-size: 24px !important;
+    line-height: 1.65 !important;
+    font-weight: 900 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    border-bottom: 1px solid rgba(0, 220, 255, .2) !important;
+  }
+  .main-navbar .nav-menu.show a:last-child {
+    border-bottom: 0 !important;
+  }
+}
