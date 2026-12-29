@@ -1747,16 +1747,29 @@ button {
 }
 
 
-/* CTA: place the journey button beneath the student credit card */
-.cta-section > .container > a.btn-light {
-  display: flex;
-  width: fit-content;
-  margin: 0 auto;
-  background: var(--grad);
-  color: #fff;
-  box-shadow: 0 0 20px rgba(0, 180, 255, 0.25);
+/* AMANAK CTA FINAL FIX — force the exact primary-button gradient on every screen */
+.cta-section .container > a.btn-light {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100%;
+  margin: 0 auto !important;
+  background: linear-gradient(110deg, #00d9ff 0%, #286cff 55%, #e52de9 100%) !important;
+  background-image: linear-gradient(110deg, #00d9ff 0%, #286cff 55%, #e52de9 100%) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: 0 0 20px rgba(0, 180, 255, .25) !important;
 }
-.cta-section > .container > a.btn-light:hover {
+.cta-section .container > a.btn-light:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 28px rgba(0, 210, 255, 0.42);
+  box-shadow: 0 0 28px rgba(0, 210, 255, .42) !important;
+}
+@media (min-width: 581px) {
+  .cta-section .student-credit {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .cta-section .container > a.btn-light {
+    margin-top: 0 !important;
+  }
 }
