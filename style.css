@@ -1686,3 +1686,62 @@ button {
     line-height: 1.55 !important;
   }
 }
+
+
+/* إبراز اسم صاحبة المنصة داخل قسم الدعوة */
+.cta-section .student-credit {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: min(88%, 390px);
+  margin: 10px auto 22px;
+  padding: 18px 34px 20px;
+  overflow: hidden;
+  color: #f5fbff;
+  background: linear-gradient(135deg, rgba(5, 35, 73, .96), rgba(4, 20, 48, .98));
+  border: 1.5px solid rgba(0, 210, 255, .8);
+  border-radius: 18px;
+  box-shadow: 0 0 0 4px rgba(0, 190, 255, .07), 0 12px 34px rgba(0, 160, 255, .18), inset 0 0 24px rgba(0, 190, 255, .07);
+  animation: creditFloat 3.2s ease-in-out infinite;
+}
+.cta-section .credit-label {
+  color: #9deaff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+.cta-section .credit-name {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 900;
+  line-height: 1.5;
+  text-shadow: 0 0 13px rgba(0, 205, 255, .42);
+}
+.cta-section .credit-sparkle {
+  position: absolute;
+  top: 10px;
+  left: 13px;
+  color: #65e6ff;
+  font-size: 20px;
+  animation: creditTwinkle 1.8s ease-in-out infinite;
+}
+@keyframes creditFloat {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 0 4px rgba(0, 190, 255, .07), 0 12px 34px rgba(0, 160, 255, .18), inset 0 0 24px rgba(0, 190, 255, .07); }
+  50% { transform: translateY(-4px); box-shadow: 0 0 0 6px rgba(0, 190, 255, .09), 0 16px 40px rgba(0, 190, 255, .25), inset 0 0 28px rgba(0, 190, 255, .1); }
+}
+@keyframes creditTwinkle {
+  0%, 100% { opacity: .65; transform: scale(.9) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(8deg); }
+}
+@media (max-width: 480px) {
+  .cta-section .student-credit {
+    min-width: 90%;
+    padding: 16px 20px 18px;
+  }
+  .cta-section .credit-name { font-size: 23px; }
+}
