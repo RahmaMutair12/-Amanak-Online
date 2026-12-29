@@ -1745,3 +1745,18 @@ button {
   }
   .cta-section .credit-name { font-size: 23px; }
 }
+
+
+/* CTA: place the journey button beneath the student credit card */
+.cta-section > .container > a.btn-light {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto;
+  background: var(--grad);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(0, 180, 255, 0.25);
+}
+.cta-section > .container > a.btn-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px rgba(0, 210, 255, 0.42);
+}
