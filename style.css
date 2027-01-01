@@ -1852,3 +1852,29 @@ button {
 .main-navbar .logo {margin-inline-end:auto!important;}
 .main-navbar .nav-actions {margin-inline-start:auto!important;gap:5px!important;}
 }
+
+/* Phone header: keep logo in place; start, menu and language together. */
+@media screen and (max-width:580px) {
+ html body .main-navbar .nav-container {
+  display:flex!important; flex-wrap:nowrap!important; align-items:center!important;
+  justify-content:space-between!important; gap:6px!important; direction:rtl!important;
+ }
+ html body .main-navbar .nav-container > .logo {
+  order:0!important; margin:0!important; flex:0 0 auto!important;
+ }
+ html body .main-navbar .nav-container > .nav-actions {
+  display:grid!important; grid-template-columns:auto auto auto!important;
+  grid-template-rows:auto!important; direction:ltr!important;
+  align-items:center!important; gap:5px!important; margin:0!important; flex:0 0 auto!important;
+ }
+ html body .main-navbar .nav-actions > #langBtn {
+  grid-column:1!important;grid-row:1!important;order:0!important;margin:0!important;
+ }
+ html body .main-navbar .nav-actions > .menu-btn {
+  grid-column:2!important;grid-row:1!important;order:0!important;display:inline-flex!important;margin:0!important;
+ }
+ html body .main-navbar .nav-actions > .nav-cta {
+  grid-column:3!important;grid-row:1!important;order:0!important;display:inline-flex!important;
+  margin:0!important;padding:7px 9px!important;font-size:12px!important;
+ }
+}
