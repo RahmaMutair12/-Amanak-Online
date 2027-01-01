@@ -1830,3 +1830,9 @@ button {
   .main-navbar .nav-menu {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;}
   .cards-grid.four {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
 }
+
+/* Keep the navigation start button beside the language switch. */
+.main-navbar .nav-actions {display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0;}
+.main-navbar .nav-actions .nav-cta {display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;gap:5px;margin:0!important;order:0!important;padding:8px 12px!important;font-size:14px!important;}
+@media(max-width:580px){.main-navbar .nav-actions .nav-cta{padding:7px 9px!important;font-size:12px!important;}.main-navbar .nav-actions{gap:5px!important;}}
+@media(min-width:581px){.main-navbar .nav-actions .nav-cta{font-size:17px!important;padding:10px 16px!important;}}
