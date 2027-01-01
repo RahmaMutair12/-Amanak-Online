@@ -40,6 +40,11 @@
  html body .main-navbar .nav-menu {justify-content:space-between!important;gap:3px!important;}
  html body .main-navbar .nav-menu a {font-size:16px!important;padding:7px 6px!important;}
 }
+@media screen and (min-width:601px) {
+ html body .main-navbar .nav-container {grid-template-columns:auto minmax(0,1fr)!important;}
+ html body .main-navbar .nav-container > .logo {grid-column:2!important;justify-self:end!important;}
+ html body .main-navbar .nav-container > .nav-actions {grid-column:1!important;justify-self:start!important;}
+}
 </style>
 </head>
 <body>
