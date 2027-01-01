@@ -1908,3 +1908,46 @@ button {
  .hero-copy>p {font-size:21px!important;}
  .section-heading h2,.cta-section h2 {font-size:clamp(40px,3vw,50px)!important;}
 }
+
+/* Restore visible section navigation on tablet and larger screens only. */
+@media screen and (min-width:581px) {
+ html body .main-navbar .nav-container {
+  display:grid!important; grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important; gap:10px 14px!important;
+  direction:ltr!important; padding:10px 16px!important;
+ }
+ html body .main-navbar .logo {grid-column:1!important;grid-row:1!important;justify-self:start!important;}
+ html body .main-navbar .nav-actions {grid-column:2!important;grid-row:1!important;justify-self:end!important;margin:0!important;}
+ html body .main-navbar .nav-actions .menu-btn {display:none!important;}
+ html body .main-navbar .nav-menu {
+  grid-column:1 / -1!important;grid-row:2!important;
+  display:grid!important;position:static!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:none!important;max-height:none!important;
+  direction:rtl!important;transform:none!important;overflow:visible!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:6px 10px!important;padding:8px 0 2px!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ html body .main-navbar .nav-menu a {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;white-space:normal!important;
+  font-size:15px!important;line-height:1.5!important;padding:7px 5px!important;
+  border-radius:9px!important;
+ }
+ html body .main-navbar .nav-menu a:hover,html body .main-navbar .nav-menu a.active {
+  color:var(--cyan)!important;background:rgba(0,220,255,.08)!important;
+ }
+ html {scroll-padding-top:210px;}
+}
+@media screen and (min-width:581px) and (max-width:900px) {
+ html body .main-navbar .nav-menu {grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px 6px!important;}
+ html body .main-navbar .nav-menu a {font-size:13px!important;padding:6px 3px!important;}
+ html {scroll-padding-top:260px;}
+}
+@media screen and (min-width:901px) and (max-width:1199px) {
+ html body .main-navbar .nav-menu {grid-template-columns:repeat(6,minmax(0,1fr))!important;}
+ html body .main-navbar .nav-menu a {font-size:14px!important;}
+}
+@media screen and (min-width:1200px) {
+ html body .main-navbar .nav-menu a {font-size:16px!important;}
+}
