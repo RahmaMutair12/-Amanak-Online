@@ -1773,3 +1773,60 @@ button {
     margin-top: 0 !important;
   }
 }
+
+/* Tablet / laptop / desktop only: spacious section navigation and readable type.
+   Phone layout (580px and below) is intentionally unchanged. */
+@media (min-width:581px) {
+  body {font-size:clamp(17px,1.45vw,22px);}
+  .main-navbar .nav-container {
+    width:min(1500px,94%); display:flex!important; flex-wrap:wrap!important;
+    gap:12px 20px!important; padding:12px 20px!important;
+  }
+  .main-navbar .logo {order:0; font-size:clamp(23px,2vw,30px)!important; gap:10px!important;}
+  .main-navbar .logo-icon {width:50px!important;height:50px!important;min-width:50px!important;font-size:25px!important;}
+  .main-navbar .nav-actions {order:1;margin-left:auto;}
+  .main-navbar .menu-btn {display:none!important;}
+  .main-navbar .language-btn {width:46px!important;height:46px!important;min-width:46px!important;font-size:18px!important;}
+  .main-navbar .nav-cta {display:inline-flex!important;order:2;align-items:center;gap:8px;font-size:clamp(16px,1.4vw,21px)!important;padding:10px 20px!important;}
+  .main-navbar .nav-menu {
+    display:flex!important; position:static!important; order:3!important;
+    flex:1 1 100%!important; width:100%!important; min-width:0!important;
+    flex-direction:row!important; flex-wrap:wrap!important; justify-content:center!important;
+    gap:6px 12px!important; padding:8px 0 2px!important; border:0!important;
+    background:transparent!important; box-shadow:none!important; visibility:visible!important;opacity:1!important;
+  }
+  .main-navbar .nav-menu a {
+    display:inline-flex!important; padding:6px 10px!important;
+    font-size:clamp(16px,1.3vw,21px)!important; font-weight:700!important;
+    line-height:1.6!important; white-space:normal!important; text-align:center;
+  }
+  .hero-copy h1 {font-size:clamp(44px,4.8vw,76px)!important;}
+  .hero-copy>p {font-size:clamp(19px,1.65vw,25px)!important;}
+  .hero-badge,.section-tag {font-size:clamp(16px,1.4vw,21px)!important;}
+  .hero-stats strong {font-size:clamp(18px,1.5vw,23px)!important;}
+  .hero-stats small {font-size:clamp(15px,1.2vw,19px)!important;}
+  .section-heading h2,.cta-section h2 {font-size:clamp(34px,3.5vw,52px)!important;}
+  .section-heading p,.info-card p,.tool-card p,.tool-card label,.tool-card small,
+  .source-card p,.impact-note,.source-disclaimer,.plan-options label,
+  .check-list label,.bullying-options label,.quiz-card p,.quiz-card label,
+  .innovation-card p,.innovation-result,.footer p {font-size:clamp(17px,1.5vw,22px)!important;}
+  .info-card h3,.tool-card h3,.source-card h3,.quiz-card h3,.innovation-card h3 {
+    font-size:clamp(23px,2vw,31px)!important;
+  }
+  .btn-primary-custom,.btn-outline-custom,.btn-light,.tool-card button,.quiz-card button,
+  .about-competition-link a,.source-card a {font-size:clamp(17px,1.5vw,22px)!important;}
+  .section-padding {padding-block:clamp(65px,7vw,110px);}
+  .cards-grid {gap:clamp(18px,2vw,30px);}
+  .cta-section .credit-name {font-size:clamp(26px,2.5vw,38px)!important;}
+  .cta-section .credit-label {font-size:20px!important;}
+}
+@media (min-width:581px) and (max-width:820px) {
+  .main-navbar .nav-menu {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px 8px!important;}
+  .main-navbar .nav-menu a {font-size:16px!important;padding:6px 4px!important;}
+  .hero-content {grid-template-columns:1fr!important;}
+  .cards-grid.three,.cards-grid.four,.cards-grid.two {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media (min-width:821px) and (max-width:1200px) {
+  .main-navbar .nav-menu {display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;}
+  .cards-grid.four {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
