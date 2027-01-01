@@ -1836,3 +1836,19 @@ button {
 .main-navbar .nav-actions .nav-cta {display:inline-flex!important;align-items:center;justify-content:center;white-space:nowrap;gap:5px;margin:0!important;order:0!important;padding:8px 12px!important;font-size:14px!important;}
 @media(max-width:580px){.main-navbar .nav-actions .nav-cta{padding:7px 9px!important;font-size:12px!important;}.main-navbar .nav-actions{gap:5px!important;}}
 @media(min-width:581px){.main-navbar .nav-actions .nav-cta{font-size:17px!important;padding:10px 16px!important;}}
+
+/* Logo stays in its original position; language and start are one control group. */
+.main-navbar .nav-container {position:relative;}
+.main-navbar .nav-actions {display:flex!important;align-items:center!important;gap:8px!important;flex-shrink:0!important;}
+.main-navbar .nav-actions .nav-cta {display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important;white-space:nowrap!important;}
+@media(min-width:581px){
+.main-navbar .nav-container {justify-content:space-between!important;}
+.main-navbar .logo {margin-inline-end:auto!important;}
+.main-navbar .nav-actions {margin-inline-start:auto!important;margin-inline-end:0!important;}
+.main-navbar .nav-menu {order:3!important;}
+}
+@media(max-width:580px){
+.main-navbar .nav-container {justify-content:space-between!important;gap:6px!important;}
+.main-navbar .logo {margin-inline-end:auto!important;}
+.main-navbar .nav-actions {margin-inline-start:auto!important;gap:5px!important;}
+}
